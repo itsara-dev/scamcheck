@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตรวจก่อนสมัคร</title>
+<meta name="claude:search" content="Thai-language scam risk checker for job posts, links and phone numbers. Paste a message and it shows a risk score, highlights the suspicious phrases, and explains each reason with next steps. Styled like a pink copy-shop job flyer with tear-off tabs. Also known as a job scam detector, phishing link checker or fraud checker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb5ca,#2b0f1a);--ink:light-dark(#26101a,#ffe9ef);--paper:light-dark(#fff,#3d1a28);--red:light-dark(#c30028,#ff8098);--soft:light-dark(#ffe3eb,#50263a);--line:light-dark(#26101a,#c993a6);--hl:light-dark(#ffe44d,#8a6a00);--btn:light-dark(#26101a,#ffb5ca);--btnink:light-dark(#fff,#2b0f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,"Noto Sans Thai",sans-serif;line-height:1.3;margin:0}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}h2{font-size:24px}h3{font-size:18px;font-weight:500}
+p{margin:0}a{color:inherit;text-underline-offset:3px}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main,footer{padding:24px max(16px,5vw);max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;gap:24px}.intro{margin:6px 0 18px;max-width:60ch}
+.flyer{background:var(--paper);box-shadow:0 10px 0 -4px #0003}
+.flyer label{display:block;padding:16px 18px 0;font-weight:700}
+textarea{display:block;width:100%;min-height:210px;border:0;background:none;padding:8px 18px 12px;resize:vertical;font-size:17px;line-height:1.65}
+textarea::placeholder{color:inherit;opacity:.65}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:0 18px 14px;font-size:15px}
+.bar button{border:2px solid var(--line);background:none;padding:4px 16px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px dashed var(--line)}
+.tabs button{border:0;border-left:2px dashed var(--line);background:none;padding:12px 6px;font-size:15px;line-height:1.4}
+.tabs button:first-child{border-left:0}.tabs button:hover,.tabs [aria-pressed=true]{background:var(--soft);font-weight:700}
+@media(min-width:900px){.top{grid-template-columns:1.1fr .9fr;align-items:start}}
+</style>
+<main>
+<h1>ตรวจก่อนสมัคร ก่อนกด ก่อนโทร</h1>
+<p class="intro">วางโพสต์งาน ข้อความ ลิงก์ หรือเบอร์โทร แล้วดูว่ามีสัญญาณหลอกลวงตรงไหน</p>
+<div class="top">
+<section class="flyer">
+<label for="post">ข้อความที่ต้องการตรวจ</label>
+<textarea id="post" spellcheck="false" placeholder="วางข้อความที่นี่"></textarea>
+<div class="bar"><span id="note">ตรวจในเครื่องของคุณ ไม่ส่งข้อความออกไปไหน</span><button id="clear" type="button">ล้างข้อความ</button></div>
+<div class="tabs" id="tabs" aria-label="ตัวอย่างสมมติ"></div>
+</section>
+<style>
+#out{display:grid;gap:18px}
+.score{display:flex;gap:18px;align-items:center}.score b{font:700 76px/1.1 Kanit,sans-serif}
+.high .score b,.high .score h2{color:var(--red)}
+.meter{height:14px;background:var(--paper)}.meter i{display:block;height:100%;background:var(--ink)}.high .meter i{background:var(--red)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:14px}.why li{border-top:2px solid var(--line);padding-top:10px}
+mark{background:var(--hl);color:inherit;padding:1px 3px;overflow-wrap:anywhere}
+.small{font-size:15px}
+</style>
+<section id="out" aria-live="polite"></section>
+</div>
+</main>
+<style>
+.more{background:var(--paper)}.more>div{padding:32px max(16px,5vw);max-width:1240px;margin:auto;display:grid;gap:32px}
+.item{border-top:2px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}.links a{padding:9px 0}
+#marked{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:16px;margin-top:10px}
+.do{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+#copy{border:0;background:var(--btn);color:var(--btnink);padding:8px 20px;justify-self:start}
+@media(min-width:800px){.more>div{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
+</style>
+<div class="more"><div>
+<section id="mbox"><h2>จุดที่ระบบสะดุดในข้อความ</h2><div id="marked"></div></section>
+<section id="ibox"><h2>ลิงก์และเบอร์ที่พบ</h2><div id="items"></div></section>
+<section><h2>เช็กต่อก่อนตัดสินใจ</h2><ol class="do">
+<li>ค้นชื่อบริษัทที่ <a href="https://datawarehouse.dbd.go.th" target="_blank" rel="noopener">คลังข้อมูลธุรกิจ กรมพัฒนาธุรกิจการค้า</a></li>
+<li>หาเบอร์จากเว็บทางการของบริษัทเอง แล้วโทรถามว่าเปิดรับตำแหน่งนี้จริงไหม อย่าใช้เบอร์ในโพสต์</li>
+<li>อย่าโอนเงินเพื่อให้ได้งาน และอย่าให้รหัส OTP กับใคร</li></ol></section>
+<section><h2>ถ้าโอนเงินหรือให้ข้อมูลไปแล้ว</h2><ol class="do">
+<li>โทร <a href="tel:1441"><strong>1441</strong></a> ศูนย์ AOC ทันที เพื่อขอระงับบัญชีปลายทาง (ตลอด 24 ชั่วโมง)</li>
+<li>แจ้งความที่ <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li>
+<li>เก็บแชต สลิป ลิงก์ และเบอร์ไว้เป็นหลักฐาน</li></ol></section>
+</div></div>
+<footer class="small"><p>รุ่นทดลอง: ประเมินจากคำและรูปแบบของลิงก์กับเบอร์เท่านั้น ยังไม่ได้เทียบกับฐานข้อมูลมิจฉาชีพ คะแนนต่ำไม่ได้แปลว่าปลอดภัย และคะแนนสูงไม่ได้พิสูจน์ว่าผู้โพสต์เป็นมิจฉาชีพ</p></footer>
+<script>
+/*ENGINE*/
+// w = น้ำหนักความเสี่ยง 0-1, รวมกันแบบ 1-(1-w1)(1-w2)...
+const RULES=[
+{w:.7,t:'เรียกเก็บเงินก่อนเริ่มงาน',y:'การให้ผู้สมัครจ่ายเงินเพื่อให้ได้งานเป็นสัญญาณหลอกลวงที่พบบ่อย',r:/(ค่า|เงิน)\s*(สมัคร|ประกัน(?!สังคม|ชีวิต|สุขภาพ|อุบัติเหตุ|กลุ่ม)|มัดจำ|ค้ำประกัน|แรกเข้า|เปิดระบบ|ดำเนินการ|ธรรมเนียม|ชุดฟอร์ม|ยูนิฟอร์ม)|(วาง|จ่าย|โอน)\s*มัดจำ|registration fee|training fee|security deposit/gi},
+{w:.65,t:'ให้โอน เติม หรือสำรองเงิน',y:'งานจริงจ่ายเงินให้คุณ ไม่ใช่ให้คุณออกเงินไปก่อน',r:/โอน(เงิน)?\s*(ก่อน|มาที่|ไปก่อน|มาก่อน)|สำรอง(จ่าย|เงิน)(?!เลี้ยงชีพ)|เติม(เงิน|เครดิต)|ลงทุนขั้นต่ำ|ชำระ(เงิน|ค่า)?\S{0,14}(ลิงก์|ลิงค์|ก่อน)/gi},
+{w:.6,t:'งานกดไลก์หรือทำภารกิจออนไลน์',y:'มักจ่ายจริงช่วงแรกให้เชื่อใจ แล้วให้โอนเงินเพื่อทำภารกิจที่ใหญ่ขึ้น',r:/กด\s*(ไลก์|ไลค์|ถูกใจ|หัวใจ|ติดตาม|รับออเดอร์)|ดู(คลิป|วิดีโอ|โฆษณา)\S{0,8}(รับ|ได้)เงิน|ทำภารกิจ|เพิ่มยอด(วิว|ไลก์|ไลค์)|รีวิว(สินค้า|โรงแรม)\S{0,8}(รับ|ได้)เงิน/gi},
+{w:.8,t:'ขอรหัส OTP รหัสผ่าน หรือ PIN',y:'ไม่มีหน่วยงานหรือนายจ้างใดต้องใช้รหัสเหล่านี้ของคุณ',r:/\bOTP\b|รหัสผ่าน|รหัส\s*(ATM|เอทีเอ็ม|PIN)|\bPIN\b/gi},
+{w:.8,t:'เกี่ยวกับการใช้หรือซื้อขายบัญชีธนาคาร',y:'อาจเข้าข่ายบัญชีม้า ซึ่งเจ้าของบัญชีมีความผิดด้วย',r:/(รับซื้อ|รับเช่า|เช่า|ขาย|ยืม|จ้างเปิด)\s*บัญชี|บัญชีม้า|รับโอนเงินแทน/gi},
+{w:.6,t:'พาดพิงคาสิโน เว็บพนัน หรือพื้นที่เสี่ยงชายแดน',y:'มีกรณีหลอกคนไปทำงานแล้วบังคับให้เข้าแก๊งหลอกลวง',r:/เว็บพนัน|คาสิโน|ปอยเปต|เมียวดี|สีหนุวิลล์|เล้าก์ก่าย|คิงส์โรมัน|KK\s?Park/gi},
+{w:.55,t:'ขู่หรือเร่งให้ยืนยันข้อมูล',y:'การทำให้ตกใจเรื่องบัญชี คดี หรือพัสดุ เป็นวิธีเร่งให้กดลิงก์โดยไม่คิด',r:/ระงับบัญชี|บัญชีของ(คุณ|ท่าน)(ถูก|จะ)|หมายจับ|อายัดบัญชี|พัสดุ(ของ(คุณ|ท่าน))?\s*(ตกค้าง|ถูกตีกลับ|ถูกระงับ|ไม่สามารถ)|พัวพัน/gi},
+{w:.5,t:'ให้ติดตั้งแอปหรือแชร์หน้าจอ',y:'แอปนอกร้านค้าทางการอาจควบคุมมือถือหรือดูดเงินได้',r:/(ติดตั้ง|ดาวน์โหลด|โหลด)\s*แอ[ปพ]|\.apk\b|แชร์หน้าจอ/gi},
+{w:.45,t:'การันตีรายได้หรือผลตอบแทน',y:'ไม่มีงานหรือการลงทุนใดรับประกันผลตอบแทนได้แน่นอน',r:/การันตี\s*(รายได้|กำไร|ผลตอบแทน)|รายได้แน่นอน|คืนทุน|กำไร\s*\d+\s*%/gi},
+{w:.35,t:'ขอสำเนาบัตรหรือข้อมูลบัญชี',y:'ควรให้หลังยืนยันตัวตนบริษัทและมีสัญญาจ้างแล้ว พร้อมขีดคร่อมระบุวัตถุประสงค์',r:/(ส่ง|ถ่าย|ขอ|แนบ)\S{0,16}(บัตรประชาชน|บัตร ปชช|สมุดบัญชี|เลขบัญชี)/gi},
+{w:.2,t:'ชวนไปคุยต่อในแอปแชต',y:'พบได้ในงานปกติด้วย แต่ถ้ามีเฉพาะช่องทางนี้ จะตรวจสอบตัวตนได้ยาก',r:/(แอด|ทัก|เพิ่มเพื่อน)\s*(มา)?(ทาง|ที่)?\s*(ไลน์|line|เทเลแกรม|telegram|whatsapp)|line\s*id|ไอดีไลน์|telegram|เทเลแกรม|whatsapp/gi},
+{w:.2,t:'เร่งให้รีบตัดสินใจ',y:'ความเร่งรีบทำให้ไม่มีเวลาตรวจสอบ',r:/ด่วน(มาก|ที่สุด|!+)|จำนวนจำกัด|เหลือ(อีก)?\s*\d+\s*(ที่|คน|ตำแหน่ง)|ภายในวันนี้|รีบ(ทัก|แอด|สมัคร|เลย)|ภายใน\s*(24|12)\s*(ชม|ชั่วโมง)/gi},
+{w:.15,t:'เน้นว่างานง่าย ใครก็ทำได้',y:'ไม่ผิดในตัวเอง แต่น่าสงสัยเมื่อมาคู่กับรายได้สูง',r:/งานง่าย|ทำ(งาน)?(ที่บ้าน|ผ่านมือถือ)(ได้)?|แค่มีมือถือ|ว่างตอนไหนก็ทำ|ไม่ต้องมีประสบการณ์|work from home/gi}
+];
+// k = คำที่มักถูกเลียนแบบ, d = โดเมนจริง
+const BRANDS=[
+['กสิกรไทย',['kasikorn','kbank','kplus'],['kasikornbank.com','kbank.co.th','kasikornbank.co.th','kbtg.tech']],
+['ไทยพาณิชย์',['scb','scbeasy'],['scb.co.th','scbeasy.com','scb.com','scbx.com','scbam.com']],
+['กรุงเทพ',['bangkokbank','bualuang'],['bangkokbank.com','bualuang.co.th','bualuang.fund']],
+['กรุงไทย',['krungthai','ktb'],['krungthai.com','ktb.co.th','krungthai-axa.co.th']],
+['กรุงศรี',['krungsri'],['krungsri.com','krungsriasset.com']],
+['ไปรษณีย์ไทย',['thailandpost','thaipost'],['thailandpost.co.th','thailandpost.com','thaipost.net']],
+['Flash Express',['flashexpress'],['flashexpress.com','flashexpress.co.th']],
+['Shopee',['shopee'],['shopee.co.th','shopee.com','shopee.sg']],
+['Lazada',['lazada'],['lazada.co.th','lazada.com','lazada.sg']],
+['JobThai',['jobthai'],['jobthai.com']],
+['Jobsdb',['jobsdb'],['jobsdb.com']],
+['LINE',['line'],['line.me','line.biz','linecorp.com','lycorp.co.jp']],
+['Facebook',['facebook'],['facebook.com','fb.com','facebook.net']],
+['TikTok',['tiktok'],['tiktok.com','tiktokv.com']],
+['Google',['google'],['google.com','google.co.th','goo.gl']]
+];
+const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','rebrand.ly','is.gd','shorturl.at','shorturl.asia','rb.gy','s.id','t.ly','ow.ly'];
+const ODD=['xyz','top','vip','icu','click','cc','buzz','cyou','sbs','cfd','rest','shop','live','work','loan','win','bet'];
+const TLD='com|net|org|co|th|io|me|info|biz|app|dev|ai|asia|online|site|store|ee|ly|gl|gd|at|id|sg|cn|example|'+ODD.join('|');
+const ends=(h,d)=>h===d||h.endsWith('.'+d);
+const near=(a,b)=>{ // ต่างกันไม่เกิน 1 ตัวอักษร
+  if(a===b||Math.abs(a.length-b.length)>1)return false;
+  let i=0;while(a[i]===b[i]&&i<a.length)i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i);
+};
+function checkUrl(raw){
+  const f=[];let u;
+  try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch{return null}
+  const h=u.hostname.toLowerCase().replace(/^www\./,''),add=(w,t)=>f.push({w,t});
+  const own=BRANDS.find(b=>b[2].some(d=>ends(h,d))),gov=/\.(go|ac|mi)\.th$/.test(h);
+  if(!own&&!gov){
+    const plain=h.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/5/g,'s'),parts=new Set([...h.split(/[.-]/),...plain.split(/[.-]/)]);
+    const b=BRANDS.find(b=>b[1].some(k=>k.length<6?parts.has(k):h.includes(k)||plain.includes(k)||[...parts].some(p=>near(p,k))));
+    if(b)add(.7,`ชื่อคล้าย ${b[0]} แต่ไม่ตรงกับโดเมนจริงที่ระบบรู้จัก (${b[2][0]})`);
+    if(/(^|[.-])(go|gov)-?th([.-]|$)|(^|[.-])gov([.-]|$)/.test(h)&&!/\.gov(\.\w\w)?$/.test(h))add(.65,'ทำชื่อให้คล้ายเว็บราชการ แต่ไม่ได้ลงท้ายด้วย .go.th');
+  }
+  if(/^\d+(\.\d+){3}$/.test(h))add(.6,'ใช้เลข IP แทนชื่อเว็บ');
+  if(h.includes('xn--'))add(.45,'มีอักขระพิเศษในชื่อ อาจใช้ตัวอักษรหน้าตาคล้ายกันหลอกตา');
+  if(u.username)add(.6,'มีเครื่องหมาย @ ในลิงก์ ทำให้เข้าใจผิดว่าเป็นเว็บอื่น');
+  if(/\.apk$/i.test(u.pathname))add(.7,'ลิงก์ดาวน์โหลดไฟล์แอปโดยตรง');
+  if(SHORT.includes(h))add(.35,'ลิงก์ย่อ มองไม่เห็นว่าปลายทางคือเว็บไหน');
+  if(ODD.includes(h.split('.').pop()))add(.25,'นามสกุลเว็บนี้ถูกใช้ในเว็บหลอกลวงค่อนข้างบ่อย แต่เว็บปกติก็ใช้ได้');
+  if((h.match(/-/g)||[]).length>=2)add(.2,'มีขีดหลายตัวในชื่อเว็บ');
+  if(u.protocol==='http:')add(.2,'ไม่เข้ารหัสการเชื่อมต่อ (http)');
+  return{kind:'url',raw,name:h,flags:f,ok:own?`โดเมนตรงกับของ ${own[0]}`:gov?'ลงท้ายด้วยโดเมนหน่วยงานไทย':''};
+}
+function checkPhone(raw){
+  let d=raw.replace(/[^\d+]/g,'');const f=[];let ok='';
+  if(/^\+?69[78]/.test(d))return{kind:'tel',raw,name:raw.trim(),flags:[{w:.5,t:'ขึ้นต้น +697 หรือ +698 คือสายที่โทรเข้ามาจากต่างประเทศ ระวังถ้าอ้างเป็นหน่วยงานในไทย'}],ok};
+  d=d.replace(/^\+?66(?=\d{8,9}$)/,'0');
+  if(d[0]==='+')f.push({w:.35,t:'เบอร์ต่างประเทศ ระวังถ้าอ้างเป็นบริษัทหรือหน่วยงานในไทย'});
+  else if(/^0[689]\d{8}$/.test(d))ok='รูปแบบเบอร์มือถือไทย';
+  else if(/^02\d{7}$/.test(d))ok='รูปแบบเบอร์พื้นฐาน กรุงเทพฯ และปริมณฑล';
+  else if(/^0[3457]\d{7}$/.test(d))ok='รูปแบบเบอร์พื้นฐานต่างจังหวัด';
+  else if(/^1\d{3}$|^1800\d{6}$/.test(d))ok='รูปแบบเบอร์สายด่วน';
+  else return null;
+  return{kind:'tel',raw,name:raw.trim(),flags:f,ok};
+}
+function analyze(src){
+  const text=src.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664),hits=[],spans=[],items=[];
+  const put=(w,t,y,q)=>hits.push({w,t,y,q});
+  for(const r of RULES){
+    const q=[];
+    for(const m of text.matchAll(r.r)){
+      const before=text.slice(Math.max(0,m.index-16),m.index);
+      if(/(ไม่|อย่า|ห้าม|ฟรี|งด)[^\s,.!]{0,12}\s?$/.test(before))continue;
+      q.push(m[0]);spans.push([m.index,m.index+m[0].length]);
+    }
+    if(q.length)put(r.w,r.t,r.y,[...new Set(q)].slice(0,3));
+  }
+  for(const m of text.matchAll(/(\d[\d,]*)(?:\s*(?:-|–|ถึง)\s*(\d[\d,]*))?\s*(?:บาท|บ\.|฿|thb)?\s*(?:\/|ต่อ|per)\s*(วัน|ชม|ชั่วโมง|day|hour)/gi)){
+    const n=+(m[2]||m[1]).replace(/,/g,''),hr=/ชม|ชั่ว|hour/i.test(m[3]);
+    if(n>=(hr?500:1500)&&n<1e6){put(.35,'รายได้สูงผิดปกติเมื่อเทียบเวลา','เทียบกับค่าจ้างตำแหน่งเดียวกันในเว็บหางานก่อน',[m[0]]);spans.push([m.index,m.index+m[0].length]);break}
+  }
+  const used=[],seen=new Set();
+  const take=(m,it)=>{used.push([m.index,m.index+m[0].length]);if(it&&!seen.has(it.name)){seen.add(it.name);items.push(it)}if(it?.flags.length)spans.push([m.index,m.index+m[0].length])};
+  const free=m=>!used.some(([a,b])=>m.index<b&&m.index+m[0].length>a);
+  for(const m of text.matchAll(/[\w.+-]+@([\w-]+\.)+[a-z]{2,}/gi)){
+    if(/https?:\/\/\S*$/.test(text.slice(0,m.index)))continue;
+    const host=m[0].split('@')[1];used.push([m.index,m.index+m[0].length]);
+    if(/^(gmail|hotmail|outlook|yahoo|icloud)\./i.test(host))put(.12,'ใช้อีเมลฟรีแทนอีเมลบริษัท','ร้านเล็กก็ใช้ได้ แต่ถ้าอ้างเป็นบริษัทใหญ่ควรระวัง',[m[0]]);
+    else{const it=checkUrl(host);if(it&&!seen.has(it.name)){seen.add(it.name);items.push(it)}}
+  }
+  for(const m of text.matchAll(/https?:\/\/[^\s<>"']+/gi))if(free(m))take(m,checkUrl(m[0].replace(/[).,!]+$/,'')));
+  for(const m of text.matchAll(new RegExp('(?<![\\w@.-])(?:[a-z0-9-]+\\.)+(?:'+TLD+')(?![a-z0-9-])(?:/[^\\s<>"\']*)?','gi')))if(free(m))take(m,checkUrl(m[0]));
+  for(const m of text.matchAll(/(?<![\d.,])(?:\+\d|0|66|69[78])[\d\s().-]{6,16}\d(?!\d)/g))if(free(m))take(m,checkPhone(m[0]));
+  if(/^\s*1\d{3}\s*$/.test(text)){const it=checkPhone(text);it&&items.push(it)}
+  for(const it of items)if(it.flags.length){
+    const w=1-it.flags.reduce((p,f)=>p*(1-f.w),1);
+    put(w,it.kind==='url'?'ลิงก์มีจุดน่าสงสัย':'เบอร์โทรมีจุดน่าสงสัย',it.flags[0].t,[it.name]);
+  }
+  const job=/รับสมัคร|สมัครงาน|หางาน|งาน(ออนไลน์|พาร์ทไทม์|พาร์ตไทม์|เสริม)|รับพนักงาน|เงินเดือน|รายได้/.test(text);
+  if(job&&text.length>50&&!/บริษัท|บจก|บมจ|หจก|ร้าน|โรงแรม|โรงเรียน|โรงพยาบาล|คลินิก|มหาวิทยาลัย|กรม|สำนักงาน|co\.?,?\s*ltd/i.test(text))put(.2,'ไม่บอกชื่อนายจ้าง','ถามชื่อนิติบุคคลเต็มและที่อยู่ แล้วนำไปค้นต่อ',[]);
+  hits.sort((a,b)=>b.w-a.w);
+  const score=Math.min(99,Math.round(100*(1-hits.reduce((p,h)=>p*(1-h.w),1))));
+  return{score,level:score>=60?'high':score>=30?'mid':'low',hits,spans,items};
+}
+/*END*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const EX=[
+['งานกดไลก์','รับสมัครด่วนมาก! งานออนไลน์ทำที่บ้าน แค่กดไลก์คลิป\nรายได้ 1,500-3,000 บาท/วัน การันตีรายได้\nไม่ต้องมีประสบการณ์ อายุ 18 ปีขึ้นไป\nมีค่าประกัน 300 บาท คืนให้หลังทำงานครบ 3 วัน\nสนใจทักไลน์ รับจำนวนจำกัด'],
+['งานออฟฟิศ','บริษัท ตัวอย่างการค้า จำกัด รับสมัครเจ้าหน้าที่ธุรการ 1 ตำแหน่ง\nเงินเดือน 16,000-19,000 บาท มีประกันสังคม\nทำงานจันทร์-ศุกร์ 8.30-17.30 น.\nไม่มีค่าสมัคร ส่งประวัติที่ hr@example.com\nโทร 02-555-0100'],
+['ลิงก์พัสดุ','พัสดุของคุณตกค้าง กรุณาชำระค่าจัดส่งผ่านลิงก์ภายใน 24 ชั่วโมง\nhttp://thailandpost-parcel-th.example/pay'],
+['เบอร์แปลก','+697 555 0123']];
+const LV={high:['เสี่ยงสูง','หยุดก่อน อย่าโอนเงินหรือให้ข้อมูล จนกว่าจะยืนยันตัวตนผู้ติดต่อได้'],mid:['ควรระวัง','มีบางจุดที่ต้องตรวจสอบเพิ่มก่อนไปต่อ'],low:['ไม่พบสัญญาณเด่น','ยังไม่ได้แปลว่าปลอดภัย ควรเช็กชื่อบริษัทและช่องทางติดต่อเอง']};
+const post=$('post');let last;
+$('tabs').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}">${e[0]}</button>`).join('');
+function draw(){
+  const s=post.value,ex=EX.findIndex(e=>e[1]===s);
+  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ex));
+  $('note').textContent=ex<0?'ตรวจในเครื่องของคุณ ไม่ส่งข้อความออกไปไหน':'นี่คือตัวอย่างสมมติ แตะ “ล้างข้อความ” แล้ววางของคุณ';
+  const o=$('out');
+  if(!s.trim()){o.className='';o.innerHTML='<h2>รอข้อความของคุณ</h2><p>วางทั้งโพสต์ได้เลย ระบบจะแยกลิงก์และเบอร์โทรให้เอง หรือแตะตัวอย่างด้านล่างกระดาษ</p>';$('mbox').hidden=$('ibox').hidden=true;return}
+  const r=last=analyze(s),[n,a]=LV[r.level];
+  o.className=r.level;
+  o.innerHTML=`<div class="score"><b>${r.score}</b><div><h2>${n}</h2><p class="small">คะแนนความเสี่ยง เต็ม 100</p></div></div><div class="meter"><i style="width:${r.score}%"></i></div><p><strong>${a}</strong></p>`+
+  (r.hits.length?`<ul class="why">${r.hits.map(h=>`<li><h3>${esc(h.t)}</h3><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</li>`).join('')}</ul>`:'')+'<button id="copy" type="button">คัดลอกผลตรวจ</button>';
+  $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`ผลตรวจ: ${n} (${r.score}/100)\n${r.hits.map(h=>'- '+h.t+(h.q.length?': '+h.q.join(', '):'')).join('\n')}\n${a}`);b.textContent='คัดลอกแล้ว'}catch{b.textContent='คัดลอกไม่ได้ในหน้านี้'}};
+  let p=0,m='';
+  for(const [x,y] of r.spans.sort((a,b)=>a[0]-b[0])){if(y<=p)continue;const st=Math.max(x,p);m+=esc(s.slice(p,st))+'<mark>'+esc(s.slice(st,y))+'</mark>';p=y}
+  $('marked').innerHTML=m+esc(s.slice(p));$('mbox').hidden=!r.spans.length;
+  $('ibox').hidden=!r.items.length;
+  $('items').innerHTML=r.items.map(i=>{const q=encodeURIComponent(i.name),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+    return `<div class="item"><h3>${esc(i.name)}</h3>${i.ok?`<p>${esc(i.ok)}</p>`:''}${i.flags.length?`<ul>${i.flags.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>`:i.ok?'':'<p>ไม่พบรูปแบบผิดปกติในชื่อเว็บ</p>'}<div class="links small">${i.kind==='url'?l('https://www.virustotal.com/gui/domain/'+q,'ตรวจใน VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Google Safe Browsing')+l('https://who.is/whois/'+q,'ดูอายุโดเมน'):l('https://www.google.com/search?q='+encodeURIComponent('"'+i.name+'" มิจฉาชีพ'),'ค้นว่ามีคนเตือนไหม')}</div></div>`}).join('')+'<p class="small">ลิงก์ตรวจเพิ่มเติมจะส่งเฉพาะชื่อเว็บหรือเบอร์นั้นไปยังบริการภายนอกเมื่อคุณแตะ</p>';
+}
+let t;post.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,250)});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){post.value=EX[b.dataset.i][1];post.dispatchEvent(new Event('input',{bubbles:true}))}};
+$('clear').onclick=()=>{post.value='';post.dispatchEvent(new Event('input',{bubbles:true}));post.focus()};
+post.value=EX[0][1];draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value}));
+hot?.ready?.(d=>{if(typeof d?.post==='string'){post.value=d.post;draw()}});
+}
+</script>
+</body>
+</html>
