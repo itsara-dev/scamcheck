@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scamcheck</title>
-<meta name="claude:search" content="Scam risk checker for job posts, links and phone numbers in Thai or English, designed like a startup product site in cobalt blue and lime. Paste a message or add a screenshot to get a risk gauge with short reasons, save and share results, play a spot-the-scam quiz and tick a checklist. Also known as a job scam detector, phishing link checker or fraud checker.">
+<meta name="claude:search" content="Multi-screen scam risk checker for job posts, links and phone numbers in Thai or English, designed like a startup app in cobalt blue and lime. Start from a home screen, choose what to check, paste it, and get a result screen with a risk gauge and short reasons. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
 <meta name="description" content="Check job posts, links and phone numbers for scam signs. Free and private.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3dff'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23d4ff3a' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Anuphan:wght@400;600&display=swap">
@@ -25,89 +25,87 @@ button,textarea,summary{font:inherit;color:inherit}button,summary{cursor:pointer
 </head>
 <body>
 <style>
-.hero{background:var(--blue);color:#fff;padding-bottom:150px}
-nav{display:flex;align-items:center;gap:22px;padding-block:16px}nav a{color:#fff;text-decoration:none;padding:10px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-right:auto}.logo svg{width:34px;height:34px}
-@media(max-width:640px){nav a:not(.logo):not(.sos){display:none}}
-.sos{background:var(--lime);color:#0d1230!important;padding:8px 16px!important;border-radius:12px;font-weight:600}
-.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.04;max-width:11em;padding-top:clamp(20px,4vw,44px)}
-.hero h1 span{display:inline-block}
-.hero p{font-size:clamp(17px,2vw,20px);max-width:36em;margin-top:12px}
-.tool{margin-top:-116px;display:grid;background:var(--card);border-radius:24px;box-shadow:0 24px 60px -20px #0a144e66,0 0 0 1px var(--line);overflow:hidden}
-.in,.res{padding:clamp(18px,3vw,30px)}.in{display:flex;flex-direction:column;gap:14px}.res{background:var(--soft)}
-@media(min-width:860px){.tool{grid-template-columns:1.1fr .9fr}}
-label{font-weight:600;font-size:18px}
-textarea{width:100%;flex:1;min-height:200px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);resize:vertical}
-textarea:focus{outline:0;border-color:var(--link)}textarea::placeholder{color:var(--mute);opacity:1}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row .go{flex:1 1 150px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--line);border-radius:99px;background:none;min-height:44px;padding:4px 15px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.gauge{position:relative;max-width:270px;margin:auto}.gauge svg{display:block;width:100%}.gauge path{fill:none;stroke-width:20;stroke-linecap:round}
-.gauge .v{transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}.gauge b{position:absolute;inset:auto 0 -8px;text-align:center;font-size:66px;line-height:1.1}
-.res{--c:var(--ok)}.res.high{--c:var(--bad)}.res.mid{--c:var(--mid)}
-.verdict{text-align:center;margin:12px 0 18px}.verdict h2{font-size:27px;color:var(--c)}
-.why details{background:var(--card);border-radius:12px;margin-top:8px}.why summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:600;list-style:none;min-height:46px}.why summary::-webkit-details-marker{display:none}
-.why summary span:last-child{margin-left:auto;flex:none;font-size:13.5px;font-weight:500;color:var(--mute)}.why details div{padding:0 14px 13px}
-mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
-.res .row{margin-top:16px}.res .btn{background:var(--card);flex:1 1 120px}
+body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:grid}
+.view{display:none}.view.on{display:block;animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.pg{max-width:760px;margin:auto;padding:clamp(24px,5vw,56px) max(16px,4vw) 110px}.pg>h1{font-size:clamp(32px,5.5vw,48px);line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+.top{border-bottom:1.5px solid var(--line);background:var(--bg)}.home .top{background:var(--blue);border-color:var(--blue);color:#fff}
+.top nav{display:flex;align-items:center;gap:6px;padding-block:12px}.top a{color:inherit;text-decoration:none;padding:9px 13px;border-radius:10px}.top a[aria-current]{background:var(--soft);font-weight:600}
+.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-right:auto;padding-left:0;background:none!important}.logo svg{width:34px;height:34px}
+.dock{display:none}
+@media(max-width:700px){.top a:not(.logo){display:none}.dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.dock a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:13px;color:var(--mute);text-decoration:none;border-radius:12px}.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dock a[aria-current]{color:var(--link);font-weight:600}}
 </style>
-<header class="hero"><div class="w">
-<nav aria-label="Main"><a class="logo" href="#check"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d4ff3a"/><path d="M8 17l6 6 11-14" fill="none" stroke="#1f3dff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Scamcheck</a><a href="#quiz">Quiz</a><a href="#list">Checklist</a><a href="#faq">FAQ</a><a class="sos" href="#sos">Get help</a></nav>
-<h1>Real job or scam?</h1>
-<p>Paste a post, link or phone number. Know in seconds.</p>
-</div></header>
+<header class="top"><nav class="w" aria-label="Main"><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d4ff3a"/><path d="M8 17l6 6 11-14" fill="none" stroke="#1f3dff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Scamcheck</a><a href="#start">Check</a><a href="#quiz">Quiz</a><a href="#checklist">Checklist</a><a href="#saved">Saved</a><a href="#help">Help</a></nav></header>
 <main>
-<div class="w" id="check">
-<div class="tool">
-<section class="in">
-<label for="post">What do you want to check?</label>
-<textarea id="post" spellcheck="false" placeholder="Paste here, in Thai or English"></textarea>
-<div class="row"><button class="btn go" id="go" type="button">Check</button><button class="btn" id="pick" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-5 4 3 3-3 4 4"/></svg>Screenshot</button><button class="btn" id="clear" type="button">Clear</button></div>
-<input id="file" type="file" accept="image/*" hidden>
-<p id="note" class="sm mute" aria-live="polite"></p>
-<div><p class="sm mute" style="margin-bottom:6px">Try a sample</p><div class="chips" id="tabs"></div></div>
-</section>
-<section class="res" id="res" aria-live="polite"></section>
-</div>
-</div>
-<style>
-.two{display:grid;gap:34px;padding-top:44px}@media(min-width:860px){.two:not(.one){grid-template-columns:1fr 1fr}}
-.two h2{font-size:25px;margin-bottom:12px}#marked{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17.5px;line-height:1.95}
-.item{border-top:1.5px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}.links{display:flex;flex-wrap:wrap;gap:0 18px}.links a{padding:10px 0;font-size:15px}
-#hist{display:grid;gap:0}#hist>div{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:8px 0}#hist b{font-size:24px;width:1.6em;flex:none}#hist .open{flex:1;text-align:left;border:0;background:none;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
-</style>
-<div class="w two" id="found"><section id="mbox"><h2>Red flags</h2><div id="marked"></div></section><section id="ibox"><h2>Links and numbers</h2><div id="items"></div></section></div>
-<section class="w" id="hbox" style="padding-top:44px"><h2 style="font-size:25px">Saved checks</h2><p class="sm mute" style="margin:4px 0 12px">Only on this device</p><div id="hist"></div></section>
 
 <style>
-.quiz{background:var(--lime);color:#0d1230;margin-top:clamp(44px,7vw,84px)}.quiz .w{display:grid;gap:28px}@media(min-width:860px){.quiz .w{grid-template-columns:.8fr 1.2fr;align-items:center}}
-.quiz h2{font-size:clamp(31px,5vw,50px)}.qc{background:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);min-height:330px;display:flex;flex-direction:column;gap:14px}
-.qc blockquote{margin:0;font-size:19px;line-height:1.7;white-space:pre-line;flex:1}.qc .btn{flex:1 1 140px;background:#eef0ff;color:#0d1230}.qc .btn.go{background:var(--blue);color:#fff}
+.home main{background:var(--blue)}#v-home{color:#fff;overflow:hidden}
+.hero{display:grid;gap:44px;padding-block:clamp(36px,7vw,90px) 120px;align-items:center}@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(46px,8vw,88px);line-height:1.02;letter-spacing:-.03em}.hero .p{font-size:clamp(18px,2.2vw,21px);margin:18px 0 28px}
+.btn.lime{background:var(--lime);color:#0d1230;font-size:18px;min-height:56px;padding-inline:28px;border-radius:16px}.ghost{color:#fff;padding:14px 18px;display:inline-block}
+.phone{width:min(300px,80%);margin:auto;background:#0d1230;border-radius:42px;padding:11px;transform:rotate(4deg);position:relative;box-shadow:0 40px 60px -24px #050b45}
+.scr{background:#eef0ff;color:#0d1230;border-radius:32px;padding:20px 16px 88px;display:grid;gap:10px;font-size:15px;line-height:1.45}.scr b{text-align:center;font-weight:600;padding-bottom:6px}
+.bub{background:#fff;border-radius:18px 18px 18px 5px;padding:11px 14px;margin-right:22px}.bub.me{background:#1f3dff;color:#fff;border-radius:18px 18px 5px 18px;margin:0 0 0 auto}.bub mark{background:#ffd0ca}
+.alert{position:absolute;left:-26px;right:-18px;bottom:34px;background:var(--lime);color:#0d1230;border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-weight:600;line-height:1.3;box-shadow:0 16px 30px -12px #050b4599}.alert i{font-style:normal;font-size:40px;font-weight:700;line-height:1}
+</style>
+<section class="view w" id="v-home"><div class="hero"><div><h1>Real job or scam?</h1><p class="p">Find out before you pay.</p><a class="btn lime" href="#start">Start a check</a><a class="ghost" href="#quiz">Take the quiz</a></div>
+<div class="phone" role="img" aria-label="Sample chat with a fake job offer, flagged as high risk"><div class="scr" aria-hidden="true"><b>New job offer</b><div class="bub">Hi! Easy online job, 3,000 baht/day</div><div class="bub me">How do I start?</div><div class="bub">Just pay a <mark>300 baht deposit</mark> first</div></div><div class="alert" aria-hidden="true"><i>91</i><span>High risk<br>Asks for money upfront</span></div></div></div></section>
+
+<style>
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{border:0;border-radius:22px;background:var(--soft);padding:20px;min-height:clamp(150px,24vw,190px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:20px;font-weight:600;line-height:1.25}.pick button:first-child{background:var(--blue);color:#fff}.pick button:hover{filter:brightness(.96)}
+.pick svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
+
+<style>
+.back{display:inline-block;padding:10px 0;margin:-10px 0 8px;text-decoration:none;font-weight:600}
+textarea{display:block;width:100%;padding:16px 18px;border:2px solid var(--line);border-radius:18px;background:var(--card);resize:vertical;font-size:18px}textarea:focus{outline:0;border-color:var(--link)}textarea::placeholder{color:var(--mute);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.row .go{flex:1 1 180px;min-height:54px;font-size:18px}.row .btn{min-height:54px}
+#drop{width:100%;border:2.5px dashed var(--line);border-radius:22px;background:var(--soft);min-height:220px;font-size:19px;font-weight:600;margin-bottom:14px}#note{margin-top:14px}
+</style>
+<section class="view" id="v-check"><div class="pg"><a class="back" href="#start">Back</a><h1><label for="post" id="ask" style="font:inherit">Paste the job post</label></h1>
+<button id="drop" type="button" hidden>Choose a screenshot</button><input id="file" type="file" accept="image/*" hidden>
+<textarea id="post" spellcheck="false" placeholder="Thai or English"></textarea>
+<div class="row"><button class="btn go" id="go" type="button">Check now</button><button class="btn" id="sample" type="button">Use a sample</button><button class="btn" id="clear" type="button">Clear</button></div>
+<p id="note" class="mute" aria-live="polite"></p></div></section>
+
+<style>
+.res{--c:var(--ok)}.res.high{--c:var(--bad)}.res.mid{--c:var(--mid)}
+.gauge{position:relative;max-width:300px;margin:auto}.gauge svg{display:block;width:100%}.gauge path{fill:none;stroke-width:20;stroke-linecap:round}.gauge .v{animation:g .8s cubic-bezier(.2,.8,.2,1)}@keyframes g{from{stroke-dasharray:0 200}}.gauge b{position:absolute;inset:auto 0 -8px;text-align:center;font-size:74px;line-height:1.1}
+.verdict{text-align:center;margin:14px 0 26px}.verdict h1{font-size:36px;color:var(--c)}
+.why details{background:var(--soft);border-radius:14px;margin-top:8px}.why summary{display:flex;gap:10px;align-items:center;padding:12px 16px;font-weight:600;list-style:none;min-height:50px}.why summary::-webkit-details-marker{display:none}.why summary span:last-child{margin-left:auto;flex:none;font-size:14px;font-weight:500;color:var(--mute)}.why details div{padding:0 16px 14px}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.pg h2{font-size:24px;margin:34px 0 10px}#marked{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.item{border-top:1.5px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}.links{display:flex;flex-wrap:wrap;gap:0 18px}.links a{padding:10px 0;font-size:15px}
+</style>
+<section class="view" id="v-result"><div class="pg"><a class="back" href="#check">Edit</a><div id="res" class="res"></div>
+<div id="mbox"><h2>Red flags</h2><div id="marked"></div></div><div id="ibox"><h2>Links and numbers</h2><div id="items"></div></div>
+<div class="row" style="margin-top:34px"><a class="btn go" href="#start">New check</a><a class="btn" href="#checklist">Checklist</a></div></div></section>
+
+<style>
+.quiz main{background:var(--lime)}#v-quiz{color:#0d1230}
+.qc{background:#fff;border-radius:26px;padding:clamp(20px,4vw,34px);min-height:380px;display:flex;flex-direction:column;gap:16px}
+.qc blockquote{margin:0;font-size:21px;line-height:1.6;white-space:pre-line;flex:1}.qc .btn{flex:1 1 130px;background:#eef0ff;color:#0d1230}.qc .btn.go{background:var(--blue);color:#fff;flex:none}
 .dots{display:flex;gap:6px}.dots i{height:7px;flex:1;border-radius:9px;background:#d5d9f2}.dots .y{background:#1f3dff}.dots .n{background:#d92316}
 </style>
-<section class="quiz sec" id="quiz"><div class="w"><div><h2>Can you spot the scam?</h2><p style="margin-top:10px;font-size:18px">Six made-up job posts. Trust your gut.</p></div><div class="qc" id="qc"></div></div></section>
+<section class="view" id="v-quiz"><div class="pg"><h1>Can you spot the scam?</h1><div class="qc" id="qc"></div></div></section>
 
 <style>
-.lst{display:grid;gap:30px}@media(min-width:860px){.lst{grid-template-columns:.8fr 1.2fr}}
-.big{font-size:clamp(60px,9vw,96px);line-height:1.15;font-weight:700;color:var(--link)}
-.ck{display:flex;gap:14px;align-items:flex-start;border-top:1.5px solid var(--line);padding:15px 0;font-size:16.5px;font-weight:400;cursor:pointer}.ck input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:8px;display:grid;place-items:center}.ck input:checked{background:var(--blue);border-color:var(--blue)}.ck input:checked::after{content:"";width:13px;height:7px;border:solid var(--lime);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}.ck strong{display:block;font-weight:600}
+.ck{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:16px 0;font-size:18px;cursor:pointer}.ck input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:2px solid var(--mute);border-radius:9px;display:grid;place-items:center}.ck input:checked{background:var(--blue);border-color:var(--blue)}.ck input:checked::after{content:"";width:14px;height:7px;border:solid var(--lime);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+#hist>div{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:10px 0}#hist b{font-size:26px;width:1.6em;flex:none}#hist .open{flex:1;text-align:left;border:0;background:none;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
 </style>
-<section class="w sec lst" id="list"><div><h2>Before you say yes</h2><p class="big" id="cnt">0/6</p><p class="mute" id="cmsg"></p><button class="btn" id="creset" type="button" style="margin-top:14px">Reset</button></div><div id="cks"></div></section>
+<section class="view" id="v-checklist"><div class="pg"><h1>Before you say yes</h1><div class="bar"><i id="cbar"></i></div><p class="mute" id="cnt" style="margin-bottom:18px"></p><div id="cks"></div><button class="btn" id="creset" type="button" style="margin-top:14px">Reset</button></div></section>
+<section class="view" id="v-saved"><div class="pg"><h1>Saved checks</h1><div id="hist"></div></div></section>
 
 <style>
-.sosb{background:#d92316;color:#fff}.sosb .w{display:grid;gap:28px}@media(min-width:860px){.sosb .w{grid-template-columns:.8fr 1.2fr;align-items:center}}
-.sosb a{color:#fff}.num{display:block;font-size:clamp(88px,17vw,168px);line-height:1.05;font-weight:700;text-decoration:none}
-.sosb ol{margin:0;padding-left:26px;display:grid;gap:14px;font-size:18px}
-.faq details{border-top:1.5px solid var(--line)}.faq summary{padding:16px 0;font-weight:600;font-size:18px}.faq details p{padding:0 0 18px;max-width:68ch}
-footer{border-top:1.5px solid var(--line);padding-block:26px}
+.help main{background:#d92316}#v-help{color:#fff}#v-help a{color:#fff}.num{display:block;font-size:clamp(110px,26vw,220px);line-height:1;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+#v-help ol{padding-left:26px;display:grid;gap:12px;font-size:19px;margin:30px 0}#v-help details{border-top:1.5px solid #ffffff66}#v-help summary{padding:15px 0;font-weight:600}#v-help details p{padding-bottom:16px}
 </style>
-<section class="sosb sec" id="sos"><div class="w"><div><h2>Already paid? Call now.</h2><a class="num" href="tel:1441">1441</a><p>Thailand anti-scam hotline, 24 hours</p></div><ol><li>Ask 1441 and your bank to freeze the transfer</li><li>File a report at <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>Keep chats, slips and links as evidence</li></ol></div></section>
-
-<section class="w sec faq" id="faq"><h2 style="margin-bottom:18px">FAQ</h2>
-<details open><summary>Does a low score mean it’s safe?</summary><p>No. It means we found no known warning signs. This beta doesn’t check a scammer database yet, and a high score isn’t proof of a scam.</p></details>
-<details><summary>Is my text private?</summary><p>Yes. Text and screenshots are checked on your device and never uploaded. Outside lookup links send only that domain or number, when you tap them.</p></details>
-<details><summary>Can it look up phone numbers?</summary><p>Only the number’s format, such as overseas calls. It can’t see scam reports yet.</p></details></section>
+<section class="view" id="v-help"><div class="pg"><h1>Already paid? Call now.</h1><a class="num" href="tel:1441">1441</a><p>Thailand anti-scam hotline, 24 hours</p><ol><li>Ask 1441 and your bank to freeze the transfer</li><li>File a report at <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>Keep chats, slips and links as evidence</li></ol><details open><summary>Does a low score mean it’s safe?</summary><p>No. It means we found no known warning signs. This beta doesn’t check a scammer database yet, and a high score isn’t proof of a scam.</p></details><details><summary>Is my text private?</summary><p>Yes. Text and screenshots are checked on your device and never uploaded. Outside lookup links send only that domain or number, when you tap them.</p></details><details><summary>Can it look up phone numbers?</summary><p>Only the number’s format, such as overseas calls. It can’t see scam reports yet.</p></details><p class="sm" style="margin-top:18px">Scamcheck beta. Not affiliated with any bank or government agency.</p></div></section>
 </main>
-<footer class="w sm mute"><p>Scamcheck beta. Not affiliated with any bank or government agency.</p></footer>
+<nav class="dock" aria-label="Tabs"><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#start"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11l2 2 4-4"/></svg>Check</a><a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.1"/></svg>Quiz</a><a href="#help"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Help</a></nav>
 <script>
+
 
 // w = risk weight 0-1, combined as 1-(1-w1)(1-w2)...
 const RULES=[
@@ -226,6 +224,7 @@ function analyze(src){
   return{score,level:score>=60?'high':score>=30?'mid':'low',hits,spans,items};
 }
 
+
 </script>
 <script>
 {
@@ -237,59 +236,6 @@ const EX=[
 ['Parcel link','Your parcel is on hold. Pay the delivery fee within 24 hours\nhttp://thailandpost-parcel-th.example/pay'],
 ['Strange call','+697 555 0123']];
 const LV={high:['High risk','Don’t pay or share anything yet.'],mid:['Be careful','Verify a few things first.'],low:['No red flags found','Not a guarantee. Still verify the employer.']};
-const post=$('post'),NOTE='Private. Checked on your device.';
-let hist=store.get('sc-hist',[]);if(!Array.isArray(hist))hist=[];
-const say=t=>$('note').textContent=t;
-const gauge=n=>`<div class="gauge"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M14 112a96 96 0 0 1 192 0" stroke="var(--line)"/>${n?`<path class="v" pathLength="100" d="M14 112a96 96 0 0 1 192 0" stroke="var(--c)" stroke-dasharray="${n} 200"/>`:''}</svg><b>${n??'–'}</b></div>`;
-$('tabs').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}">${e[0]}</button>`).join('');
-function draw(){
-  const s=post.value,ex=EX.findIndex(e=>e[1]===s),o=$('res');
-  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ex));
-  if(!s.trim()){o.className='res';o.innerHTML=gauge(null)+'<div class="verdict"><h2>Ready</h2><p>Paste something to check.</p></div>';$('found').hidden=true;return}
-  const r=analyze(s),[n,a]=LV[r.level];
-  o.className='res '+r.level;
-  o.innerHTML=gauge(r.score)+`<div class="verdict"><h2>${n}</h2><p>${a}</p></div><div class="why">${r.hits.map((h,i)=>`<details${i?'':' open'}${i>2?' hidden':''}><summary><span>${esc(h.t)}</span><span>${h.w>=.6?'High':h.w>=.3?'Medium':'Low'}</span></summary><div><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</div></details>`).join('')}</div>${r.hits.length>3?`<button class="btn" id="more" type="button" style="width:100%;margin-top:8px">${r.hits.length-3} more</button>`:''}<div class="row"><button class="btn" id="save" type="button">Save</button><button class="btn" id="share" type="button">Share</button></div>`;
-  if($('more'))$('more').onclick=e=>{e.currentTarget.remove();o.querySelectorAll('.why [hidden]').forEach(d=>d.hidden=false)};
-  $('save').onclick=e=>{hist=[{s,n:r.score,l:r.level,d:Date.now()},...hist.filter(h=>h.s!==s)].slice(0,20);e.currentTarget.textContent=store.set('sc-hist',hist)?'Saved':'Saved for now';drawHist()};
-  $('share').onclick=async e=>{const b=e.currentTarget,t=`Scamcheck: ${n} (${r.score}/100)\n${r.hits.map(h=>'- '+h.t).join('\n')}\n${a}`;
-    try{if(navigator.share&&!window.claude)await navigator.share({title:'Scamcheck',text:t,url:location.origin+location.pathname});else{await navigator.clipboard.writeText(t);b.textContent='Copied'}}catch(x){if(x.name!=='AbortError')b.textContent='Can’t share here'}};
-  let p=0,m='';
-  for(const [x,y] of r.spans.sort((a,b)=>a[0]-b[0])){if(y<=p)continue;const st=Math.max(x,p);m+=esc(s.slice(p,st))+'<mark>'+esc(s.slice(st,y))+'</mark>';p=y}
-  $('marked').innerHTML=m+esc(s.slice(p));
-  $('mbox').hidden=!r.spans.length;$('ibox').hidden=!r.items.length;$('found').hidden=!r.spans.length&&!r.items.length;
-  $('found').classList.toggle('one',!r.spans.length||!r.items.length);
-  $('items').innerHTML=r.items.map(i=>{const q=encodeURIComponent(i.name),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
-    return `<div class="item"><h3>${esc(i.name)}</h3>${i.ok?`<p>${esc(i.ok)}</p>`:''}${i.flags.length?`<ul>${i.flags.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>`:i.ok?'':'<p>Nothing unusual in the name</p>'}<div class="links">${i.kind==='url'?l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age'):l('https://www.google.com/search?q='+encodeURIComponent('"'+i.name+'" มิจฉาชีพ'),'Search for reports')}</div></div>`}).join('');
-}
-function drawHist(){
-  $('hbox').hidden=!hist.length;
-  $('hist').innerHTML=hist.map((h,i)=>`<div><b style="color:var(--${{high:'bad',mid:'mid'}[h.l]||'ok'})">${+h.n}</b><button class="open" type="button" data-o="${i}">${esc(String(h.s).replace(/\s+/g,' ').slice(0,120))}<br><span class="sm mute">${new Date(h.d).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</span></button><button class="btn" type="button" data-x="${i}">Delete</button></div>`).join('');
-}
-const setText=v=>{post.value=v;post.dispatchEvent(new Event('input',{bubbles:true}));draw()};
-const toResult=()=>{if(matchMedia('(max-width:859px)').matches)$('res').scrollIntoView({block:'start'})};
-$('hist').onclick=e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]');if(o){setText(hist[o.dataset.o].s);$('check').scrollIntoView()}else if(x){hist.splice(x.dataset.x,1);store.set('sc-hist',hist);drawHist()}};
-let t;post.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,250);say(NOTE)});
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setText(EX[b.dataset.i][1])};
-$('clear').onclick=()=>{setText('');post.focus()};
-$('go').onclick=()=>{draw();if(!post.value.trim())post.focus();else toResult()};
-
-// On-device screenshot reading with Tesseract.js, loaded on first use
-$('pick').hidden=!!window.claude;
-const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
-const tidy=s=>s.replace(/([\u0e00-\u0e7f])[ \t]+(?=[\u0e00-\u0e7f])/g,'$1').replace(/ํา/g,'ำ').replace(/\n{2,}/g,'\n').trim();
-$('pick').onclick=()=>$('file').click();
-$('file').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  const b=$('pick');b.disabled=true;say('Getting ready. The first time takes longer.');let w;
-  try{
-    await lib();
-    w=await Tesseract.createWorker(['tha','eng'],1,{logger:m=>{if(m.status==='recognizing text')say(`Reading ${Math.round(m.progress*100)}%`)}});
-    const x=tidy((await w.recognize(f)).data.text);
-    if(x){setText(x);say('Done. Check the text for typos.')}else say('No text found. Try a clearer image.');
-  }catch{say('Couldn’t read it. Check your connection and retry.')}
-  finally{w?.terminate();b.disabled=false}
-};
-
 const Q=[
 ['Chat admin, work from home, 2,500 baht/day.\nPay a 199 baht activation fee to start.',1,'You never pay to start a job.'],
 ['Café in Ari hiring one barista, 450 baht/day.\nDrop by any day, 10am to 4pm.',0,'Normal pay, real place, no fees.'],
@@ -297,6 +243,75 @@ const Q=[
 ['Review hotels, first 3 tasks paid instantly.\nNext task: top up 500, get 650 back.',1,'Early payouts are bait.'],
 ['Accounting firm, full-time, 18,000-22,000 baht.\nInterview at our office. No fees.',0,'Looks normal. Still look up the firm.'],
 ['Job abroad, 60,000 baht a month. No work visa needed.\nWe pick you up tonight.',1,'No visa plus a rush can mean trafficking.']];
+const C=['Company is registered','I called its official number','No upfront payment','I met or video-called them','I read the contract','No OTP, password or bank account shared'];
+// mode: card title, page title, placeholder, rows, sample, icon
+const M={
+post:['Job post','Paste the job post','Thai or English',9,EX[0][1],'<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>'],
+link:['Link','Paste the link','example.com',3,EX[2][1],'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'],
+phone:['Phone number','Enter the number','02 555 0100',2,EX[3][1],'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/>'],
+shot:['Screenshot','Add a screenshot','Text from your image appears here',6,'','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-5 4 3 3-3 4 4"/>']};
+const NOTE='Private. Checked on your device.',post=$('post');
+let mode='post',hist=store.get('sc-hist',[]);if(!Array.isArray(hist))hist=[];
+const say=t=>$('note').textContent=t;
+const canShot=!window.claude; // the Claude preview blocks the text-reading library
+$('modes').innerHTML=Object.entries(M).filter(([k])=>k!=='shot'||canShot).map(([k,m])=>`<button type="button" data-m="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[5]}</svg>${m[0]}</button>`).join('');
+function setMode(k){mode=M[k]?k:'post';const m=M[mode];$('ask').textContent=m[1];post.placeholder=m[2];post.rows=m[3];$('drop').hidden=mode!=='shot';$('sample').hidden=!m[4];say(NOTE)}
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){post.value='';setMode(b.dataset.m);go('check')}};
+
+const V=['home','start','check','result','quiz','checklist','saved','help'];
+const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
+function show(){
+  let v=location.hash.slice(1);if(!V.includes(v))v='home';
+  if(v==='result'&&!post.value.trim())v='start';
+  document.body.className=v;
+  V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  const cur=/start|check$|result/.test(v)?['start','check']:[v];
+  document.querySelectorAll('.top a:not(.logo),.dock a').forEach(a=>cur.includes(a.hash.slice(1))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='result')draw();if(v==='saved')drawHist();
+  scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',show);
+
+function draw(){
+  const s=post.value,r=analyze(s),[n,a]=LV[r.level],o=$('res');
+  o.className='res '+r.level;
+  o.innerHTML=`<div class="gauge"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M14 112a96 96 0 0 1 192 0" stroke="var(--line)"/>${r.score?`<path class="v" pathLength="100" d="M14 112a96 96 0 0 1 192 0" stroke="var(--c)" stroke-dasharray="${r.score} 200"/>`:''}</svg><b>${r.score}</b></div><div class="verdict"><h1>${n}</h1><p>${a}</p></div><div class="why">${r.hits.map((h,i)=>`<details${i?'':' open'}${i>2?' hidden':''}><summary><span>${esc(h.t)}</span><span>${h.w>=.6?'High':h.w>=.3?'Medium':'Low'}</span></summary><div><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</div></details>`).join('')}</div>${r.hits.length>3?`<button class="btn" id="more" type="button" style="width:100%;margin-top:8px">${r.hits.length-3} more</button>`:''}<div class="row"><button class="btn" id="save" type="button" style="flex:1">Save</button><button class="btn" id="share" type="button" style="flex:1">Share</button></div>`;
+  if($('more'))$('more').onclick=e=>{e.currentTarget.remove();o.querySelectorAll('.why [hidden]').forEach(d=>d.hidden=false)};
+  $('save').onclick=e=>{hist=[{s,n:r.score,l:r.level,d:Date.now()},...hist.filter(h=>h.s!==s)].slice(0,20);e.currentTarget.textContent=store.set('sc-hist',hist)?'Saved':'Saved for now'};
+  $('share').onclick=async e=>{const b=e.currentTarget,t=`Scamcheck: ${n} (${r.score}/100)\n${r.hits.map(h=>'- '+h.t).join('\n')}\n${a}`;
+    try{if(navigator.share&&!window.claude)await navigator.share({title:'Scamcheck',text:t,url:location.origin+location.pathname});else{await navigator.clipboard.writeText(t);b.textContent='Copied'}}catch(x){if(x.name!=='AbortError')b.textContent='Can’t share here'}};
+  let p=0,m='';
+  for(const [x,y] of r.spans.sort((a,b)=>a[0]-b[0])){if(y<=p)continue;const st=Math.max(x,p);m+=esc(s.slice(p,st))+'<mark>'+esc(s.slice(st,y))+'</mark>';p=y}
+  $('marked').innerHTML=m+esc(s.slice(p));
+  $('mbox').hidden=!r.spans.length;$('ibox').hidden=!r.items.length;
+  
+  $('items').innerHTML=r.items.map(i=>{const q=encodeURIComponent(i.name),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+    return `<div class="item"><h3>${esc(i.name)}</h3>${i.ok?`<p>${esc(i.ok)}</p>`:''}${i.flags.length?`<ul>${i.flags.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>`:i.ok?'':'<p>Nothing unusual in the name</p>'}<div class="links">${i.kind==='url'?l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age'):l('https://www.google.com/search?q='+encodeURIComponent('"'+i.name+'" มิจฉาชีพ'),'Search for reports')}</div></div>`}).join('');
+}
+function drawHist(){
+  $('hist').innerHTML=hist.length?hist.map((h,i)=>`<div><b style="color:var(--${{high:'bad',mid:'mid'}[h.l]||'ok'})">${+h.n}</b><button class="open" type="button" data-o="${i}">${esc(String(h.s).replace(/\s+/g,' ').slice(0,120))}<br><span class="sm mute">${new Date(h.d).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</span></button><button class="btn" type="button" data-x="${i}">Delete</button></div>`).join(''):'<p style="margin-bottom:18px">Nothing saved yet.</p><a class="btn go" href="#start">Start a check</a>';
+}
+$('hist').onclick=e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]');if(o){setMode('post');post.value=hist[o.dataset.o].s;go('result')}else if(x){hist.splice(x.dataset.x,1);store.set('sc-hist',hist);drawHist()}};
+post.addEventListener('input',()=>say(NOTE));
+$('sample').onclick=()=>{post.value=M[mode][4];say('Made-up sample. Tap Check now.')};
+$('clear').onclick=()=>{post.value='';say(NOTE);post.focus()};
+$('go').onclick=()=>{if(post.value.trim())go('result');else{say(mode==='shot'?'Choose a screenshot first.':'Paste something first.');if(mode!=='shot')post.focus()}};
+// On-device screenshot reading with Tesseract.js, loaded on first use
+const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+const tidy=s=>s.replace(/([\u0e00-\u0e7f])[ \t]+(?=[\u0e00-\u0e7f])/g,'$1').replace(/ํา/g,'ำ').replace(/\n{2,}/g,'\n').trim();
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const b=$('drop');b.disabled=true;say('Getting ready. The first time takes longer.');let w;
+  try{
+    await lib();
+    w=await Tesseract.createWorker(['tha','eng'],1,{logger:m=>{if(m.status==='recognizing text')say(`Reading ${Math.round(m.progress*100)}%`)}});
+    const x=tidy((await w.recognize(f)).data.text);
+    if(x){post.value=x;say('Done. Fix any typos, then tap Check now.')}else say('No text found. Try a clearer image.');
+  }catch{say('Couldn’t read it. Check your connection and retry.')}
+  finally{w?.terminate();b.disabled=false}
+};
+
 let qi=0,ans=[];
 function quiz(){
   const c=$('qc'),dots=`<div class="dots">${Q.map((_,i)=>`<i class="${ans[i]===undefined?'':ans[i]?'y':'n'}"></i>`).join('')}</div>`,sc=ans.filter(Boolean).length;
@@ -307,15 +322,15 @@ function quiz(){
     c.innerHTML=`<div class="dots">${Q.map((_,i)=>`<i class="${ans[i]===undefined?'':ans[i]?'y':'n'}"></i>`).join('')}</div><blockquote>${esc(q)}</blockquote><p role="status"><strong>${ok?'Correct.':'Not quite.'} ${bad?'Suspicious':'Looks fine'}</strong><br>${Q[qi][2]}</p><button class="btn go" id="next" type="button">${qi+1<Q.length?'Next':'See score'}</button>`;
     $('next').onclick=()=>{qi++;quiz()};$('next').focus({preventScroll:true})};
 }
-const C=['Company is registered','I called its official number','No upfront payment','I met or video-called them','I read the contract','No OTP, password or bank account shared'];
+
 let ck=store.get('sc-check',[]);if(!Array.isArray(ck))ck=[];
 $('cks').innerHTML=C.map((c,i)=>`<label class="ck" for="ck${i}"><input type="checkbox" id="ck${i}"${ck[i]?' checked':''}><span>${c}</span></label>`).join('');
-const count=()=>{ck=C.map((_,i)=>$('ck'+i).checked);store.set('sc-check',ck);const n=ck.filter(Boolean).length;$('cnt').textContent=n+'/'+C.length;$('cmsg').textContent=n===C.length?'All done. Stay alert.':'Missing one? Ask first.'};
+const count=()=>{ck=C.map((_,i)=>$('ck'+i).checked);store.set('sc-check',ck);const n=ck.filter(Boolean).length;$('cbar').style.width=n/C.length*100+'%';$('cnt').textContent=n===C.length?'All done. Stay alert.':`${n} of ${C.length} done`};
 $('cks').onchange=count;$('creset').onclick=()=>{C.forEach((_,i)=>$('ck'+i).checked=false);count()};
 
-post.value=EX[0][1];say(NOTE);draw();drawHist();quiz();count();
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value,qi,ans}));
-hot?.ready?.(d=>{if(typeof d?.post==='string'){post.value=d.post;draw()}if(Array.isArray(d?.ans)){ans=d.ans;qi=d.qi|0;quiz()}});
+setMode('post');quiz();count();show();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value,mode,qi,ans}));
+hot?.ready?.(d=>{if(!d)return;if(M[d.mode])setMode(d.mode);if(typeof d.post==='string')post.value=d.post;if(Array.isArray(d.ans)){ans=d.ans;qi=d.qi|0;quiz()}show()});
 }
 </script>
 </body>
