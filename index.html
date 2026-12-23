@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scamcheck</title>
-<meta name="claude:search" content="Multi-screen scam risk checker for job posts, links and phone numbers in Thai or English, with a calm, minimal look in soft grey and muted blue. Start from a home screen, choose what to check, paste it, and get a result screen with a risk gauge and short reasons. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
+<meta name="claude:search" content="Multi-screen scam risk checker for job posts, online shops, links and phone numbers in Thai or English, with a calm, minimal look in soft grey and muted blue. Start from a home screen, choose what to check, paste it, and get a result screen with a risk gauge and short reasons. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
 <meta name="description" content="Check job posts, links and phone numbers for scam signs. Free and private.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4b7c'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Scamcheck">
@@ -48,11 +48,11 @@ body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:gr
 .bub{background:#fff;border-radius:18px 18px 18px 5px;padding:11px 14px;margin-right:22px}.bub.me{background:#2f4b7c;color:#fff;border-radius:18px 18px 5px 18px;margin:0 0 0 auto}.bub mark{background:#f6dcd9}
 .alert{position:absolute;left:-18px;right:-18px;bottom:34px;background:#fff;color:#1f2633;border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-weight:600;line-height:1.3;box-shadow:0 14px 28px -14px #1f263399,0 0 0 1px #dde1e8}.alert i{color:#a93a32;font-style:normal;font-size:40px;font-weight:700;line-height:1}
 </style>
-<section class="view w" id="v-home"><div class="hero"><div><h1>Real job or scam?</h1><p class="p">Find out before you pay.</p><a class="btn lime" href="#start">Start a check</a><a class="ghost" href="#quiz">Take the quiz</a></div>
+<section class="view w" id="v-home"><div class="hero"><div><h1>Real deal or scam?</h1><p class="p">Check jobs and shops before you pay.</p><a class="btn lime" href="#start">Start a check</a><a class="ghost" href="#quiz">Take the quiz</a></div>
 <div class="phone" role="img" aria-label="Sample chat with a fake job offer, flagged as high risk"><div class="scr" aria-hidden="true"><b>New job offer</b><div class="bub">Hi! Easy online job, 3,000 baht/day</div><div class="bub me">How do I start?</div><div class="bub">Just pay a <mark>300 baht deposit</mark> first</div></div><div class="alert" aria-hidden="true"><i>91</i><span>High risk<br>Asks for money upfront</span></div></div></div></section>
 
 <style>
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{border:0;border-radius:22px;background:var(--soft);padding:20px;min-height:clamp(150px,24vw,190px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:20px;font-weight:600;line-height:1.25}.pick svg{color:var(--link)}.pick button:hover{filter:brightness(.96)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{border:0;border-radius:22px;background:var(--soft);padding:20px;min-height:clamp(150px,24vw,190px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:20px;font-weight:600;line-height:1.25}.pick svg{color:var(--link)}.pick button:last-child:nth-child(odd){grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}.pick button:hover{filter:brightness(.96)}
 .pick svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#add" style="flex:1 1 100%;background:var(--lime)">Check from any app</a><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
@@ -92,6 +92,7 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 .card{text-align:center;border-radius:28px;padding:clamp(28px,6vw,48px) 20px;background:var(--soft)}.card svg{width:104px;height:104px;margin-bottom:10px}
 .lamps{display:flex;gap:12px;justify-content:center;background:#1f2633;border-radius:99px;padding:12px 16px;width:max-content;margin:0 auto 18px}.lamps i{width:38px;height:38px;border-radius:50%;background:#465063}.lamps .r{background:#d9655b}.lamps .y{background:#e6b84f}.lamps .g{background:#5cb385}
 .log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:18px 1fr auto;gap:0 12px;align-items:start;border-top:1.5px solid var(--line);padding:12px 0}.log li>i{width:16px;height:16px;border-radius:50%;margin-top:6px;border:2px solid var(--mute)}.log .green>i{background:#4a9c70;border-color:#4a9c70}.log .yellow>i{background:#d9a53a;border-color:#d9a53a}.log .red>i{background:#b8473e;border-color:#b8473e}.log span{color:var(--mute);overflow-wrap:anywhere;grid-column:2}.log em{font-style:normal;font-size:14px;font-weight:600;grid-row:1;grid-column:3}
+.secu{display:flex;gap:16px;background:var(--soft);border-radius:20px;padding:20px}.secu svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--link);stroke-width:2;stroke-linecap:round}.secu strong{font-size:19px}.secu .links{margin-top:4px}
 .card h1{font-size:clamp(34px,7vw,50px)}.addr{font-size:clamp(19px,4vw,25px);overflow-wrap:anywhere;margin:14px 0;color:var(--mute)}.addr b{color:var(--ink)}
 .card.good{background:light-dark(#e8f3ec,#1e3428)}.card.mid{background:light-dark(#fbf3dd,#38301a)}.card.high{background:light-dark(#fbeae8,#3d2322)}.card.high h1{color:var(--bad)}.card.mid h1{color:var(--mid)}.card.good h1{color:light-dark(#2c6b47,#9ad5b2)}
 .browser{background:var(--soft);border-radius:22px;padding:14px 14px 34px;margin-bottom:26px}.browser .ln{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:9px 14px;color:var(--mute);font-size:15px}.browser .fav{display:flex;gap:10px;align-items:center;border:2px dashed var(--link);border-radius:12px;padding:9px 14px;margin:10px 0 26px;font-size:15px;color:var(--link);font-weight:600}
@@ -127,7 +128,7 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 .bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
 #hist>div{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:10px 0}#hist b{font-size:26px;width:1.6em;flex:none}#hist .open{flex:1;text-align:left;border:0;background:none;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
 </style>
-<section class="view" id="v-checklist"><div class="pg"><h1>Before you say yes</h1><div class="bar"><i id="cbar"></i></div><p class="mute" id="cnt" style="margin-bottom:18px"></p><div id="cks"></div><button class="btn" id="creset" type="button" style="margin-top:14px">Reset</button></div></section>
+<section class="view" id="v-checklist"><div class="pg"><h1>Before you pay or say yes</h1><div class="row" id="ctab" style="margin:0 0 20px"><button class="btn" type="button" data-c="job" style="flex:1">Job</button><button class="btn" type="button" data-c="shop" style="flex:1">Shopping</button></div><div class="bar"><i id="cbar"></i></div><p class="mute" id="cnt" style="margin-bottom:18px"></p><div id="cks"></div><button class="btn" id="creset" type="button" style="margin-top:14px">Reset</button></div></section>
 <section class="view" id="v-saved"><div class="pg"><h1>Saved checks</h1><div id="hist"></div></div></section>
 
 <style>
@@ -161,7 +162,10 @@ const RULES=[
 {w:.35,t:'Asks for ID or bank details',y:'Share only after you verify the employer.',r:/(ส่ง|ถ่าย|ขอ|แนบ)\S{0,16}(บัตรประชาชน|บัตร ปชช|สมุดบัญชี|เลขบัญชี)|(?:send|photo of|copy of|submit) (?:us )?(?:your )?(?:id card|passport|bank book|bank details|account number)/gi},
 {w:.2,t:'Moves you to private chat',y:'Harder to verify who you’re talking to.',r:/(แอด|ทัก|เพิ่มเพื่อน)\s*(มา)?(ทาง|ที่)?\s*(ไลน์|line|เทเลแกรม|telegram|whatsapp)|line\s*id|ไอดีไลน์|telegram|เทเลแกรม|whatsapp|(?:add|message|dm|contact)(?: us| me)? (?:on|via) (?:line|telegram|whatsapp)/gi},
 {w:.2,t:'Rushes you',y:'Pressure leaves no time to check.',r:/ด่วน(มาก|ที่สุด|!+)|จำนวนจำกัด|เหลือ(อีก)?\s*\d+\s*(ที่|คน|ตำแหน่ง)|ภายในวันนี้|รีบ(ทัก|แอด|สมัคร|เลย)|ภายใน\s*(24|12)\s*(ชม|ชั่วโมง)|urgent(?:ly)?|limited (?:spots|slots|seats)|only \d+ (?:spots|slots|places)|act now|today only|within (?:12|24) hours/gi},
-{w:.15,t:'“Easy work, anyone can do it”',y:'Suspicious when paired with high pay.',r:/งานง่าย|ทำ(งาน)?(ที่บ้าน|ผ่านมือถือ)(ได้)?|แค่มีมือถือ|ว่างตอนไหนก็ทำ|ไม่ต้องมีประสบการณ์|work from home|easy (?:work|job|money)|no experience(?: needed| required)?|just (?:need )?(?:a|your) phone/gi}
+{w:.15,t:'“Easy work, anyone can do it”',y:'Suspicious when paired with high pay.',r:/งานง่าย|ทำ(งาน)?(ที่บ้าน|ผ่านมือถือ)(ได้)?|แค่มีมือถือ|ว่างตอนไหนก็ทำ|ไม่ต้องมีประสบการณ์|work from home|easy (?:work|job|money)|no experience(?: needed| required)?|just (?:need )?(?:a|your) phone/gi},
+{w:.35,shop:1,t:'May not be genuine stock',y:'Ask for the official Thai warranty and check the brand’s authorised sellers.',r:/เครื่อง(ศูนย์)?นอก|เครื่องหิ้ว|ประกัน(ร้าน|ทางร้าน)|งาน(มิลเลอร์|มิเรอร์|ก๊อป)|เกรด\s*(พรีเมียม|AAA|A\+|มิลเลอร์|มิเรอร์)|\bOEM\b|(shop|seller|store) warranty|mirror (grade|quality)|\b(AAA|1:1) (grade|quality|copy)/gi},
+{w:.4,shop:1,t:'Bank transfer only',y:'A transfer is hard to get back. Pay through a platform with refunds.',r:/(รับ)?โอน(เงิน)?(เท่านั้น|อย่างเดียว)|ไม่(รับ|มี)\s*(เก็บเงิน)?ปลายทาง|(bank )?transfer only/gi},
+{w:.2,shop:1,t:'Clearance story',y:'“Closing down” or “clearing stock” is often used to explain an unreal price.',r:/(ล้าง|โละ|เคลียร์)\s*สต[๊็]?[อ]?[กค]|ปิดกิจการ|หลุดจำนำ|clearance|closing down|warehouse sale/gi}
 ];
 // name, often-copied keywords, real domains
 const BRANDS=[
@@ -184,6 +188,7 @@ const BRANDS=[
 ['J&T Express',['jtexpress'],['jtexpress.co.th']],
 ['PEA',[],['pea.co.th']],['MEA',[],['mea.or.th']],
 ['AIS',[],['ais.th','ais.co.th']],['True',[],['true.th']],
+['Marshall',['marshall'],['marshall.com']],
 ['Shopee',['shopee'],['shopee.co.th','shopee.com']],
 ['Lazada',['lazada'],['lazada.co.th','lazada.com']],
 ['Amazon',[],['amazon.com']],
@@ -244,9 +249,10 @@ function checkUrl(raw){
   const h=u.hostname.toLowerCase().replace(/^www\./,''),add=(k,w,t)=>f.push({k,w,t}),note=(k,t)=>f.push({k,w:0,t,note:true});
   const own=BRANDS.find(b=>b[2].some(d=>ends(h,d))),gov=/\.(go|ac|mi)\.th$/.test(h),open=OPEN.some(d=>ends(h,d));
   if(!own&&!gov&&!open){
-    const swap=t=>t.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/5/g,'s'),parts=h.split(/[.-]/),bait=parts.some(p=>BAIT.test(p)&&p!=='th')||/-th([.-]|$)/.test(h);
+    const swap=t=>t.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/5/g,'s'),parts=h.split(/[.-]/),bait0=parts.some(p=>BAIT.test(p)&&p!=='th')||/-th([.-]|$)/.test(h),hard=parts.some(p=>BAIT.test(p)&&!/^(th|thai|thailand|online|mobile|app|support|service|help)$/.test(p));
     let best=null;
     for(const b of BRANDS){
+      const bait=b[0]==='Marshall'?hard:bait0; // resellers may fairly say “marshall-thailand”
       const real=b[2].some(d=>h.startsWith(d+'.')||h.includes('.'+d+'.'));
       for(const k of b[1]){
         const long=k.length>=6,has=long?h.includes(k):parts.includes(k),dis=!has&&(long?swap(h).includes(k):parts.some(p=>swap(p)===k)),typo=!has&&!dis&&long&&parts.some(p=>near(p,k));
@@ -269,11 +275,11 @@ function checkUrl(raw){
   if(u.username)add('mask',.65,'Has @ in the link, which hides the real site');
   if(/\.apk$/i.test(u.pathname))add('dest',.7,'Downloads an app file directly');
   if(SHORT.includes(h))add('dest',.35,'Short link hides the destination');
-  if(u.protocol==='http:')note('style','Not encrypted (http)');
+  if(u.protocol==='http:')note('sec','Not encrypted (http)');
   if(ODD.includes(h.split('.').pop()))note('style',`Less common ending (.${h.split('.').pop()})`);
   if((h.replace(/xn--/g,'').match(/-/g)||[]).length>=2)note('style','Several hyphens in the name');
   const name=uni.join('.');
-  return{kind:'url',raw,host:h,name,https:u.protocol==='https:',flags:f,own:own?.[0],gov,open,ok:open?'Anyone can publish here':own?`On our official list: ${own[0]}`:gov?'Thai institution domain':''};
+  return{kind:'url',raw,host:h,name,https:/^https?:/i.test(raw)?u.protocol==='https:':null,flags:f,own:own?.[0],gov,open,ok:open?'Anyone can publish here':own?`On our official list: ${own[0]}`:gov?'Thai institution domain':''};
 }
 // the part of the address its owner controls, e.g. shop.example.co.th -> example.co.th
 const root=h=>{const p=h.split('.');return /^[\d.]+$/.test(h)?h:p.slice(/^(co|com|go|ac|or|in|net|mi|org|gov|edu)$/.test(p.at(-2))&&p.at(-1).length===2?-3:-2).join('.')};
@@ -298,7 +304,7 @@ function checkSite(raw){
     row('mask','Hidden address','Nothing disguised'),
     row('dest','Where it leads','No short link or app download'),
     ...(it.open?[['yellow','Who can publish','Anyone']]:[]),
-    row('style','Name and connection','Nothing unusual')];
+    row('style','Name style','Nothing unusual')];
   return{...it,level,title,text,root:rt,log};
 }
 function checkPhone(raw){
@@ -316,18 +322,34 @@ function checkPhone(raw){
 function analyze(src){
   const text=src.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664),hits=[],spans=[],items=[];
   const put=(w,t,y,q)=>hits.push({w,t,y,q});
+  const job=/รับสมัคร|สมัครงาน|หางาน|งาน(ออนไลน์|พาร์ทไทม์|พาร์ตไทม์|เสริม)|รับพนักงาน|เงินเดือน|รายได้|\b(hiring|jobs?|salary|earn|vacancy|work from home)\b/i.test(text);
+  const shop=!job&&/ขาย|ราคา|เหลือ|บาท|สั่งซื้อ|สั่งเลย|ส่งฟรี|ลด|ปลายทาง|\b(sale|shop|order|buy|price|off|free shipping|cash on delivery|cod)\b/i.test(text);
   for(const r of RULES){
+    if(r.shop&&!shop)continue;
     const q=[];
     for(const m of text.matchAll(r.r)){
       const before=text.slice(Math.max(0,m.index-40),m.index);
       if(/(ไม่|อย่า|ห้าม|ฟรี|งด)[^\s,.!]{0,12}\s?$|\b(no|never|not|without|don['’]t)\s([\w]+\s){0,2}$|\b(never|not|don['’]t)\s(share|send|give|tell)\b[\w\s]{0,24}$/i.test(before))continue;
       q.push(m[0]);spans.push([m.index,m.index+m[0].length]);
     }
-    if(q.length)put(r.w,r.t,r.y,[...new Set(q)].slice(0,3));
+    // paying a shop first is common in Thailand, so it counts for less than paying an employer
+    if(q.length)shop&&/upfront|transfer or top/.test(r.t)?put(.2,'Pay before delivery','Common with small shops, but you may not get it back. Prefer a platform with refunds.',[...new Set(q)].slice(0,3)):put(r.w,r.t,r.y,[...new Set(q)].slice(0,3));
   }
   for(const m of text.matchAll(/(\d[\d,]*)(?:\s*(?:-|–|ถึง)\s*(\d[\d,]*))?\s*(?:บาท|บ\.|฿|thb|baht)?\s*(?:\/|ต่อ|per|a\b)\s*(วัน|ชม|ชั่วโมง|day|hour)/gi)){
     const n=+(m[2]||m[1]).replace(/,/g,''),hr=/ชม|ชั่ว|hour/i.test(m[3]);
     if(n>=(hr?500:1500)&&n<1e6){put(.35,'Pay is unusually high','Compare with similar jobs first.',[m[0]]);spans.push([m.index,m.index+m[0].length]);break}
+  }
+  if(shop){
+    let deal=null;
+    for(const m of text.matchAll(/(?:ลด(?:ราคา)?(?:สูงสุด|ถึง|กว่า)?|save|up to)\s*(\d{2})(?:\s*-\s*(\d{2}))?\s*%|(\d{2})\s*%\s*off/gi))if(+(m[2]||m[1]||m[3])>=60){deal=m;break}
+    if(!deal)for(const m of text.matchAll(/(?:จาก|ปกติ|เดิม|from|was)\s*(?:ราคา)?\s*฿?\s*(\d[\d,]*)[^\d]{0,24}?(?:เหลือ|เพียง|ลดเหลือ|now|only|to)\s*(?:แค่|เพียง)?\s*฿?\s*(\d[\d,]*)/gi)){const a=+m[1].replace(/,/g,''),b=+m[2].replace(/,/g,'');if(a>=500&&b<=a*.4){deal=m;break}}
+    if(deal){
+      spans.push([deal.index,deal.index+deal[0].length]);
+      const b=text.match(/marshall|มาร์แชล|มาแชล|\b(jbl|bose|sony|dyson|apple|iphone|airpods|samsung|nike|adidas|gucci|rolex)\b/i);
+      put(b?.65:.45,b?'Big brand at an unreal price':'Very deep discount','Compare with the brand’s own store. A price far below it often means fake goods or no delivery.',b?[deal[0],b[0]]:[deal[0]]);
+      const c=text.match(/เก็บ(เงิน)?ปลายทาง|cash on delivery|\bCOD\b/i);
+      if(c)put(.1,'Cash on delivery isn’t proof','It’s a normal way to pay, but fake shops offer it too. Film yourself opening the parcel.',[c[0]]);
+    }
   }
   const used=[],seen=new Set();
   const take=(m,it)=>{used.push([m.index,m.index+m[0].length]);if(it&&!seen.has(it.name)){seen.add(it.name);items.push(it)}if(it?.flags.some(f=>!f.note))spans.push([m.index,m.index+m[0].length])};
@@ -347,7 +369,6 @@ function analyze(src){
     put(risk(c),it.kind==='url'?'Link needs a closer look':'Number needs a closer look',c[0].t+'.',[it.name]);
   }
 
-  const job=/รับสมัคร|สมัครงาน|หางาน|งาน(ออนไลน์|พาร์ทไทม์|พาร์ตไทม์|เสริม)|รับพนักงาน|เงินเดือน|รายได้|\b(hiring|jobs?|salary|earn|vacancy|work from home)\b/i.test(text);
   if(job&&text.length>50&&!/บริษัท|บจก|บมจ|หจก|ร้าน|โรงแรม|โรงเรียน|โรงพยาบาล|คลินิก|มหาวิทยาลัย|กรม|สำนักงาน|co\.?,?\s*ltd|\b(company|inc|restaurant|hotel|caf[eé]|shop|school|hospital|clinic|university)\b/i.test(text))put(.2,'No employer name','Ask for the registered company name.',[]);
   hits.sort((a,b)=>b.w-a.w);
   const score=Math.min(99,Math.round(100*(1-hits.reduce((p,h)=>p*(1-h.w),1))));
@@ -365,18 +386,22 @@ const EX=[
 ['Office job','Example Trading Co., Ltd. is hiring an admin officer\nSalary 16,000-19,000 baht, Mon-Fri 8.30-17.30\nNo application fee\nSend your CV to hr@example.com or call 02-555-0100'],
 ['Parcel link','Your parcel is on hold. Pay the delivery fee within 24 hours\nhttp://thailandpost-parcel-th.example/pay'],
 ['Strange call','+697 555 0123']];
-const LV={high:['High risk signs','Don’t pay or share anything yet. Signs aren’t proof.'],mid:['Be careful','Verify a few things first.'],low:['No red flags found','Not a guarantee. Still verify the employer.']};
+const LV={high:['High risk signs','Don’t pay or share anything yet. Signs aren’t proof.'],mid:['Be careful','Verify a few things first.'],low:['No red flags found','Not a guarantee. Still verify who you’re dealing with.']};
 const Q=[
 ['Chat admin, work from home, 2,500 baht/day.\nPay a 199 baht activation fee to start.',1,'You never pay to start a job.'],
 ['Café in Ari hiring one barista, 450 baht/day.\nDrop by any day, 10am to 4pm.',0,'Normal pay, real place, no fees.'],
 ['Congratulations, you’re hired!\nSend us the OTP you just received.',1,'An OTP opens your accounts. Never share it.'],
 ['Review hotels, first 3 tasks paid instantly.\nNext task: top up 500, get 650 back.',1,'Early payouts are bait.'],
 ['Accounting firm, full-time, 18,000-22,000 baht.\nInterview at our office. No fees.',0,'Looks normal. Still look up the firm.'],
+['Marshall speaker, 80% off today only.\nImported stock, shop warranty, cash on delivery.',1,'A huge discount on a big brand is the main clue. Cash on delivery proves nothing.'],
+['Local shop selling handmade bags, 390 baht.\nPay on Shopee, 7-day returns.',0,'Normal price and refund protection. Small doesn’t mean suspicious.'],
 ['Job abroad, 60,000 baht a month. No work visa needed.\nWe pick you up tonight.',1,'No visa plus a rush can mean trafficking.']];
 const C=['Company is registered','I called its official number','No upfront payment','I met or video-called them','I read the contract','No OTP, password or bank account shared'];
+const SHOP='Marshall speaker warehouse sale! 80% off\nWas 12,990 now only 1,990 baht\nImported model, shop warranty 1 year\nCash on delivery, only 20 pieces left';
 // mode: card title, page title, placeholder, rows, sample, icon
 const M={
 post:['Job post','Paste the job post','Thai or English',9,EX[0][1],'<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>'],
+shop:['Shop or deal','Paste the shop post','Thai or English',9,SHOP,'<path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/>'],
 link:['Link','Paste the link','example.com',3,EX[2][1],'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'],
 phone:['Phone number','Enter the number','02 555 0100',2,EX[3][1],'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/>'],
 shot:['Screenshot','Add a screenshot','Text from your image appears here',6,'','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-5 4 3 3-3 4 4"/>']};
@@ -386,7 +411,7 @@ const say=t=>$('note').textContent=t;
 const canShot=!window.claude; // the Claude preview blocks the text-reading library
 $('modes').innerHTML=Object.entries(M).filter(([k])=>k!=='shot'||canShot).map(([k,m])=>`<button type="button" data-m="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[5]}</svg>${m[0]}</button>`).join('');
 function setMode(k){mode=M[k]?k:'post';const m=M[mode];$('ask').textContent=m[1];post.placeholder=m[2];post.rows=m[3];$('drop').hidden=mode!=='shot';$('sample').hidden=!m[4];say(NOTE)}
-$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){post.value='';setMode(b.dataset.m);go('check')}};
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){post.value='';setMode(b.dataset.m);if(b.dataset.m==='shop'||b.dataset.m==='post'){list=b.dataset.m==='shop'?'shop':'job';drawList()}go('check')}};
 
 const V=['home','start','check','result','quiz','checklist','saved','help','site','add','button'];
 const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
@@ -411,11 +436,13 @@ function drawSite(raw){
   const q=encodeURIComponent(r.host),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`,pre=r.name.slice(0,r.name.length-r.root.length),when=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
   const W={green:'Pass',yellow:'Caution',red:'Risk',info:'Not counted'},lit={high:'r',mid:'y',good:'g'}[r.level];
   const review='https://github.com/itsara-dev/scamcheck/issues/new?title='+encodeURIComponent('Review request: '+r.name)+'&body='+encodeURIComponent('Site: '+r.name+'\nResult shown: '+r.title+'\nWhat should change:\n');
-  $('site').innerHTML=`<div class="card ${r.level}"><div class="lamps" role="img" aria-label="${{high:'Red',mid:'Yellow',good:'Green'}[r.level]||'No light: not enough information'}">${['r','y','g'].map(c=>`<i class="${c===lit?c:''}"></i>`).join('')}</div><h1>${r.title}</h1><p class="addr">${esc(pre)}<b>${esc(r.root)}</b></p><p>${esc(r.text)}</p></div><p class="mute" style="margin-top:14px">Make sure this matches your address bar.</p>
+  const sec=r.https===null?['Not known yet','Paste the full link, starting with http, to see this.']:r.https?['Encrypted connection','What you type is protected on the way. Scam sites often have this too.']:['Needs care','No encryption, so don’t type passwords or card details here. This doesn’t mean it’s a scam.'];
+  $('site').innerHTML=`<h2 style="margin-top:0">Scam signs</h2><div class="card ${r.level}"><div class="lamps" role="img" aria-label="${{high:'Red',mid:'Yellow',good:'Green'}[r.level]||'No light: not enough information'}">${['r','y','g'].map(c=>`<i class="${c===lit?c:''}"></i>`).join('')}</div><h1>${r.title}</h1><p class="addr">${esc(pre)}<b>${esc(r.root)}</b></p><p>${esc(r.text)}</p></div><p class="mute" style="margin-top:14px">Make sure this matches your address bar.</p>
+<h2>Site security</h2><div class="secu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="${r.https?'M8 11V7.5a4 4 0 0 1 8 0V11':'M8 11V7.5a4 4 0 0 1 7.7-1.5'}"/></svg><div><strong>${sec[0]}</strong><p>${sec[1]}</p><div class="links">${l('https://www.ssllabs.com/ssltest/analyze.html?hideResults=on&d='+q,'Test with SSL Labs')+l('https://developer.mozilla.org/en-US/observatory/analyze?host='+q,'Mozilla Observatory')}</div></div></div><p class="sm mute" style="margin-top:10px">Kept separate from scam signs and never added to them.</p>
 <h2>Check log</h2><p class="sm mute" style="margin-bottom:10px">${when}</p><ul class="log">${r.log.map(([c,n,t])=>`<li class="${c}"><i></i><strong>${esc(n)}</strong><em>${W[c]}</em><span>${esc(t)}</span></li>`).join('')}</ul><p class="sm mute" style="border-top:1.5px solid var(--line);padding-top:12px">Not checked: page content, domain age, scam reports. Being small, new or unlisted never adds risk.</p>
 <div class="row"><button class="btn" id="lcopy" type="button">Copy log</button><a class="btn" href="${esc(review)}" target="_blank" rel="noopener">Is this your site? Request a review</a></div>
 <h2>Look deeper</h2><div class="links">${l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age')}</div>`+again;
-  $('lcopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`Scamcheck log, ${when}\n${r.name}: ${r.title}\n${r.log.map(([c,n,t])=>`[${W[c]}] ${n}: ${t}`).join('\n')}\nNot checked: page content, domain age, scam reports`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}};
+  $('lcopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`Scamcheck log, ${when}\n${r.name}: ${r.title}\n${r.log.map(([c,n,t])=>`[${W[c]}] ${n}: ${t}`).join('\n')}\nSite security (separate): ${sec[0]}\nNot checked: page content, domain age, scam reports`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}};
   return'site';
 }
 // bookmark icon: opens Scamcheck with the current tab's site only, never its full path
@@ -488,12 +515,18 @@ function quiz(){
     $('next').onclick=()=>{qi++;quiz()};$('next').focus({preventScroll:true})};
 }
 
-let ck=store.get('sc-check',[]);if(!Array.isArray(ck))ck=[];
-$('cks').innerHTML=C.map((c,i)=>`<label class="ck" for="ck${i}"><input type="checkbox" id="ck${i}"${ck[i]?' checked':''}><span>${c}</span></label>`).join('');
-const count=()=>{ck=C.map((_,i)=>$('ck'+i).checked);store.set('sc-check',ck);const n=ck.filter(Boolean).length;$('cbar').style.width=n/C.length*100+'%';$('cnt').textContent=n===C.length?'All done. Stay alert.':`${n} of ${C.length} done`};
-$('cks').onchange=count;$('creset').onclick=()=>{C.forEach((_,i)=>$('ck'+i).checked=false);count()};
+const LISTS={job:['sc-check',C],shop:['sc-check-shop',['Price is close to other shops','I looked up the shop’s name and reviews','Seller is on the brand’s authorised list','I’m paying where I can get a refund','Warranty is the brand’s own, not just the shop’s','I’ll film myself opening the parcel']]};
+let list='job';
+function drawList(){
+  const [key,items]=LISTS[list];let ck=store.get(key,[]);if(!Array.isArray(ck))ck=[];
+  document.querySelectorAll('#ctab button').forEach(b=>{const on=b.dataset.c===list;b.classList.toggle('go',on);b.setAttribute('aria-pressed',on)});
+  $('cks').innerHTML=items.map((c,i)=>`<label class="ck" for="ck${i}"><input type="checkbox" id="ck${i}"${ck[i]?' checked':''}><span>${c}</span></label>`).join('');count();
+}
+function count(){const [key,items]=LISTS[list],ck=items.map((_,i)=>$('ck'+i).checked);store.set(key,ck);const n=ck.filter(Boolean).length;$('cbar').style.width=n/items.length*100+'%';$('cnt').textContent=n===items.length?'All done. Stay alert.':`${n} of ${items.length} done`}
+$('ctab').onclick=e=>{const b=e.target.closest('button');if(b){list=b.dataset.c;drawList()}};
+$('cks').onchange=count;$('creset').onclick=()=>{LISTS[list][1].forEach((_,i)=>$('ck'+i).checked=false);count()};
 
-setMode('post');quiz();count();show();
+setMode('post');quiz();drawList();show();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value,mode,qi,ans}));
 hot?.ready?.(d=>{if(!d)return;if(M[d.mode])setMode(d.mode);if(typeof d.post==='string')post.value=d.post;if(Array.isArray(d.ans)){ans=d.ans;qi=d.qi|0;quiz()}show()});
 }
