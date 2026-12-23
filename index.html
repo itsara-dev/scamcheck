@@ -322,7 +322,7 @@ function checkPhone(raw){
 function analyze(src){
   const text=src.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664),hits=[],spans=[],items=[];
   const put=(w,t,y,q)=>hits.push({w,t,y,q});
-  const job=/รับสมัคร|สมัครงาน|หางาน|งาน(ออนไลน์|พาร์ทไทม์|พาร์ตไทม์|เสริม)|รับพนักงาน|เงินเดือน|รายได้|\b(hiring|jobs?|salary|earn|vacancy|work from home)\b/i.test(text);
+  const job=/รับสมัคร|สมัครงาน|หางาน|งาน(ออนไลน์|พาร์ทไทม์|พาร์ตไทม์|เสริม)|รับพนักงาน|เงินเดือน|รายได้|ค่า(สมัคร|อบรม|ประกัน|แรกเข้า|เปิดระบบ)|เริ่มงาน|ทำงาน|ภารกิจ|\b(hiring|hired|jobs?|salary|earn|vacancy|employee|work from home|tasks?|(registration|training|activation|application|joining) fee)\b/i.test(text);
   const shop=!job&&/ขาย|ราคา|เหลือ|บาท|สั่งซื้อ|สั่งเลย|ส่งฟรี|ลด|ปลายทาง|\b(sale|shop|order|buy|price|off|free shipping|cash on delivery|cod)\b/i.test(text);
   for(const r of RULES){
     if(r.shop&&!shop)continue;
