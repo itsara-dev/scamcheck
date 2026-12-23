@@ -4,83 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ตรวจก่อนสมัคร</title>
-<meta name="claude:search" content="Thai-language scam risk checker for job posts, links and phone numbers. Paste a message and it shows a risk score, highlights the suspicious phrases, and explains each reason with next steps. Styled like a pink copy-shop job flyer with tear-off tabs. Also known as a job scam detector, phishing link checker or fraud checker.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Sarabun:wght@400;600;700&display=swap">
+<meta name="claude:search" content="Thai-language scam risk checker for job posts, links and phone numbers, designed like a startup product site in cobalt blue and lime. Paste a message or add a screenshot to get a risk gauge with reasons, save and share results, play a spot-the-scam quiz and tick a pre-job checklist. Also known as a job scam detector, phishing link checker or fraud checker.">
+<meta name="description" content="ตรวจโพสต์งาน ลิงก์ และเบอร์โทร ว่ามีสัญญาณหลอกลวงตรงไหน ใช้ฟรี ตรวจในเครื่องของคุณ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3dff'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23d4ff3a' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffb5ca,#2b0f1a);--ink:light-dark(#26101a,#ffe9ef);--paper:light-dark(#fff,#3d1a28);--red:light-dark(#c30028,#ff8098);--soft:light-dark(#ffe3eb,#50263a);--line:light-dark(#26101a,#c993a6);--hl:light-dark(#ffe44d,#8a6a00);--btn:light-dark(#26101a,#ffb5ca);--btnink:light-dark(#fff,#2b0f1a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f1f);--ink:light-dark(#0d1230,#eef0ff);--mute:light-dark(#4d5373,#aeb4d6);--card:light-dark(#fff,#171b33);--soft:light-dark(#eef0ff,#20264a);--line:light-dark(#d5d9f2,#353c66);--blue:#1f3dff;--link:light-dark(#1f3dff,#9dabff);--lime:#d4ff3a;--bad:light-dark(#d92316,#ff7a6e);--mid:light-dark(#a65a00,#ffb84d);--ok:light-dark(#1f3dff,#9dabff);--hl:light-dark(#e4ff80,#57690f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Kanit,"Noto Sans Thai",sans-serif;line-height:1.3;margin:0}
-h1{font-size:clamp(32px,6vw,50px);font-weight:700}h2{font-size:24px}h3{font-size:18px;font-weight:500}
-p{margin:0}a{color:inherit;text-underline-offset:3px}
-button,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-main,footer{padding:24px max(16px,5vw);max-width:1240px;margin:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.3;font-weight:700}h2{font-size:clamp(27px,4.4vw,40px)}h3{font-size:18px;font-weight:600}
+button,textarea,summary{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:var(--link)}
+.w{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}.sec{padding-block:clamp(44px,7vw,84px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:0;border-radius:12px;background:var(--soft);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.go{background:var(--blue);color:#fff}.btn:hover{filter:brightness(.95)}.btn svg{width:20px;height:20px;flex:none}
+.mute{color:var(--mute)}.sm{font-size:14.5px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;box-shadow:0 0 0 6px var(--blue)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{display:grid;gap:24px}.intro{margin:6px 0 18px;max-width:60ch}
-.flyer{background:var(--paper);box-shadow:0 10px 0 -4px #0003}
-.flyer label{display:block;padding:16px 18px 0;font-weight:700}
-textarea{display:block;width:100%;min-height:210px;border:0;background:none;padding:8px 18px 12px;resize:vertical;font-size:17px;line-height:1.65}
-textarea::placeholder{color:inherit;opacity:.65}
-.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:0 18px 14px;font-size:15px}
-.bar button{border:2px solid var(--line);background:none;padding:4px 16px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px dashed var(--line)}
-.tabs button{border:0;border-left:2px dashed var(--line);background:none;padding:12px 6px;font-size:15px;line-height:1.4}
-.tabs button:first-child{border-left:0}.tabs button:hover,.tabs [aria-pressed=true]{background:var(--soft);font-weight:700}
-@media(min-width:900px){.top{grid-template-columns:1.1fr .9fr;align-items:start}}
+.hero{background:var(--blue);color:#fff;padding-bottom:150px}
+nav{display:flex;align-items:center;gap:22px;padding-block:16px}nav a{color:#fff;text-decoration:none;padding:10px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-right:auto}.logo svg{width:34px;height:34px}
+@media(max-width:640px){nav a:not(.logo):not(.sos){display:none}}
+.sos{background:var(--lime);color:#0d1230!important;padding:8px 16px!important;border-radius:12px;font-weight:600}
+.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.22;max-width:13em;padding-top:clamp(20px,4vw,44px)}
+.hero h1 span{display:inline-block}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:36em;margin-top:12px}
+.tool{margin-top:-116px;display:grid;background:var(--card);border-radius:24px;box-shadow:0 24px 60px -20px #0a144e66,0 0 0 1px var(--line);overflow:hidden}
+.in,.res{padding:clamp(18px,3vw,30px)}.in{display:flex;flex-direction:column;gap:14px}.res{background:var(--soft)}
+@media(min-width:860px){.tool{grid-template-columns:1.1fr .9fr}}
+label{font-weight:600;font-size:18px}
+textarea{width:100%;flex:1;min-height:200px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);resize:vertical}
+textarea:focus{outline:0;border-color:var(--link)}textarea::placeholder{color:var(--mute);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row .go{flex:1 1 150px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--line);border-radius:99px;background:none;min-height:44px;padding:4px 15px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gauge{position:relative;max-width:270px;margin:auto}.gauge svg{display:block;width:100%}.gauge path{fill:none;stroke-width:20;stroke-linecap:round}
+.gauge .v{transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}.gauge b{position:absolute;inset:auto 0 -8px;text-align:center;font-size:66px;line-height:1.1}
+.res{--c:var(--ok)}.res.high{--c:var(--bad)}.res.mid{--c:var(--mid)}
+.verdict{text-align:center;margin:12px 0 18px}.verdict h2{font-size:27px;color:var(--c)}
+.why details{background:var(--card);border-radius:12px;margin-top:8px}.why summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:600;list-style:none;min-height:46px}.why summary::-webkit-details-marker{display:none}
+.why summary span:last-child{margin-left:auto;flex:none;font-size:13.5px;font-weight:500;color:var(--mute)}.why details div{padding:0 14px 13px}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.res .row{margin-top:16px}.res .btn{background:var(--card);flex:1 1 120px}
 </style>
+<header class="hero"><div class="w">
+<nav aria-label="เมนูหลัก"><a class="logo" href="#check"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d4ff3a"/><path d="M8 17l6 6 11-14" fill="none" stroke="#1f3dff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ตรวจก่อนสมัคร</a><a href="#quiz">ฝึกจับผิด</a><a href="#list">เช็กลิสต์</a><a href="#faq">คำถาม</a><a class="sos" href="#sos">โดนหลอกแล้ว</a></nav>
+<h1><span>งานนี้จริงหรือหลอก</span> <span>รู้ก่อนโอน</span></h1>
+<p>วางโพสต์งาน ลิงก์ หรือเบอร์โทร แล้วดูทันทีว่ามีสัญญาณน่าสงสัยตรงไหน เพราะอะไร</p>
+</div></header>
 <main>
-<h1>ตรวจก่อนสมัคร ก่อนกด ก่อนโทร</h1>
-<p class="intro">วางโพสต์งาน ข้อความ ลิงก์ หรือเบอร์โทร แล้วดูว่ามีสัญญาณหลอกลวงตรงไหน</p>
-<div class="top">
-<section class="flyer">
+<div class="w" id="check">
+<div class="tool">
+<section class="in">
 <label for="post">ข้อความที่ต้องการตรวจ</label>
-<textarea id="post" spellcheck="false" placeholder="วางข้อความที่นี่"></textarea>
-<div class="bar"><span id="note">ตรวจในเครื่องของคุณ ไม่ส่งข้อความออกไปไหน</span><button id="clear" type="button">ล้างข้อความ</button></div>
-<div class="tabs" id="tabs" aria-label="ตัวอย่างสมมติ"></div>
+<textarea id="post" spellcheck="false" placeholder="วางโพสต์ ลิงก์ หรือเบอร์โทรที่นี่"></textarea>
+<div class="row"><button class="btn go" id="go" type="button">ดูผลตรวจ</button><button class="btn" id="pick" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-5 4 3 3-3 4 4"/></svg>อ่านจากรูป</button><button class="btn" id="clear" type="button">ล้าง</button></div>
+<input id="file" type="file" accept="image/*" hidden>
+<p id="note" class="sm mute" aria-live="polite"></p>
+<div><p class="sm mute" style="margin-bottom:6px">ลองตัวอย่างสมมติ</p><div class="chips" id="tabs"></div></div>
 </section>
-<style>
-#out{display:grid;gap:18px}
-.score{display:flex;gap:18px;align-items:center}.score b{font:700 76px/1.1 Kanit,sans-serif}
-.high .score b,.high .score h2{color:var(--red)}
-.meter{height:14px;background:var(--paper)}.meter i{display:block;height:100%;background:var(--ink)}.high .meter i{background:var(--red)}
-.why{list-style:none;margin:0;padding:0;display:grid;gap:14px}.why li{border-top:2px solid var(--line);padding-top:10px}
-mark{background:var(--hl);color:inherit;padding:1px 3px;overflow-wrap:anywhere}
-.small{font-size:15px}
-</style>
-<section id="out" aria-live="polite"></section>
+<section class="res" id="res" aria-live="polite"></section>
 </div>
-</main>
+</div>
 <style>
-.more{background:var(--paper)}.more>div{padding:32px max(16px,5vw);max-width:1240px;margin:auto;display:grid;gap:32px}
-.item{border-top:2px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}
-.links{display:flex;flex-wrap:wrap;gap:4px 18px}.links a{padding:9px 0}
-#marked{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:16px;margin-top:10px}
-.do{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
-#copy{border:0;background:var(--btn);color:var(--btnink);padding:8px 20px;justify-self:start}
-@media(min-width:800px){.more>div{grid-template-columns:1fr 1fr}}
-[hidden]{display:none!important}
+.two{display:grid;gap:34px;padding-top:44px}@media(min-width:860px){.two:not(.one){grid-template-columns:1fr 1fr}}
+.two h2{font-size:25px;margin-bottom:12px}#marked{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17.5px;line-height:1.95}
+.item{border-top:1.5px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}.links{display:flex;flex-wrap:wrap;gap:0 18px}.links a{padding:10px 0;font-size:15px}
+#hist{display:grid;gap:0}#hist>div{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:8px 0}#hist b{font-size:24px;width:1.6em;flex:none}#hist .open{flex:1;text-align:left;border:0;background:none;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
 </style>
-<div class="more"><div>
-<section id="mbox"><h2>จุดที่ระบบสะดุดในข้อความ</h2><div id="marked"></div></section>
-<section id="ibox"><h2>ลิงก์และเบอร์ที่พบ</h2><div id="items"></div></section>
-<section><h2>เช็กต่อก่อนตัดสินใจ</h2><ol class="do">
-<li>ค้นชื่อบริษัทที่ <a href="https://datawarehouse.dbd.go.th" target="_blank" rel="noopener">คลังข้อมูลธุรกิจ กรมพัฒนาธุรกิจการค้า</a></li>
-<li>หาเบอร์จากเว็บทางการของบริษัทเอง แล้วโทรถามว่าเปิดรับตำแหน่งนี้จริงไหม อย่าใช้เบอร์ในโพสต์</li>
-<li>อย่าโอนเงินเพื่อให้ได้งาน และอย่าให้รหัส OTP กับใคร</li></ol></section>
-<section><h2>ถ้าโอนเงินหรือให้ข้อมูลไปแล้ว</h2><ol class="do">
-<li>โทร <a href="tel:1441"><strong>1441</strong></a> ศูนย์ AOC ทันที เพื่อขอระงับบัญชีปลายทาง (ตลอด 24 ชั่วโมง)</li>
-<li>แจ้งความที่ <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li>
-<li>เก็บแชต สลิป ลิงก์ และเบอร์ไว้เป็นหลักฐาน</li></ol></section>
-</div></div>
-<footer class="small"><p>รุ่นทดลอง: ประเมินจากคำและรูปแบบของลิงก์กับเบอร์เท่านั้น ยังไม่ได้เทียบกับฐานข้อมูลมิจฉาชีพ คะแนนต่ำไม่ได้แปลว่าปลอดภัย และคะแนนสูงไม่ได้พิสูจน์ว่าผู้โพสต์เป็นมิจฉาชีพ</p></footer>
+<div class="w two" id="found"><section id="mbox"><h2>จุดที่ควรอ่านซ้ำ</h2><div id="marked"></div></section><section id="ibox"><h2>ลิงก์และเบอร์ที่พบ</h2><div id="items"></div></section></div>
+<section class="w" id="hbox" style="padding-top:44px"><h2 style="font-size:25px">ผลที่บันทึกไว้</h2><p class="sm mute" style="margin:4px 0 12px">เก็บในเบราว์เซอร์นี้เท่านั้น สูงสุด 20 รายการ</p><div id="hist"></div></section>
+
+<style>
+.quiz{background:var(--lime);color:#0d1230;margin-top:clamp(44px,7vw,84px)}.quiz .w{display:grid;gap:28px}@media(min-width:860px){.quiz .w{grid-template-columns:.8fr 1.2fr;align-items:center}}
+.quiz h2{font-size:clamp(31px,5vw,50px)}.qc{background:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);min-height:330px;display:flex;flex-direction:column;gap:14px}
+.qc blockquote{margin:0;font-size:19px;line-height:1.7;white-space:pre-line;flex:1}.qc .btn{flex:1 1 140px;background:#eef0ff;color:#0d1230}.qc .btn.go{background:var(--blue);color:#fff}
+.dots{display:flex;gap:6px}.dots i{height:7px;flex:1;border-radius:9px;background:#d5d9f2}.dots .y{background:#1f3dff}.dots .n{background:#d92316}
+</style>
+<section class="quiz sec" id="quiz"><div class="w"><div><h2>คุณจับงานหลอกได้กี่ข้อ</h2><p style="margin-top:10px;font-size:18px">อ่าน 6 ประกาศสมมติ แล้วเลือกว่าน่าสงสัยหรือดูปกติ ตอบแล้วจะบอกจุดสังเกตให้</p></div><div class="qc" id="qc"></div></div></section>
+
+<style>
+.lst{display:grid;gap:30px}@media(min-width:860px){.lst{grid-template-columns:.8fr 1.2fr}}
+.big{font-size:clamp(60px,9vw,96px);line-height:1.15;font-weight:700;color:var(--link)}
+.ck{display:flex;gap:14px;align-items:flex-start;border-top:1.5px solid var(--line);padding:15px 0;font-size:16.5px;font-weight:400;cursor:pointer}.ck input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:8px;display:grid;place-items:center}.ck input:checked{background:var(--blue);border-color:var(--blue)}.ck input:checked::after{content:"";width:13px;height:7px;border:solid var(--lime);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}.ck strong{display:block;font-weight:600}
+</style>
+<section class="w sec lst" id="list"><div><h2>เช็กให้ครบก่อนตอบรับงาน</h2><p class="big" id="cnt">0/6</p><p class="mute" id="cmsg"></p><button class="btn" id="creset" type="button" style="margin-top:14px">เริ่มใหม่</button></div><div id="cks"></div></section>
+
+<style>
+.sosb{background:#d92316;color:#fff}.sosb .w{display:grid;gap:28px}@media(min-width:860px){.sosb .w{grid-template-columns:.8fr 1.2fr;align-items:center}}
+.sosb a{color:#fff}.num{display:block;font-size:clamp(88px,17vw,168px);line-height:1.05;font-weight:700;text-decoration:none}
+.sosb ol{margin:0;padding-left:26px;display:grid;gap:14px;font-size:18px}
+.faq details{border-top:1.5px solid var(--line)}.faq summary{padding:16px 0;font-weight:600;font-size:18px}.faq details p{padding:0 0 18px;max-width:68ch}
+footer{border-top:1.5px solid var(--line);padding-block:26px}
+</style>
+<section class="sosb sec" id="sos"><div class="w"><div><h2>โอนเงินไปแล้ว โทรทันที</h2><a class="num" href="tel:1441">1441</a><p>ศูนย์ AOC ตลอด 24 ชั่วโมง</p></div><ol><li>ขอระงับบัญชีปลายทาง และแจ้งธนาคารของคุณด้วย ยิ่งเร็วยิ่งมีโอกาส</li><li>แจ้งความออนไลน์ที่ <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>เก็บแชต สลิป ลิงก์ และเบอร์ไว้ อย่าลบ</li><li>ถ้าให้รหัสผ่านไป ให้เปลี่ยนทันที ถ้าติดตั้งแอปแปลก ให้ตัดเน็ตแล้วใช้เครื่องอื่นโทร</li><li>ระวังคนที่ทักมาเสนอช่วยเอาเงินคืน มักเป็นการหลอกซ้ำ</li></ol></div></section>
+
+<section class="w sec faq" id="faq"><h2 style="margin-bottom:18px">คำถามที่พบบ่อย</h2>
+<details open><summary>คะแนนต่ำแปลว่าปลอดภัยไหม</summary><p>ไม่ใช่ครับ แปลว่าไม่พบคำหรือรูปแบบที่ระบบรู้จัก เว็บนี้เป็นรุ่นทดลอง ยังไม่ได้เทียบกับฐานข้อมูลมิจฉาชีพ และคะแนนสูงก็ไม่ได้พิสูจน์ว่าผู้โพสต์เป็นมิจฉาชีพ</p></details>
+<details><summary>ข้อความของฉันถูกส่งไปไหนไหม</summary><p>การตรวจทำในเบราว์เซอร์ของคุณ รวมถึงการอ่านรูป ข้อความจะไม่ถูกอัปโหลด ส่วนลิงก์ตรวจเพิ่มเติม เช่น VirusTotal จะส่งเฉพาะชื่อเว็บหรือเบอร์นั้นออกไปเมื่อคุณแตะ</p></details>
+<details><summary>คะแนนคิดจากอะไร</summary><p>ระบบหาสัญญาณ เช่น เก็บเงินก่อนเริ่มงาน ขอรหัส OTP รายได้สูงผิดปกติ และชื่อเว็บที่เลียนแบบของจริง แต่ละข้อมีน้ำหนักต่างกัน แล้วรวมเป็นคะแนน 0–100</p></details>
+<details><summary>ทำไมเบอร์มิจฉาชีพถึงไม่ขึ้นเตือน</summary><p>ตอนนี้ตรวจได้เฉพาะรูปแบบเบอร์ เช่น เป็นเบอร์จากต่างประเทศหรือไม่ ยังไม่มีประวัติการถูกรายงาน ให้แตะค้นชื่อเบอร์เพิ่มเติมจากผลตรวจ</p></details></section>
+</main>
+<footer class="w sm mute"><p>ตรวจก่อนสมัคร รุ่นทดลอง ไม่เกี่ยวข้องกับหน่วยงานรัฐหรือธนาคารใด</p></footer>
 <script>
-/*ENGINE*/
+
 // w = น้ำหนักความเสี่ยง 0-1, รวมกันแบบ 1-(1-w1)(1-w2)...
 const RULES=[
 {w:.7,t:'เรียกเก็บเงินก่อนเริ่มงาน',y:'การให้ผู้สมัครจ่ายเงินเพื่อให้ได้งานเป็นสัญญาณหลอกลวงที่พบบ่อย',r:/(ค่า|เงิน)\s*(สมัคร|ประกัน(?!สังคม|ชีวิต|สุขภาพ|อุบัติเหตุ|กลุ่ม)|มัดจำ|ค้ำประกัน|แรกเข้า|เปิดระบบ|ดำเนินการ|ธรรมเนียม|ชุดฟอร์ม|ยูนิฟอร์ม)|(วาง|จ่าย|โอน)\s*มัดจำ|registration fee|training fee|security deposit/gi},
@@ -196,43 +225,96 @@ function analyze(src){
   const score=Math.min(99,Math.round(100*(1-hits.reduce((p,h)=>p*(1-h.w),1))));
   return{score,level:score>=60?'high':score>=30?'mid':'low',hits,spans,items};
 }
-/*END*/
+
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 const EX=[
 ['งานกดไลก์','รับสมัครด่วนมาก! งานออนไลน์ทำที่บ้าน แค่กดไลก์คลิป\nรายได้ 1,500-3,000 บาท/วัน การันตีรายได้\nไม่ต้องมีประสบการณ์ อายุ 18 ปีขึ้นไป\nมีค่าประกัน 300 บาท คืนให้หลังทำงานครบ 3 วัน\nสนใจทักไลน์ รับจำนวนจำกัด'],
 ['งานออฟฟิศ','บริษัท ตัวอย่างการค้า จำกัด รับสมัครเจ้าหน้าที่ธุรการ 1 ตำแหน่ง\nเงินเดือน 16,000-19,000 บาท มีประกันสังคม\nทำงานจันทร์-ศุกร์ 8.30-17.30 น.\nไม่มีค่าสมัคร ส่งประวัติที่ hr@example.com\nโทร 02-555-0100'],
 ['ลิงก์พัสดุ','พัสดุของคุณตกค้าง กรุณาชำระค่าจัดส่งผ่านลิงก์ภายใน 24 ชั่วโมง\nhttp://thailandpost-parcel-th.example/pay'],
 ['เบอร์แปลก','+697 555 0123']];
-const LV={high:['เสี่ยงสูง','หยุดก่อน อย่าโอนเงินหรือให้ข้อมูล จนกว่าจะยืนยันตัวตนผู้ติดต่อได้'],mid:['ควรระวัง','มีบางจุดที่ต้องตรวจสอบเพิ่มก่อนไปต่อ'],low:['ไม่พบสัญญาณเด่น','ยังไม่ได้แปลว่าปลอดภัย ควรเช็กชื่อบริษัทและช่องทางติดต่อเอง']};
-const post=$('post');let last;
+const LV={high:['เสี่ยงสูง','หยุดก่อน อย่าโอนเงินหรือให้ข้อมูล จนกว่าจะยืนยันตัวตนผู้ติดต่อได้'],mid:['ควรระวัง','มีบางจุดที่ต้องตรวจเพิ่มก่อนไปต่อ'],low:['ไม่พบสัญญาณเด่น','ยังไม่ได้แปลว่าปลอดภัย เช็กชื่อบริษัทและช่องทางติดต่อเองด้วย']};
+const post=$('post'),NOTE='ตรวจในเครื่องของคุณ ไม่อัปโหลดข้อความ';
+let hist=store.get('sc-hist',[]);if(!Array.isArray(hist))hist=[];
+const say=t=>$('note').textContent=t;
+const gauge=n=>`<div class="gauge"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M14 112a96 96 0 0 1 192 0" stroke="var(--line)"/>${n?`<path class="v" pathLength="100" d="M14 112a96 96 0 0 1 192 0" stroke="var(--c)" stroke-dasharray="${n} 200"/>`:''}</svg><b>${n??'–'}</b></div>`;
 $('tabs').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}">${e[0]}</button>`).join('');
 function draw(){
-  const s=post.value,ex=EX.findIndex(e=>e[1]===s);
+  const s=post.value,ex=EX.findIndex(e=>e[1]===s),o=$('res');
   document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ex));
-  $('note').textContent=ex<0?'ตรวจในเครื่องของคุณ ไม่ส่งข้อความออกไปไหน':'นี่คือตัวอย่างสมมติ แตะ “ล้างข้อความ” แล้ววางของคุณ';
-  const o=$('out');
-  if(!s.trim()){o.className='';o.innerHTML='<h2>รอข้อความของคุณ</h2><p>วางทั้งโพสต์ได้เลย ระบบจะแยกลิงก์และเบอร์โทรให้เอง หรือแตะตัวอย่างด้านล่างกระดาษ</p>';$('mbox').hidden=$('ibox').hidden=true;return}
-  const r=last=analyze(s),[n,a]=LV[r.level];
-  o.className=r.level;
-  o.innerHTML=`<div class="score"><b>${r.score}</b><div><h2>${n}</h2><p class="small">คะแนนความเสี่ยง เต็ม 100</p></div></div><div class="meter"><i style="width:${r.score}%"></i></div><p><strong>${a}</strong></p>`+
-  (r.hits.length?`<ul class="why">${r.hits.map(h=>`<li><h3>${esc(h.t)}</h3><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</li>`).join('')}</ul>`:'')+'<button id="copy" type="button">คัดลอกผลตรวจ</button>';
-  $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`ผลตรวจ: ${n} (${r.score}/100)\n${r.hits.map(h=>'- '+h.t+(h.q.length?': '+h.q.join(', '):'')).join('\n')}\n${a}`);b.textContent='คัดลอกแล้ว'}catch{b.textContent='คัดลอกไม่ได้ในหน้านี้'}};
+  if(!s.trim()){o.className='res';o.innerHTML=gauge(null)+'<div class="verdict"><h2>รอข้อความของคุณ</h2><p>วางทั้งโพสต์ได้เลย ระบบแยกลิงก์และเบอร์ให้เอง</p></div>';$('found').hidden=true;return}
+  const r=analyze(s),[n,a]=LV[r.level];
+  o.className='res '+r.level;
+  o.innerHTML=gauge(r.score)+`<div class="verdict"><h2>${n}</h2><p>${a}</p></div><div class="why">${r.hits.map((h,i)=>`<details${i?'':' open'}><summary><span>${esc(h.t)}</span><span>${h.w>=.6?'น้ำหนักมาก':h.w>=.3?'ปานกลาง':'น้อย'}</span></summary><div><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</div></details>`).join('')}</div><div class="row"><button class="btn" id="save" type="button">บันทึกผล</button><button class="btn" id="share" type="button">แชร์ผล</button></div>`;
+  $('save').onclick=e=>{hist=[{s,n:r.score,l:r.level,d:Date.now()},...hist.filter(h=>h.s!==s)].slice(0,20);e.currentTarget.textContent=store.set('sc-hist',hist)?'บันทึกแล้ว':'บันทึกได้ชั่วคราว';drawHist()};
+  $('share').onclick=async e=>{const b=e.currentTarget,t=`ผลตรวจ: ${n} (${r.score}/100)\n${r.hits.map(h=>'- '+h.t).join('\n')}\n${a}`;
+    try{if(navigator.share&&!window.claude)await navigator.share({title:'ตรวจก่อนสมัคร',text:t,url:location.origin+location.pathname});else{await navigator.clipboard.writeText(t);b.textContent='คัดลอกแล้ว'}}catch(x){if(x.name!=='AbortError')b.textContent='แชร์ไม่ได้ในหน้านี้'}};
   let p=0,m='';
   for(const [x,y] of r.spans.sort((a,b)=>a[0]-b[0])){if(y<=p)continue;const st=Math.max(x,p);m+=esc(s.slice(p,st))+'<mark>'+esc(s.slice(st,y))+'</mark>';p=y}
-  $('marked').innerHTML=m+esc(s.slice(p));$('mbox').hidden=!r.spans.length;
-  $('ibox').hidden=!r.items.length;
+  $('marked').innerHTML=m+esc(s.slice(p));
+  $('mbox').hidden=!r.spans.length;$('ibox').hidden=!r.items.length;$('found').hidden=!r.spans.length&&!r.items.length;
+  $('found').classList.toggle('one',!r.spans.length||!r.items.length);
   $('items').innerHTML=r.items.map(i=>{const q=encodeURIComponent(i.name),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
-    return `<div class="item"><h3>${esc(i.name)}</h3>${i.ok?`<p>${esc(i.ok)}</p>`:''}${i.flags.length?`<ul>${i.flags.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>`:i.ok?'':'<p>ไม่พบรูปแบบผิดปกติในชื่อเว็บ</p>'}<div class="links small">${i.kind==='url'?l('https://www.virustotal.com/gui/domain/'+q,'ตรวจใน VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Google Safe Browsing')+l('https://who.is/whois/'+q,'ดูอายุโดเมน'):l('https://www.google.com/search?q='+encodeURIComponent('"'+i.name+'" มิจฉาชีพ'),'ค้นว่ามีคนเตือนไหม')}</div></div>`}).join('')+'<p class="small">ลิงก์ตรวจเพิ่มเติมจะส่งเฉพาะชื่อเว็บหรือเบอร์นั้นไปยังบริการภายนอกเมื่อคุณแตะ</p>';
+    return `<div class="item"><h3>${esc(i.name)}</h3>${i.ok?`<p>${esc(i.ok)}</p>`:''}${i.flags.length?`<ul>${i.flags.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>`:i.ok?'':'<p>ไม่พบรูปแบบผิดปกติในชื่อเว็บ</p>'}<div class="links">${i.kind==='url'?l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Google Safe Browsing')+l('https://who.is/whois/'+q,'ดูอายุโดเมน'):l('https://www.google.com/search?q='+encodeURIComponent('"'+i.name+'" มิจฉาชีพ'),'ค้นว่ามีคนเตือนไหม')}</div></div>`}).join('');
 }
-let t;post.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,250)});
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){post.value=EX[b.dataset.i][1];post.dispatchEvent(new Event('input',{bubbles:true}))}};
-$('clear').onclick=()=>{post.value='';post.dispatchEvent(new Event('input',{bubbles:true}));post.focus()};
-post.value=EX[0][1];draw();
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value}));
-hot?.ready?.(d=>{if(typeof d?.post==='string'){post.value=d.post;draw()}});
+function drawHist(){
+  $('hbox').hidden=!hist.length;
+  $('hist').innerHTML=hist.map((h,i)=>`<div><b style="color:var(--${{high:'bad',mid:'mid'}[h.l]||'ok'})">${+h.n}</b><button class="open" type="button" data-o="${i}">${esc(String(h.s).replace(/\s+/g,' ').slice(0,120))}<br><span class="sm mute">${new Date(h.d).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</span></button><button class="btn" type="button" data-x="${i}">ลบ</button></div>`).join('');
+}
+const setText=v=>{post.value=v;post.dispatchEvent(new Event('input',{bubbles:true}));draw()};
+const toResult=()=>{if(matchMedia('(max-width:859px)').matches)$('res').scrollIntoView({block:'start'})};
+$('hist').onclick=e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]');if(o){setText(hist[o.dataset.o].s);$('check').scrollIntoView()}else if(x){hist.splice(x.dataset.x,1);store.set('sc-hist',hist);drawHist()}};
+let t;post.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,250);say(NOTE)});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setText(EX[b.dataset.i][1])};
+$('clear').onclick=()=>{setText('');post.focus()};
+$('go').onclick=()=>{draw();if(!post.value.trim())post.focus();else toResult()};
+
+// อ่านข้อความจากรูปในเครื่อง ด้วย Tesseract.js (โหลดเมื่อใช้ครั้งแรก)
+$('pick').hidden=!!window.claude;
+const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+const tidy=s=>s.replace(/([\u0e00-\u0e7f])[ \t]+(?=[\u0e00-\u0e7f])/g,'$1').replace(/ํา/g,'ำ').replace(/\n{2,}/g,'\n').trim();
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const b=$('pick');b.disabled=true;say('กำลังเตรียมตัวอ่านรูป ครั้งแรกอาจใช้เวลาสักครู่');let w;
+  try{
+    await lib();
+    w=await Tesseract.createWorker(['tha','eng'],1,{logger:m=>{if(m.status==='recognizing text')say(`กำลังอ่านรูป ${Math.round(m.progress*100)}%`)}});
+    const x=tidy((await w.recognize(f)).data.text);
+    if(x){setText(x);say('อ่านรูปแล้ว ตัวอักษรอาจเพี้ยน ตรวจแก้ในช่องข้อความก่อนเชื่อผล')}else say('ไม่พบตัวอักษรในรูป ลองใช้รูปที่ชัดขึ้น');
+  }catch{say('อ่านรูปไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือพิมพ์ข้อความแทน')}
+  finally{w?.terminate();b.disabled=false}
+};
+
+const Q=[
+['แอดมินตอบแชต ทำที่บ้าน วันละ 2,500 บาท\nโอนค่าเปิดระบบ 199 บาท เริ่มงานได้เลย',1,'เก็บเงินก่อนเริ่มงาน แถมรายได้สูงเกินลักษณะงาน'],
+['ร้านกาแฟย่านอารีย์ รับบาริสต้า 1 คน\nวันละ 450 บาท นัดคุยที่ร้านได้ทุกวัน 10.00-16.00 น.',0,'รายได้สมเหตุผล มีสถานที่ให้ไปเจอจริง และไม่ขอเงิน'],
+['ยินดีด้วย คุณผ่านการคัดเลือก\nกรุณาแจ้งรหัส OTP ที่ได้รับทาง SMS เพื่อยืนยันตัวพนักงาน',1,'นายจ้างไม่มีเหตุผลต้องใช้ OTP รหัสนี้ใช้เข้าบัญชีของคุณได้'],
+['รีวิวโรงแรมรับเงิน 3 งานแรกจ่ายจริงทันที\nงานต่อไปเติมเงิน 500 รับคืน 650',1,'จ่ายจริงช่วงแรกคือเหยื่อล่อ ยอดที่ให้เติมจะเพิ่มขึ้นจนถอนไม่ได้'],
+['บริษัทบัญชี รับพนักงานประจำ เงินเดือน 18,000-22,000 บาท\nส่งประวัติทางอีเมลบริษัท สัมภาษณ์ที่สำนักงาน ไม่มีค่าใช้จ่าย',0,'ดูปกติ แต่ยังควรค้นชื่อบริษัทและโทรเบอร์ทางการก่อนไปสัมภาษณ์'],
+['งานต่างประเทศ เงินเดือน 60,000 ไม่ใช้วุฒิ ไม่ต้องทำวีซ่าทำงาน\nมีรถรับถึงบ้าน เดินทางคืนนี้',1,'ไม่มีเอกสารทำงานถูกกฎหมายและเร่งเดินทาง เสี่ยงถูกหลอกไปบังคับทำงาน']];
+let qi=0,ans=[];
+function quiz(){
+  const c=$('qc'),dots=`<div class="dots">${Q.map((_,i)=>`<i class="${ans[i]===undefined?'':ans[i]?'y':'n'}"></i>`).join('')}</div>`,sc=ans.filter(Boolean).length;
+  if(qi>=Q.length){c.innerHTML=dots+`<blockquote><strong style="font-size:46px">${sc} จาก ${Q.length}</strong>\n${sc===Q.length?'ตาไวมาก ส่งต่อให้คนในบ้านลองดู':sc>3?'เกือบครบ ลองทบทวนข้อที่พลาดอีกรอบ':'มิจฉาชีพทำให้ดูจริงได้มาก ลองใหม่แล้วสังเกตเรื่องเงินกับรหัสก่อน'}</blockquote><button class="btn go" id="again" type="button">เล่นอีกครั้ง</button>`;$('again').onclick=()=>{qi=0;ans=[];quiz()};return}
+  const [q,bad]=Q[qi];
+  c.innerHTML=dots+`<blockquote>${esc(q)}</blockquote><div class="row" id="qa"><button class="btn" type="button" data-a="1">น่าสงสัย</button><button class="btn" type="button" data-a="0">ดูปกติ</button></div>`;
+  $('qa').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const ok=+b.dataset.a===bad;ans[qi]=ok;
+    c.innerHTML=`<div class="dots">${Q.map((_,i)=>`<i class="${ans[i]===undefined?'':ans[i]?'y':'n'}"></i>`).join('')}</div><blockquote>${esc(q)}</blockquote><p role="status"><strong>${ok?'ถูกต้อง':'ยังไม่ใช่'} ข้อนี้${bad?'น่าสงสัย':'ดูปกติ'}</strong><br>${Q[qi][2]}</p><button class="btn go" id="next" type="button">${qi+1<Q.length?'ข้อต่อไป':'ดูคะแนน'}</button>`;
+    $('next').onclick=()=>{qi++;quiz()};$('next').focus({preventScroll:true})};
+}
+const C=[['ค้นชื่อบริษัทแล้วมีตัวตน','ดูที่คลังข้อมูลธุรกิจ datawarehouse.dbd.go.th'],['โทรถามผ่านเบอร์ทางการแล้ว','หาเบอร์จากเว็บบริษัทเอง ไม่ใช้เบอร์ในโพสต์'],['ไม่ต้องจ่ายเงินใด ๆ ก่อนเริ่มงาน','รวมค่าประกัน ค่าอบรม และค่าชุด'],['รู้สถานที่ทำงานและได้คุยกับคนจริง','พบกันในที่ทำงานหรือวิดีโอคอลแบบเปิดกล้อง'],['ได้อ่านสัญญาจ้างแล้ว','มีชื่อนายจ้าง หน้าที่ ค่าจ้าง และวันจ่าย'],['ยังไม่ได้ให้ OTP รหัสผ่าน หรือยืมบัญชี','สำเนาบัตรควรขีดคร่อมและเขียนว่าใช้ทำอะไร']];
+let ck=store.get('sc-check',[]);if(!Array.isArray(ck))ck=[];
+$('cks').innerHTML=C.map((c,i)=>`<label class="ck" for="ck${i}"><input type="checkbox" id="ck${i}"${ck[i]?' checked':''}><span><strong>${c[0]}</strong><span class="mute">${c[1]}</span></span></label>`).join('');
+const count=()=>{ck=C.map((_,i)=>$('ck'+i).checked);store.set('sc-check',ck);const n=ck.filter(Boolean).length;$('cnt').textContent=n+'/'+C.length;$('cmsg').textContent=n===C.length?'ครบแล้ว ความเสี่ยงลดลงมาก แต่ยังต้องสังเกตต่อ':'ข้อไหนยังไม่ครบ ให้ถามผู้ว่าจ้างก่อน'};
+$('cks').onchange=count;$('creset').onclick=()=>{C.forEach((_,i)=>$('ck'+i).checked=false);count()};
+
+post.value=EX[0][1];say(NOTE);draw();drawHist();quiz();count();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value,qi,ans}));
+hot?.ready?.(d=>{if(typeof d?.post==='string'){post.value=d.post;draw()}if(Array.isArray(d?.ans)){ans=d.ans;qi=d.qi|0;quiz()}});
 }
 </script>
 </body>
