@@ -34,7 +34,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:gr
 .dock{display:none}
 @media(max-width:700px){.top a:not(.logo){display:none}.dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.dock a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:13px;color:var(--mute);text-decoration:none;border-radius:12px}.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dock a[aria-current]{color:var(--link);font-weight:600}}
 </style>
-<header class="top"><nav class="w" aria-label="Main"><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d4ff3a"/><path d="M8 17l6 6 11-14" fill="none" stroke="#1f3dff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Scamcheck</a><a href="#start">Check</a><a href="#quiz">Quiz</a><a href="#checklist">Checklist</a><a href="#saved">Saved</a><a href="#help">Help</a></nav></header>
+<header class="top"><nav class="w" aria-label="Main"><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d4ff3a"/><path d="M8 17l6 6 11-14" fill="none" stroke="#1f3dff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Scamcheck</a><a href="#start">Check</a><a href="#quiz">Quiz</a><a href="#add">Any tab</a><a href="#checklist">Checklist</a><a href="#saved">Saved</a><a href="#help">Help</a></nav></header>
 <main>
 
 <style>
@@ -54,7 +54,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:gr
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{border:0;border-radius:22px;background:var(--soft);padding:20px;min-height:clamp(150px,24vw,190px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:20px;font-weight:600;line-height:1.25}.pick button:first-child{background:var(--blue);color:#fff}.pick button:hover{filter:brightness(.96)}
 .pick svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
+<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#add" style="flex:1 1 100%;background:var(--lime);color:#0d1230">Check any tab</a><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
 
 <style>
 .back{display:inline-block;padding:10px 0;margin:-10px 0 8px;text-decoration:none;font-weight:600}
@@ -87,6 +87,24 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 .qc blockquote{margin:0;font-size:21px;line-height:1.6;white-space:pre-line;flex:1}.qc .btn{flex:1 1 130px;background:#eef0ff;color:#0d1230}.qc .btn.go{background:var(--blue);color:#fff;flex:none}
 .dots{display:flex;gap:6px}.dots i{height:7px;flex:1;border-radius:9px;background:#d5d9f2}.dots .y{background:#1f3dff}.dots .n{background:#d92316}
 </style>
+<style>
+.card{text-align:center;border-radius:28px;padding:clamp(28px,6vw,48px) 20px;background:var(--soft)}.card svg{width:104px;height:104px;margin-bottom:10px}
+.card h1{font-size:clamp(34px,7vw,50px)}.addr{font-size:clamp(19px,4vw,25px);overflow-wrap:anywhere;margin:14px 0;color:var(--mute)}.addr b{color:var(--ink)}
+.card.good{background:var(--lime);color:#0d1230}.card.good .addr,.card.good .addr b{color:#0d1230}.card.high{background:#d92316;color:#fff}.card.high .addr,.card.high .addr b{color:#fff}.card.mid{background:#ffc24a;color:#0d1230}.card.mid .addr,.card.mid .addr b{color:#0d1230}
+.browser{background:var(--soft);border-radius:22px;padding:14px 14px 34px;margin-bottom:26px}.browser .ln{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:9px 14px;color:var(--mute);font-size:15px}.browser .fav{display:flex;gap:10px;align-items:center;border:2px dashed var(--link);border-radius:12px;padding:9px 14px;margin:10px 0 26px;font-size:15px;color:var(--link);font-weight:600}
+#mark{display:flex;width:max-content;max-width:100%;margin:auto;align-items:center;gap:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:20px;border-radius:18px;padding:12px 22px 12px 12px;cursor:grab;box-shadow:0 14px 26px -12px #1f3dffaa;-webkit-user-drag:element}#mark svg{width:42px;height:42px;pointer-events:none}
+.steps{padding-left:24px;margin:0;display:grid;gap:10px;font-size:18px}
+#dropall{position:fixed;inset:0;z-index:9;background:#1f3dfff2;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700}
+</style>
+<section class="view" id="v-site"><div class="pg"><div id="site"></div></div></section>
+<section class="view" id="v-add"><div class="pg"><h1>Check any tab</h1>
+<div class="browser"><div class="ln">https://any-website.com</div><div class="fav">Drop the icon on your bookmarks bar</div><a id="mark" href="#add"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d4ff3a"/><path d="M8 17l6 6 11-14" fill="none" stroke="#1f3dff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Official?</a></div>
+<p id="mnote" class="mute" aria-live="polite" style="margin-bottom:8px"></p>
+<h2>Computer</h2><ol class="steps"><li>Show the bookmarks bar</li><li>Drag the blue icon onto it</li><li>Click it on any site</li></ol>
+<h2>iPad or iPhone</h2><ol class="steps"><li>Tap Copy code</li><li>In Safari, bookmark this page and name it Official?</li><li>Open Bookmarks, hold it, tap Edit</li><li>Replace its address with the code</li><li>On any site, open Bookmarks and tap Official?</li></ol>
+<div class="row"><button class="btn go" id="mcopy" type="button">Copy code</button></div>
+<h2>Or drag a link</h2><p>Drop any link anywhere on Scamcheck.</p></div></section>
+<div id="dropall" hidden>Drop to check</div>
 <section class="view" id="v-quiz"><div class="pg"><h1>Can you spot the scam?</h1><div class="qc" id="qc"></div></div></section>
 
 <style>
@@ -126,23 +144,51 @@ const RULES=[
 ];
 // name, often-copied keywords, real domains
 const BRANDS=[
-['Kasikornbank',['kasikorn','kbank','kplus'],['kasikornbank.com','kbank.co.th','kasikornbank.co.th','kbtg.tech']],
-['SCB',['scb','scbeasy'],['scb.co.th','scbeasy.com','scb.com','scbx.com','scbam.com']],
-['Bangkok Bank',['bangkokbank','bualuang'],['bangkokbank.com','bualuang.co.th','bualuang.fund']],
+['Kasikornbank',['kasikorn','kbank','kplus'],['kasikornbank.com','kbtg.tech']],
+['SCB',['scb','scbeasy'],['scb.co.th','scbeasy.com','scbx.com','scbam.com']],
+['Bangkok Bank',['bangkokbank','bualuang'],['bangkokbank.com','bualuang.co.th']],
 ['Krungthai',['krungthai','ktb'],['krungthai.com','ktb.co.th','krungthai-axa.co.th']],
 ['Krungsri',['krungsri'],['krungsri.com','krungsriasset.com']],
-['Thailand Post',['thailandpost','thaipost'],['thailandpost.co.th','thailandpost.com','thaipost.net']],
+['ttb',['ttbbank','ttb'],['ttbbank.com']],
+['Government Savings Bank',['gsb'],['gsb.or.th']],
+['BAAC',['baac'],['baac.or.th']],
+['GH Bank',['ghbank'],['ghbank.co.th']],
+['UOB Thailand',['uob'],['uob.co.th']],
+['CIMB Thai',['cimbthai'],['cimbthai.com']],
+['TrueMoney',['truemoney'],['truemoney.com']],
+['PayPal',['paypal'],['paypal.com']],
+['Thailand Post',['thailandpost','thaipost'],['thailandpost.co.th']],
+['Thai Post (news)',[],['thaipost.net']],
 ['Flash Express',['flashexpress'],['flashexpress.com','flashexpress.co.th']],
-['Shopee',['shopee'],['shopee.co.th','shopee.com','shopee.sg']],
-['Lazada',['lazada'],['lazada.co.th','lazada.com','lazada.sg']],
+['J&T Express',['jtexpress'],['jtexpress.co.th']],
+['PEA',[],['pea.co.th']],['MEA',[],['mea.or.th']],
+['AIS',[],['ais.th','ais.co.th']],['True',[],['true.th']],
+['Shopee',['shopee'],['shopee.co.th','shopee.com']],
+['Lazada',['lazada'],['lazada.co.th','lazada.com']],
+['Amazon',[],['amazon.com']],
 ['JobThai',['jobthai'],['jobthai.com']],
 ['Jobsdb',['jobsdb'],['jobsdb.com']],
-['LINE',['line'],['line.me','line.biz','linecorp.com','lycorp.co.jp']],
-['Facebook',['facebook'],['facebook.com','fb.com','facebook.net']],
-['TikTok',['tiktok'],['tiktok.com','tiktokv.com']],
-['Google',['google'],['google.com','google.co.th','goo.gl']]
+['JOBBKK',['jobbkk'],['jobbkk.com']],
+['JobTopGun',['jobtopgun'],['jobtopgun.com']],
+['Indeed',[],['indeed.com']],
+['LinkedIn',['linkedin'],['linkedin.com']],
+['LINE',['line'],['line.me','line.biz','linecorp.com','lycorp.co.jp','lin.ee']],
+['Facebook',['facebook'],['facebook.com','fb.com']],
+['Instagram',['instagram'],['instagram.com']],
+['TikTok',['tiktok'],['tiktok.com']],
+['YouTube',['youtube'],['youtube.com','youtu.be']],
+['X',[],['x.com','twitter.com']],
+['WhatsApp',['whatsapp'],['whatsapp.com','wa.me']],
+['Telegram',['telegram'],['telegram.org','t.me']],
+['Google',['google'],['google.com','google.co.th','forms.gle']],
+['Apple',['apple','icloud'],['apple.com','icloud.com']],
+['Microsoft',['microsoft'],['microsoft.com','live.com','office.com']],
+['Netflix',['netflix'],['netflix.com']],
+['Grab',[],['grab.com']],['Agoda',['agoda'],['agoda.com']],['Booking.com',[],['booking.com']]
 ];
-const SHORT=['bit.ly','tinyurl.com','t.co','cutt.ly','rebrand.ly','is.gd','shorturl.at','shorturl.asia','rb.gy','s.id','t.ly','ow.ly'];
+// real sites and hosts where any member can publish a page or profile
+const OPEN=['sites.google.com','docs.google.com','forms.gle','drive.google.com','facebook.com','instagram.com','tiktok.com','youtube.com','x.com','twitter.com','line.me','lin.ee','t.me','wa.me','telegram.org','github.io','netlify.app','vercel.app','web.app','firebaseapp.com','pages.dev','blogspot.com','wixsite.com','weebly.com','wordpress.com','claude.ai'];
+const SHORT=['bit.ly','goo.gl','tinyurl.com','t.co','cutt.ly','rebrand.ly','is.gd','shorturl.at','shorturl.asia','rb.gy','s.id','t.ly','ow.ly'];
 const ODD=['xyz','top','vip','icu','click','cc','buzz','cyou','sbs','cfd','rest','shop','live','work','loan','win','bet'];
 const TLD='com|net|org|co|th|io|me|info|biz|app|dev|ai|asia|online|site|store|ee|ly|gl|gd|at|id|sg|cn|example|'+ODD.join('|');
 const ends=(h,d)=>h===d||h.endsWith('.'+d);
@@ -155,7 +201,7 @@ function checkUrl(raw){
   const f=[];let u;
   try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch{return null}
   const h=u.hostname.toLowerCase().replace(/^www\./,''),add=(w,t)=>f.push({w,t});
-  const own=BRANDS.find(b=>b[2].some(d=>ends(h,d))),gov=/\.(go|ac|mi)\.th$/.test(h);
+  const own=BRANDS.find(b=>b[2].some(d=>ends(h,d))),gov=/\.(go|ac|mi)\.th$/.test(h),open=OPEN.some(d=>ends(h,d));
   if(!own&&!gov){
     const plain=h.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/5/g,'s'),parts=new Set([...h.split(/[.-]/),...plain.split(/[.-]/)]);
     const b=BRANDS.find(b=>b[1].some(k=>k.length<6?parts.has(k):h.includes(k)||plain.includes(k)||[...parts].some(p=>near(p,k))));
@@ -170,7 +216,20 @@ function checkUrl(raw){
   if(ODD.includes(h.split('.').pop()))add(.25,'Domain ending often seen in scams');
   if((h.match(/-/g)||[]).length>=2)add(.2,'Many hyphens in the name');
   if(u.protocol==='http:')add(.2,'Not encrypted (http)');
-  return{kind:'url',raw,name:h,flags:f,ok:own?`Matches the ${own[0]} domain`:gov?'Thai institution domain':''};
+  return{kind:'url',raw,name:h,flags:f,own:own?.[0],gov,open,ok:open?'Anyone can publish here':own?`Matches the ${own[0]} domain`:gov?'Thai institution domain':''};
+}
+// the part of the address its owner controls, e.g. shop.example.co.th -> example.co.th
+const root=h=>{const p=h.split('.');return /^[\d.]+$/.test(h)?h:p.slice(/^(co|com|go|ac|or|in|net|mi|org|gov|edu)$/.test(p.at(-2))&&p.at(-1).length===2?-3:-2).join('.')};
+function checkSite(raw){
+  const it=/^\S+\.\S+$/.test(raw)?checkUrl(raw):null;if(!it||!it.name.includes('.'))return null;
+  const risk=1-it.flags.reduce((p,f)=>p*(1-f.w),1);
+  const [level,title,text]=it.open?['mid','Real site, open to anyone',(it.own?`This is ${it.own}, but any member`:'Anyone')+' can post here. Check who made this page.']
+    :it.own?['good','Official',`Real ${it.own} domain.`]
+    :it.gov?['good','Official','Reserved for Thai government, military or schools.']
+    :risk>=.6?['high','Not official',it.flags[0].t+'.']
+    :risk>=.3?['mid','Be careful',it.flags[0].t+'.']
+    :['low','Can’t confirm','Not on our official list. That alone doesn’t make it fake.'];
+  return{...it,level,title,text,root:root(it.name)};
 }
 function checkPhone(raw){
   let d=raw.replace(/[^\d+]/g,'');const f=[];let ok='';
@@ -258,19 +317,44 @@ $('modes').innerHTML=Object.entries(M).filter(([k])=>k!=='shot'||canShot).map(([
 function setMode(k){mode=M[k]?k:'post';const m=M[mode];$('ask').textContent=m[1];post.placeholder=m[2];post.rows=m[3];$('drop').hidden=mode!=='shot';$('sample').hidden=!m[4];say(NOTE)}
 $('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){post.value='';setMode(b.dataset.m);go('check')}};
 
-const V=['home','start','check','result','quiz','checklist','saved','help'];
+const V=['home','start','check','result','quiz','checklist','saved','help','site','add'];
 const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
 function show(){
-  let v=location.hash.slice(1);if(!V.includes(v))v='home';
+  let v=location.hash.slice(1);
+  if(v.startsWith('site=')){let u=v.slice(5);try{u=decodeURIComponent(u)}catch{}v=drawSite(u)}else if(v==='site')v='start';
+  if(!V.includes(v))v='home';
   if(v==='result'&&!post.value.trim())v='start';
   document.body.className=v;
   V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
-  const cur=/start|check$|result/.test(v)?['start','check']:[v];
+  const cur=/start|check$|result|site/.test(v)?['start','check']:[v];
   document.querySelectorAll('.top a:not(.logo),.dock a').forEach(a=>cur.includes(a.hash.slice(1))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(v==='result')draw();if(v==='saved')drawHist();
   scrollTo({top:0,behavior:'instant'});
 }
 addEventListener('hashchange',show);
+const goSite=u=>go('site='+encodeURIComponent(u));
+const ICON={good:'<path d="M14 25l7 7 14-16"/>',high:'<path d="M16 16l16 16M32 16L16 32"/>',mid:'<path d="M24 13v14M24 34v.2"/>',low:'<path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.800.9-2.5 1.9-2.5 4M24 34v.2"/>'};
+function drawSite(raw){
+  const r=checkSite(raw.trim()),again='<div class="row"><a class="btn go" href="#start">New check</a><a class="btn" href="#add">Check any tab</a></div>';
+  if(!r){$('site').innerHTML='<div class="card"><h1>Not a web address</h1><p>Try something like example.com</p></div>'+again;return'site'}
+  const q=encodeURIComponent(r.name),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`,pre=r.name.slice(0,r.name.length-r.root.length);
+  $('site').innerHTML=`<div class="card ${r.level}"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke-width="3"/>${ICON[r.level]}</svg><h1>${r.title}</h1><p class="addr">${esc(pre)}<b>${esc(r.root)}</b></p><p>${esc(r.text)}</p></div><p class="mute" style="margin-top:14px">Make sure this matches your address bar.</p>${r.flags.length?`<h2>Details</h2><ul>${r.flags.map(f=>`<li>${esc(f.t)}</li>`).join('')}</ul>`:''}<h2>Look deeper</h2><div class="links">${l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age')}</div>`+again;
+  return'site';
+}
+// bookmark icon: opens Scamcheck with the current tab's site only, never its full path
+const HOME=location.protocol==='https:'&&!window.claude?location.origin+location.pathname:'https://itsara-dev.github.io/scamcheck/';
+const CODE=`javascript:(()=>{const u='${HOME}#site='+encodeURIComponent(location.origin);window.open(u)||(location.href=u)})()`;
+$('mark').href=CODE;
+$('mark').onclick=e=>{e.preventDefault();$('mnote').textContent='Drag it to your bookmarks bar. On a phone or iPad, use Copy code.'};
+$('mcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(CODE)}catch{ok=false}$('mcopy').textContent=ok?'Copied':'Couldn’t copy'};
+let own=false;
+addEventListener('dragstart',()=>own=true);addEventListener('dragend',()=>own=false);
+const isLink=e=>!own&&[...e.dataTransfer.types].some(t=>/uri-list|text\/plain/.test(t));
+addEventListener('dragover',e=>{if(isLink(e)){e.preventDefault();$('dropall').hidden=false}});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)$('dropall').hidden=true});
+addEventListener('drop',e=>{$('dropall').hidden=true;if(!isLink(e))return;e.preventDefault();
+  const t=(e.dataTransfer.getData('text/uri-list').split('\n').find(x=>x&&x[0]!=='#')||e.dataTransfer.getData('text/plain')).trim();
+  if(!t)return;if(/^\S+\.\S+$/.test(t))goSite(t);else{setMode('post');post.value=t;go('result')}});
 
 function draw(){
   const s=post.value,r=analyze(s),[n,a]=LV[r.level],o=$('res');
@@ -295,7 +379,7 @@ $('hist').onclick=e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[
 post.addEventListener('input',()=>say(NOTE));
 $('sample').onclick=()=>{post.value=M[mode][4];say('Made-up sample. Tap Check now.')};
 $('clear').onclick=()=>{post.value='';say(NOTE);post.focus()};
-$('go').onclick=()=>{if(post.value.trim())go('result');else{say(mode==='shot'?'Choose a screenshot first.':'Paste something first.');if(mode!=='shot')post.focus()}};
+$('go').onclick=()=>{const t=post.value.trim();if(mode==='link'&&/^\S+\.\S+$/.test(t))goSite(t);else if(t)go('result');else{say(mode==='shot'?'Choose a screenshot first.':'Paste something first.');if(mode!=='shot')post.focus()}};
 // On-device screenshot reading with Tesseract.js, loaded on first use
 const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 const tidy=s=>s.replace(/([\u0e00-\u0e7f])[ \t]+(?=[\u0e00-\u0e7f])/g,'$1').replace(/ํา/g,'ำ').replace(/\n{2,}/g,'\n').trim();
