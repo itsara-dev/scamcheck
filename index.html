@@ -4,74 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scamcheck</title>
-<meta name="claude:search" content="Multi-screen scam risk checker for job posts, links and phone numbers in Thai or English, designed like Thai road signs, with a tappable traffic light on the home screen. Start from a home screen, choose what to check, paste it, and get a result shown as a road sign with short reasons and a full check log. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
+<meta name="claude:search" content="Multi-screen scam risk checker for job posts, links and phone numbers in Thai or English, with a calm, minimal look in soft grey and muted blue. Start from a home screen, choose what to check, paste it, and get a result screen with a risk gauge and short reasons. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
 <meta name="description" content="Check job posts, links and phone numbers for scam signs. Free and private.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='3.5' transform='rotate(45 16 16)' fill='%23ffb81c' stroke='%231d2529' stroke-width='1.6'/%3E%3Cpath d='M10.5 16.5l4 4 7.5-9' fill='none' stroke='%231d2529' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4b7c'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Scamcheck">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Anuphan:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Anuphan:wght@400;600&display=swap">
 <style>
-/* Road-sign system: green = guide sign, amber = warning, red = stop, white = information */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#162026);--ink:light-dark(#1d2529,#f1f5f5);--mute:light-dark(#56636a,#aebbc0);--card:light-dark(#fff,#202d34);--soft:light-dark(#edf2f3,#26353d);--line:light-dark(#c9d3d6,#42535c);--sign:#00654f;--link:light-dark(#00654f,#7fd9bf);--amber:#ffb81c;--red:#c9261c;--tar:#1d2529;--sky:light-dark(#b5dcea,#17384c);--bad:light-dark(#c9261c,#ff8a7f);--mid:light-dark(#8a5a00,#ffc64a);--ok:light-dark(#56636a,#aebbc0);--hl:light-dark(#ffe19a,#6f5200);--disp:"Barlow Semi Condensed",Anuphan,"Arial Narrow",sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181f);--ink:light-dark(#1f2633,#e9ecf2);--mute:light-dark(#5d6678,#a7afbf);--card:light-dark(#fff,#1d222c);--soft:light-dark(#f3f5f8,#232935);--line:light-dark(#dde1e8,#373f4e);--blue:light-dark(#2f4b7c,#3d5d96);--link:light-dark(#2f4b7c,#a9bfe8);--lime:light-dark(#e3e9f3,#2c3750);--bad:light-dark(#a93a32,#f0a29b);--mid:light-dark(#83600f,#e3c078);--ok:light-dark(#4d6a9b,#a9bfe8);--hl:light-dark(#f7e8bd,#57481f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2{font-family:var(--disp);font-weight:700;line-height:1.05}h2{font-size:27px}h3{font-size:18px;font-weight:600}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Onest,Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:700}h2{font-size:clamp(27px,4.4vw,40px)}h3{font-size:18px;font-weight:600}
 button,textarea,summary{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:var(--link)}
-.w{width:100%;max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 20px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:600;text-decoration:none;color:var(--ink);text-align:center}
-.btn.go{background:var(--sign);color:#fff;border-color:var(--sign);box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4px #fff}.btn:hover{filter:brightness(.94)}
-.mute{color:var(--mute)}.sm{font-size:15px}[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--tar);outline-offset:2px;box-shadow:0 0 0 6px var(--amber)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}.sec{padding-block:clamp(44px,7vw,84px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:0;border-radius:12px;background:var(--soft);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.go{background:var(--blue);color:#fff}.btn:hover{filter:brightness(.95)}.btn svg{width:20px;height:20px;flex:none}
+.mute{color:var(--mute)}.sm{font-size:14.5px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;box-shadow:0 0 0 6px var(--blue)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-main{flex:1;display:grid}.view{display:none}.view.on{display:block}
-.pg{max-width:720px;margin:auto;padding:clamp(24px,5vw,52px) max(16px,4vw) 124px}.pg>h1{font-size:clamp(38px,7vw,58px);margin-bottom:22px}
-.top{background:var(--bg);border-bottom:2px solid var(--line)}.home .top{background:var(--sky);border-color:transparent}
-.top nav{display:flex;align-items:center;gap:4px;padding-block:10px}.top a{color:inherit;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500}.top a[aria-current]{box-shadow:inset 0 -3px var(--link);border-radius:0}
-.top .logo{display:flex;align-items:center;gap:8px;font:700 25px var(--disp);margin-right:auto;padding-left:0}.logo svg{width:42px;height:42px}
-.dock{display:none}#fab{position:fixed;z-index:6;right:28px;bottom:28px;width:72px;height:72px;border-radius:50%;border:4px solid var(--tar);background:var(--amber);color:var(--tar);display:grid;place-items:center;padding:0;box-shadow:0 0 0 4px var(--card)}#fab svg{width:32px;height:32px}#fab:active{transform:scale(.94)}
-#fab svg,.dock svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:700px){.top a:not(.logo){display:none}#fab{right:auto;left:calc(50% - 36px);bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-.dock{display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.dock a{display:grid;justify-items:center;gap:1px;padding:6px 0;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none}.dock a:nth-child(3){grid-column:4}.dock svg{width:24px;height:24px}.dock a[aria-current]{color:var(--link);font-weight:700}}
+body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:grid}
+.view{display:none}.view.on{display:block;animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.pg{max-width:760px;margin:auto;padding:clamp(24px,5vw,56px) max(16px,4vw) 110px}.pg>h1{font-size:clamp(32px,5.5vw,48px);line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+.top{border-bottom:1.5px solid var(--line);background:var(--bg)}.home .top{background:var(--soft);border-color:transparent}
+.top nav{display:flex;align-items:center;gap:6px;padding-block:12px}.top a{color:inherit;text-decoration:none;padding:9px 13px;border-radius:10px}.top a[aria-current]{background:var(--soft);font-weight:600}
+.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-right:auto;padding-left:0;background:none!important}.logo svg{width:34px;height:34px}
+.dock{display:none}
+@media(max-width:700px){.top a:not(.logo){display:none}.dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.dock a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:13px;color:var(--mute);text-decoration:none;border-radius:12px}.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dock a[aria-current]{color:var(--link);font-weight:600}}
 </style>
-<header class="top"><nav class="w" aria-label="Main"><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3.5" transform="rotate(45 16 16)" fill="#ffb81c" stroke="#1d2529" stroke-width="1.6"/><path d="M10.5 16.5l4 4 7.5-9" fill="none" stroke="#1d2529" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scamcheck</a><a href="#start">Check</a><a href="#quiz">Quiz</a><a href="#add">Any tab</a><a href="#checklist">Checklist</a><a href="#saved">Saved</a><a href="#help">Help</a></nav></header>
+<header class="top"><nav class="w" aria-label="Main"><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f4b7c"/><path d="M8 17l6 6 11-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Scamcheck</a><a href="#start">Check</a><a href="#quiz">Quiz</a><a href="#add">Any tab</a><a href="#checklist">Checklist</a><a href="#saved">Saved</a><a href="#help">Help</a></nav></header>
 <main>
 
 <style>
-.home main{background:var(--sky)}#v-home{position:relative;overflow:hidden;min-height:100%}
-.scene{position:absolute;inset:auto 0 0;width:100%;height:46%}
-.hm{position:relative;display:grid;gap:34px;padding-block:clamp(14px,4vw,64px) 200px}
-.hm h1{font-size:clamp(56px,10.5vw,118px);line-height:.92;letter-spacing:-.01em;max-width:6.5em}.hm .p{font-size:21px;font-weight:500;margin:12px 0 20px}
-.lime{font-size:20px;min-height:58px;padding-inline:28px}.ghost{color:var(--ink);font-weight:600;padding:14px 16px;display:inline-block}
-.gan{position:relative;padding-top:34px;display:flex;gap:14px;align-items:flex-start}
-.gan::before{content:"";position:absolute;top:6px;left:0;right:-100vw;height:14px;background:#75848b;border-bottom:4px solid #56646b}
-.gan>*{position:relative}.gan>*::before{content:"";position:absolute;top:-14px;left:50%;width:10px;height:16px;margin-left:-5px;background:#56646b}
-.sig{flex:none;background:var(--tar);border-radius:16px;padding:9px;display:grid;gap:8px}.sig button{width:58px;height:58px;border-radius:50%;border:0;padding:0;background:#3a464c;box-shadow:inset 0 3px 0 #0c1113;transition:background .15s}.sig .r[aria-pressed=true]{background:#ff4030}.sig .y[aria-pressed=true]{background:#ffc02e}.sig .g[aria-pressed=true]{background:#1fce83}
-.board{flex:1;max-width:560px;min-height:209px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-/* a road sign: solid field with an inset border */
-.sign{border-radius:14px;padding:24px 22px;background:var(--sign);color:#fff;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 8px #fff}
-.sign.high{background:var(--red);box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 8px #fff}.sign.mid{background:var(--amber);color:var(--tar);box-shadow:inset 0 0 0 5px var(--amber),inset 0 0 0 8px var(--tar)}.sign.low{background:#fff;color:var(--tar);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px var(--tar),0 0 0 1px var(--line)}
-.adr{font:700 clamp(31px,6.2vw,56px)/1.02 var(--disp);overflow-wrap:anywhere}.adr u{text-decoration:none;display:inline-block;line-height:.95;border-radius:.14em;padding:0 .12em;margin:0 .05em;background:var(--amber);color:var(--tar)}
-.hint{font-weight:600;margin-top:12px}
-@media(min-width:860px){.hm{grid-template-columns:1fr 1.05fr;gap:48px;align-items:start;padding-bottom:280px}.gan{padding-top:46px}.gan::before{top:18px}}
+.home main{background:var(--soft)}#v-home{overflow:hidden}
+.hero{display:grid;gap:44px;padding-block:clamp(36px,7vw,90px) 120px;align-items:center}@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(42px,6.4vw,70px);line-height:1.06;letter-spacing:-.03em}.hero .p{font-size:clamp(18px,2.2vw,21px);margin:18px 0 28px}
+.btn.lime{background:var(--blue);color:#fff;font-size:18px;min-height:56px;padding-inline:28px;border-radius:16px}.ghost{color:var(--link);padding:14px 18px;display:inline-block}
+.phone{width:min(300px,80%);margin:auto;background:#1f2633;border-radius:42px;padding:11px;position:relative;box-shadow:0 24px 44px -26px #1f263399}
+.scr{background:#f3f5f8;color:#1f2633;border-radius:32px;padding:20px 16px 88px;display:grid;gap:10px;font-size:15px;line-height:1.45}.scr b{text-align:center;font-weight:600;padding-bottom:6px}
+.bub{background:#fff;border-radius:18px 18px 18px 5px;padding:11px 14px;margin-right:22px}.bub.me{background:#2f4b7c;color:#fff;border-radius:18px 18px 5px 18px;margin:0 0 0 auto}.bub mark{background:#f6dcd9}
+.alert{position:absolute;left:-18px;right:-18px;bottom:34px;background:#fff;color:#1f2633;border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-weight:600;line-height:1.3;box-shadow:0 14px 28px -14px #1f263399,0 0 0 1px #dde1e8}.alert i{color:#a93a32;font-style:normal;font-size:40px;font-weight:700;line-height:1}
 </style>
-<section class="view" id="v-home"><svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150C160 90 290 130 420 105S700 60 860 100s240 10 340 30v270H0z" style="fill:light-dark(#8fbfc4,#1b4551)"/><path d="M0 180c200-40 400-20 600-20s420-24 600 14v226H0z" style="fill:light-dark(#5f9c86,#123c38)"/><path d="M572 164h56l400 236H172z" style="fill:light-dark(#4b565c,#0e171b)"/><path d="M572 164h5L214 400h-42zM623 164h5l400 236h-42z" fill="#fff"/><path d="M598.5 172h3l1.5 18h-6zM596 204h8l3 34h-14zM591 258h18l5 48h-28zM583 330h34l8 70h-50z" fill="#ffb81c"/></svg>
-<div class="w hm"><div><h1>Real job or scam?</h1><p class="p">Read the signs before you pay.</p><a class="btn go lime" href="#start">Start a check</a><a class="ghost" href="#quiz">Take the quiz</a></div>
-<div><div class="gan"><div class="sig" id="sig" role="group" aria-label="Try each light"><button class="r" type="button" data-l="r" aria-label="Red example"></button><button class="y" type="button" data-l="y" aria-label="Yellow example"></button><button class="g" type="button" data-l="g" aria-label="Green example"></button></div><div class="sign board" id="board" aria-live="polite"></div></div><p class="hint">Tap a light</p></div></div></section>
+<section class="view w" id="v-home"><div class="hero"><div><h1>Real job or scam?</h1><p class="p">Find out before you pay.</p><a class="btn lime" href="#start">Start a check</a><a class="ghost" href="#quiz">Take the quiz</a></div>
+<div class="phone" role="img" aria-label="Sample chat with a fake job offer, flagged as high risk"><div class="scr" aria-hidden="true"><b>New job offer</b><div class="bub">Hi! Easy online job, 3,000 baht/day</div><div class="bub me">How do I start?</div><div class="bub">Just pay a <mark>300 baht deposit</mark> first</div></div><div class="alert" aria-hidden="true"><i>91</i><span>High risk<br>Asks for money upfront</span></div></div></div></section>
 
 <style>
-.dest{padding:14px 20px}.dest button{display:flex;width:100%;align-items:center;gap:18px;min-height:80px;border:0;border-top:3px solid #ffffff66;background:none;color:#fff;font:700 clamp(29px,6vw,38px)/1 var(--disp);text-align:left;padding:8px 6px}.dest button:first-child{border:0}.dest button:hover{color:#ffd77a}.dest svg{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dest button:focus-visible{outline-color:#fff}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.row .go{flex:1 1 180px}.row .btn{min-height:54px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{border:0;border-radius:22px;background:var(--soft);padding:20px;min-height:clamp(150px,24vw,190px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:20px;font-weight:600;line-height:1.25}.pick svg{color:var(--link)}.pick button:hover{filter:brightness(.96)}
+.pick svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="sign dest" id="modes"></div><div class="row" style="margin-top:18px"><a class="btn" href="#add" style="flex:1 1 100%;background:var(--amber);color:var(--tar);border-color:var(--tar)">Check from any app</a><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
+<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#add" style="flex:1 1 100%;background:var(--lime)">Check from any app</a><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
 
 <style>
-.back{display:inline-block;padding:10px 0;margin:-10px 0 6px;font-weight:600}
-textarea{display:block;width:100%;padding:16px 18px;border:3px solid var(--ink);border-radius:10px;background:var(--card);resize:vertical;font-size:19px}textarea:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 4px var(--amber)}textarea::placeholder{color:var(--mute);opacity:1}
-#drop{width:100%;border:3px dashed var(--mute);border-radius:10px;background:var(--soft);min-height:200px;font:700 26px var(--disp);margin-bottom:14px}#note{margin-top:14px}
+.back{display:inline-block;padding:10px 0;margin:-10px 0 8px;text-decoration:none;font-weight:600}
+textarea{display:block;width:100%;padding:16px 18px;border:2px solid var(--line);border-radius:18px;background:var(--card);resize:vertical;font-size:18px}textarea:focus{outline:0;border-color:var(--link)}textarea::placeholder{color:var(--mute);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.row .go{flex:1 1 180px;min-height:54px;font-size:18px}.row .btn{min-height:54px}
+#drop{width:100%;border:2.5px dashed var(--line);border-radius:22px;background:var(--soft);min-height:220px;font-size:19px;font-weight:600;margin-bottom:14px}#note{margin-top:14px}
 </style>
 <section class="view" id="v-check"><div class="pg"><a class="back" href="#start">Back</a><h1><label for="post" id="ask" style="font:inherit">Paste the job post</label></h1>
 <button id="drop" type="button" hidden>Choose a screenshot</button><input id="file" type="file" accept="image/*" hidden>
@@ -80,63 +70,77 @@ textarea{display:block;width:100%;padding:16px 18px;border:3px solid var(--ink);
 <p id="note" class="mute" aria-live="polite"></p></div></section>
 
 <style>
-.res{--c:#75848b}.res.high{--c:var(--red)}.res.mid{--c:var(--amber)}
-/* score as a speed-limit sign */
-.vd{display:flex;gap:clamp(16px,4vw,30px);align-items:center;margin:6px 0 26px}.gauge{flex:none;width:clamp(132px,34vw,184px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--tar);border:clamp(15px,4vw,21px) solid var(--c);display:grid;place-items:center;box-shadow:0 0 0 2px var(--line)}.gauge b{font:700 clamp(62px,16vw,88px)/1 var(--disp)}.vd h1{font-size:clamp(36px,8vw,56px);margin-bottom:8px}
-.why details{border-top:2px solid var(--line)}.why summary{display:flex;gap:10px;align-items:center;padding:11px 0;font-weight:600;font-size:18px;list-style:none;min-height:50px}.why summary::-webkit-details-marker{display:none}.why summary span:last-child{margin-left:auto;flex:none;font-size:15px;font-weight:500;color:var(--mute)}.why details div{padding:0 0 14px}
-mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}
-.pg h2{margin:36px 0 10px}#marked{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:18px}
-.item{border-top:2px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}.links{display:flex;flex-wrap:wrap;gap:0 20px}.links a{padding:10px 0;font-weight:500}
+.res{--c:var(--ok)}.res.high{--c:var(--bad)}.res.mid{--c:var(--mid)}
+.gauge{position:relative;max-width:300px;margin:auto}.gauge svg{display:block;width:100%}.gauge path{fill:none;stroke-width:20;stroke-linecap:round}.gauge .v{animation:g .8s cubic-bezier(.2,.8,.2,1)}@keyframes g{from{stroke-dasharray:0 200}}.gauge b{position:absolute;inset:auto 0 -8px;text-align:center;font-size:74px;line-height:1.1}
+.verdict{text-align:center;margin:14px 0 26px}.verdict h1{font-size:36px;color:var(--c)}
+.why details{background:var(--soft);border-radius:14px;margin-top:8px}.why summary{display:flex;gap:10px;align-items:center;padding:12px 16px;font-weight:600;list-style:none;min-height:50px}.why summary::-webkit-details-marker{display:none}.why summary span:last-child{margin-left:auto;flex:none;font-size:14px;font-weight:500;color:var(--mute)}.why details div{padding:0 16px 14px}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.pg h2{font-size:24px;margin:34px 0 10px}#marked{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.item{border-top:1.5px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item ul{margin:4px 0;padding-left:20px}.links{display:flex;flex-wrap:wrap;gap:0 18px}.links a{padding:10px 0;font-size:15px}
 </style>
 <section class="view" id="v-result"><div class="pg"><a class="back" href="#check">Edit</a><div id="res" class="res"></div>
 <div id="mbox"><h2>Red flags</h2><div id="marked"></div></div><div id="ibox"><h2>Links and numbers</h2><div id="items"></div></div>
 <div class="row" style="margin-top:34px"><a class="btn go" href="#start">New check</a><a class="btn" href="#checklist">Checklist</a></div></div></section>
 
 <style>
-.verdict{display:flex;gap:18px;align-items:center;padding:28px 24px}.verdict .sig{padding:8px;gap:7px;border-radius:14px}.verdict .sig i{width:38px;height:38px;border-radius:50%;background:#3a464c;box-shadow:inset 0 2px 0 #0c1113}.verdict .r{background:#ff4030!important}.verdict .y{background:#ffc02e!important}.verdict .g{background:#1fce83!important}
-.verdict h1{font-size:clamp(25px,5vw,32px);margin-bottom:8px}.verdict .adr{margin-bottom:10px}.verdict .adr span{opacity:.72}
-.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:20px 1fr auto;gap:0 12px;border-top:2px solid var(--line);padding:9px 0}.log svg{width:20px;height:20px;margin-top:4px}.log span{color:var(--mute);overflow-wrap:anywhere;grid-column:2/4;line-height:1.4}.log em{font-style:normal;font-size:15px;font-weight:600;grid-row:1;grid-column:3}
-.browser{background:var(--soft);border-radius:12px;padding:14px 14px 30px;margin-bottom:26px}.browser .ln{background:var(--card);border-radius:8px;padding:9px 14px;color:var(--mute)}.browser .fav{border:2px dashed var(--link);border-radius:8px;padding:9px 14px;margin:10px 0 24px;color:var(--link);font-weight:600}
-#mark{display:flex;width:max-content;max-width:100%;margin:auto;align-items:center;gap:10px;background:var(--sign);color:#fff;text-decoration:none;font:700 27px var(--disp);border-radius:10px;padding:12px 24px 12px 14px;cursor:grab;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;-webkit-user-drag:element}#mark svg{width:48px;height:48px;pointer-events:none}
+.quiz main{background:var(--soft)}
+.qc{background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:26px;padding:clamp(20px,4vw,34px);min-height:380px;display:flex;flex-direction:column;gap:16px}
+.qc blockquote{margin:0;font-size:21px;line-height:1.6;white-space:pre-line;flex:1}.qc .btn{flex:1 1 130px;background:var(--soft)}.qc .btn.go{background:var(--blue);color:#fff;flex:none}
+.dots{display:flex;gap:6px}.dots i{height:7px;flex:1;border-radius:9px;background:#dde1e8}.dots .y{background:#2f4b7c}.dots .n{background:#b8473e}
+</style>
+<style>
+.card{text-align:center;border-radius:28px;padding:clamp(28px,6vw,48px) 20px;background:var(--soft)}.card svg{width:104px;height:104px;margin-bottom:10px}
+.lamps{display:flex;gap:12px;justify-content:center;background:#1f2633;border-radius:99px;padding:12px 16px;width:max-content;margin:0 auto 18px}.lamps i{width:38px;height:38px;border-radius:50%;background:#465063}.lamps .r{background:#d9655b}.lamps .y{background:#e6b84f}.lamps .g{background:#5cb385}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:18px 1fr auto;gap:0 12px;align-items:start;border-top:1.5px solid var(--line);padding:12px 0}.log li>i{width:16px;height:16px;border-radius:50%;margin-top:6px;border:2px solid var(--mute)}.log .green>i{background:#4a9c70;border-color:#4a9c70}.log .yellow>i{background:#d9a53a;border-color:#d9a53a}.log .red>i{background:#b8473e;border-color:#b8473e}.log span{color:var(--mute);overflow-wrap:anywhere;grid-column:2}.log em{font-style:normal;font-size:14px;font-weight:600;grid-row:1;grid-column:3}
+.card h1{font-size:clamp(34px,7vw,50px)}.addr{font-size:clamp(19px,4vw,25px);overflow-wrap:anywhere;margin:14px 0;color:var(--mute)}.addr b{color:var(--ink)}
+.card.good{background:light-dark(#e8f3ec,#1e3428)}.card.mid{background:light-dark(#fbf3dd,#38301a)}.card.high{background:light-dark(#fbeae8,#3d2322)}.card.high h1{color:var(--bad)}.card.mid h1{color:var(--mid)}.card.good h1{color:light-dark(#2c6b47,#9ad5b2)}
+.browser{background:var(--soft);border-radius:22px;padding:14px 14px 34px;margin-bottom:26px}.browser .ln{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:9px 14px;color:var(--mute);font-size:15px}.browser .fav{display:flex;gap:10px;align-items:center;border:2px dashed var(--link);border-radius:12px;padding:9px 14px;margin:10px 0 26px;font-size:15px;color:var(--link);font-weight:600}
+#mark{display:flex;width:max-content;max-width:100%;margin:auto;align-items:center;gap:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:20px;border-radius:18px;padding:12px 22px 12px 12px;cursor:grab;box-shadow:0 8px 18px -10px #1f263380;-webkit-user-drag:element}#mark svg{width:42px;height:42px;pointer-events:none}
 .steps{padding-left:24px;margin:0;display:grid;gap:10px;font-size:18px}
-#dropall{position:fixed;inset:0;z-index:9;background:var(--sign);color:#fff;display:grid;place-items:center;font:700 52px var(--disp)}
-.ios{position:relative;height:270px;overflow:hidden;background:var(--sky);border-radius:12px;margin-bottom:24px}.ios>div{position:absolute;left:50%;top:32px;width:230px;height:420px;margin-left:-115px;background:var(--tar);border-radius:38px;padding:10px}.ios>div>div{height:100%;background:#edf2f3;border-radius:29px;padding:16px 14px;color:#1d2529;font-size:15px}.ios p{background:#fff;border-radius:10px;padding:6px 12px;text-align:center}.ios i{display:block;height:13px;border-radius:4px;background:#c9d3d6;margin-top:14px}
-.ios b{position:absolute;right:2px;top:128px;width:64px;height:64px;border-radius:20px;background:#1d2529cc;display:grid;place-items:center}.ios b::before{content:"";width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff55}
-.code{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-wrap:anywhere;margin:10px 0}
+#dropall{position:fixed;inset:0;z-index:9;background:#2f4b7cf2;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700}
 </style>
 <section class="view" id="v-site"><div class="pg"><div id="site"></div></div></section>
 <section class="view" id="v-add"><div class="pg"><h1>Check any tab</h1>
-<div class="browser"><div class="ln">https://any-website.com</div><div class="fav">Drop the icon on your bookmarks bar</div><a id="mark" href="#add"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3.5" transform="rotate(45 16 16)" fill="#ffb81c" stroke="#1d2529" stroke-width="1.6"/><path d="M10.5 16.5l4 4 7.5-9" fill="none" stroke="#1d2529" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Official?</a></div>
+<div class="browser"><div class="ln">https://any-website.com</div><div class="fav">Drop the icon on your bookmarks bar</div><a id="mark" href="#add"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f4b7c"/><path d="M8 17l6 6 11-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Official?</a></div>
 <p id="mnote" class="mute" aria-live="polite" style="margin-bottom:8px"></p>
-<h2>Computer</h2><ol class="steps"><li>Show the bookmarks bar</li><li>Drag the Official? sign onto it</li><li>Click it on any site</li></ol>
+<h2>Computer</h2><ol class="steps"><li>Show the bookmarks bar</li><li>Drag the blue icon onto it</li><li>Click it on any site</li></ol>
 <h2>iPad or iPhone</h2><div class="row" style="margin:0 0 18px"><a class="btn go" href="#button">Use the round button</a></div><p style="margin-bottom:10px">Or save it as a bookmark:</p><ol class="steps"><li>Tap Copy code</li><li>In Safari, bookmark this page and name it Official?</li><li>Open Bookmarks, hold it, tap Edit</li><li>Replace its address with the code</li><li>On any site, open Bookmarks and tap Official?</li></ol>
 <div class="row"><button class="btn go" id="mcopy" type="button">Copy code</button></div>
-<h2>Or drag a link</h2><p>Drop any link anywhere on Scamcheck.</p></div></section><section class="view" id="v-button"><div class="pg"><h1>One tap, any app</h1>
+<h2>Or drag a link</h2><p>Drop any link anywhere on Scamcheck.</p></div></section>
+<style>
+.ios{position:relative;height:270px;overflow:hidden;background:var(--blue);border-radius:26px;margin-bottom:24px}.ios>div{position:absolute;left:50%;top:32px;width:230px;height:420px;margin-left:-115px;background:#1f2633;border-radius:38px;padding:10px}.ios>div>div{height:100%;background:#f3f5f8;border-radius:29px;padding:16px 14px;color:#1f2633;font-size:14px}.ios p{background:#fff;border-radius:10px;padding:7px 12px;text-align:center}.ios i{display:block;height:13px;border-radius:9px;background:#dde1e8;margin-top:14px}
+.ios b{position:absolute;right:2px;top:128px;width:64px;height:64px;border-radius:20px;background:#1f2633cc;display:grid;place-items:center}.ios b::before{content:"";width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff55}
+.code{background:var(--soft);border-radius:14px;padding:14px 16px;overflow-wrap:anywhere;margin:10px 0}
+</style>
+<section class="view" id="v-button"><div class="pg"><h1>One tap, any app</h1>
 <div class="ios" role="img" aria-label="iPhone with the round AssistiveTouch button on screen"><div aria-hidden="true"><div><p>any-website.com</p><i></i><i style="width:70%"></i><i style="width:85%"></i></div><b></b></div></div>
 <p>Use the round iPhone button to check a page or copied text.</p>
 <h2>1. Make the shortcut</h2><ol class="steps"><li>Open the Shortcuts app and tap +</li><li>Add the action <strong>URL Encode</strong></li><li>Add the action <strong>Open URLs</strong> and paste this link, right before the blue encoded text:<div class="code" id="scode"></div><button class="btn go" id="scopy" type="button">Copy link</button></li><li>Tap the info button and turn on <strong>Receive What’s On Screen</strong></li><li>At the top, set the input to URLs and Text only, and “If there’s no input” to <strong>Get Clipboard</strong></li><li>In URL Encode, choose <strong>Shortcut Input</strong></li><li>Name it Scamcheck and tap Done</li></ol>
 <h2>2. Put it on the round button</h2><ol class="steps"><li>Settings, Accessibility, Touch, AssistiveTouch</li><li>Turn on <strong>AssistiveTouch</strong></li><li>Under Custom Actions, tap <strong>Double-Tap</strong></li><li>Choose <strong>Scamcheck</strong></li></ol>
 <h2>3. Use it</h2><ol class="steps"><li>In Safari, double-tap the round button</li><li>In LINE or Facebook, copy the text or link first</li></ol>
-<p class="mute" style="margin-top:22px">Your iPhone may ask for permission the first time. Tap Allow.</p></div></section><div id="dropall" hidden>Drop to check</div>
-
-<style>
-.quiz main{background:var(--amber)}#v-quiz{color:var(--tar)}
-.qc{background:#fff;border-radius:14px;padding:clamp(24px,5vw,38px);min-height:380px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px var(--tar)}
-.qc blockquote{margin:0;font-size:22px;font-weight:500;line-height:1.45;white-space:pre-line;flex:1}.qc .row{margin:0}.qc .btn{flex:1 1 120px;background:#fff;color:var(--tar);border-color:var(--tar)}.qc .btn.go{background:var(--sign);color:#fff;border-color:var(--sign);flex:none}
-.dots{display:flex;gap:6px}.dots i{height:8px;flex:1;border-radius:2px;background:#d3dbdd}.dots .y{background:#00805f}.dots .n{background:var(--red)}
-</style>
+<p class="mute" style="margin-top:22px">Your iPhone may ask for permission the first time. Tap Allow.</p></div></section>
+<div id="dropall" hidden>Drop to check</div>
 <section class="view" id="v-quiz"><div class="pg"><h1>Can you spot the scam?</h1><div class="qc" id="qc"></div></div></section>
 
 <style>
-.ck{display:flex;gap:14px;align-items:center;border-top:2px solid var(--line);padding:16px 0;font-size:19px;font-weight:500;cursor:pointer}.ck input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:3px solid var(--ink);border-radius:6px;display:grid;place-items:center}.ck input:checked{background:var(--sign);border-color:var(--sign)}.ck input:checked::after{content:"";width:14px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
-.bar{height:14px;border-radius:3px;background:var(--soft);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--sign);transition:width .3s}
-#hist>div{display:flex;gap:14px;align-items:center;border-top:2px solid var(--line);padding:10px 0}#hist b{font:700 34px var(--disp);width:1.3em;flex:none}#hist .open{flex:1;text-align:left;border:0;background:none;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
-.help main{background:var(--red)}#v-help,#v-help a{color:#fff}.num{display:block;font:700 clamp(150px,38vw,300px)/.86 var(--disp);letter-spacing:-.03em;text-decoration:none;margin:0 0 12px -.03em}
-#v-help ol{padding-left:26px;display:grid;gap:12px;font-size:20px;font-weight:500;margin:28px 0}#v-help details{border-top:2px solid #ffffff80}#v-help summary{padding:14px 0;font-weight:600;font-size:18px}#v-help details p{padding-bottom:16px}
+.ck{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:16px 0;font-size:18px;cursor:pointer}.ck input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:2px solid var(--mute);border-radius:9px;display:grid;place-items:center}.ck input:checked{background:var(--blue);border-color:var(--blue)}.ck input:checked::after{content:"";width:14px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+#hist>div{display:flex;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:10px 0}#hist b{font-size:26px;width:1.6em;flex:none}#hist .open{flex:1;text-align:left;border:0;background:none;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
 </style>
-<section class="view" id="v-checklist"><div class="pg"><h1>Before you say yes</h1><div class="bar"><i id="cbar"></i></div><p class="mute" id="cnt" style="margin-bottom:18px"></p><div id="cks"></div><button class="btn" id="creset" type="button" style="margin-top:14px">Reset</button></div></section><section class="view" id="v-saved"><div class="pg"><h1>Saved checks</h1><div id="hist"></div></div></section><section class="view" id="v-help"><div class="pg"><h1>Already paid? Call now.</h1><a class="num" href="tel:1441">1441</a><p>Thailand anti-scam hotline, 24 hours</p><ol><li>Ask 1441 and your bank to freeze the transfer</li><li>File a report at <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>Keep chats, slips and links as evidence</li></ol><details open><summary>Does a low score mean it’s safe?</summary><p>No. It means we found no known warning signs. This beta doesn’t check a scammer database yet, and a high score isn’t proof of a scam.</p></details><details><summary>How are websites judged?</summary><p>By the address only. Green means it’s on our official list or has a restricted ending. Yellow and red need a specific sign, shown in the log. Small, new or unlisted sites are never marked down for that.</p></details>
+<section class="view" id="v-checklist"><div class="pg"><h1>Before you say yes</h1><div class="bar"><i id="cbar"></i></div><p class="mute" id="cnt" style="margin-bottom:18px"></p><div id="cks"></div><button class="btn" id="creset" type="button" style="margin-top:14px">Reset</button></div></section>
+<section class="view" id="v-saved"><div class="pg"><h1>Saved checks</h1><div id="hist"></div></div></section>
+
+<style>
+.num{color:var(--bad)!important;display:block;font-size:clamp(110px,26vw,220px);line-height:1;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+#v-help ol{padding-left:26px;display:grid;gap:12px;font-size:19px;margin:30px 0}#v-help details{border-top:1.5px solid var(--line)}#v-help summary{padding:15px 0;font-weight:600}#v-help details p{padding-bottom:16px}
+</style>
+<section class="view" id="v-help"><div class="pg"><h1>Already paid? Call now.</h1><a class="num" href="tel:1441">1441</a><p>Thailand anti-scam hotline, 24 hours</p><ol><li>Ask 1441 and your bank to freeze the transfer</li><li>File a report at <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>Keep chats, slips and links as evidence</li></ol><details open><summary>Does a low score mean it’s safe?</summary><p>No. It means we found no known warning signs. This beta doesn’t check a scammer database yet, and a high score isn’t proof of a scam.</p></details><details><summary>How are websites judged?</summary><p>By the address only. Green means it’s on our official list or has a restricted ending. Yellow and red need a specific sign, shown in the log. Small, new or unlisted sites are never marked down for that.</p></details>
 <details><summary>Is my text private?</summary><p>Yes. Text and screenshots are checked on your device and never uploaded. Outside lookup links send only that domain or number, when you tap them.</p></details><details><summary>Can it look up phone numbers?</summary><p>Only the number’s format, such as overseas calls. It can’t see scam reports yet.</p></details><p class="sm" style="margin-top:18px">Scamcheck beta. Not affiliated with any bank or government agency.</p></div></section>
 </main>
+<style>
+#fab{position:fixed;z-index:6;right:28px;bottom:28px;width:72px;height:72px;border-radius:50%;border:5px solid var(--card);background:var(--blue);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 8px 20px -8px #1f263380}#fab svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#fab:active{transform:scale(.94)}
+@media(max-width:700px){#fab{right:auto;left:calc(50% - 36px);bottom:calc(26px + env(safe-area-inset-bottom,0px))}.dock{grid-template-columns:1fr 1fr 84px 1fr 1fr!important}.dock a:nth-child(3){grid-column:4}}
+</style>
 <button id="fab" type="button" aria-label="Paste and check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 2.5h6v4H9zM8.5 14l2.5 2.5 4.5-5"/></svg></button>
 <nav class="dock" aria-label="Tabs"><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#start"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11l2 2 4-4"/></svg>Check</a><a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.1"/></svg>Quiz</a><a href="#help"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Help</a></nav>
 <script>
@@ -400,17 +404,15 @@ function show(){
 }
 addEventListener('hashchange',show);
 const goSite=u=>go('site='+encodeURIComponent(u));
-// log marks repeat the road-sign shapes, so status never depends on colour alone
-const ICON={green:'<circle cx="10" cy="10" r="8.5" fill="#00805f"/>',yellow:'<path d="M10 .8L19.2 10 10 19.2.8 10z" fill="#ffb81c" stroke="#1d2529"/>',red:'<path d="M6.2 1h7.6L19 6.2v7.6L13.8 19H6.2L1 13.8V6.2z" fill="#c9261c"/>',info:'<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>'};
+const ICON={good:'<path d="M14 25l7 7 14-16"/>',high:'<path d="M16 16l16 16M32 16L16 32"/>',mid:'<path d="M24 13v14M24 34v.2"/>',low:'<path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.800.9-2.5 1.9-2.5 4M24 34v.2"/>'};
 function drawSite(raw){
   const r=checkSite(raw.trim()),again='<div class="row"><a class="btn go" href="#start">New check</a><a class="btn" href="#add">Check any tab</a></div>';
-  if(!r){$('site').innerHTML='<div class="sign low"><h1>Not a web address</h1><p>Try something like example.com</p></div>'+again;return'site'}
+  if(!r){$('site').innerHTML='<div class="card"><h1>Not a web address</h1><p>Try something like example.com</p></div>'+again;return'site'}
   const q=encodeURIComponent(r.host),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`,pre=r.name.slice(0,r.name.length-r.root.length),when=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
-  const swap=r=>r.flags.some(f=>f.t.startsWith('Swaps'))?esc(r.root).replace(/(?<=[a-z])[0135](?=[a-z])/g,'<u>$&</u>'):esc(r.root);
   const W={green:'Pass',yellow:'Caution',red:'Risk',info:'Not counted'},lit={high:'r',mid:'y',good:'g'}[r.level];
   const review='https://github.com/itsara-dev/scamcheck/issues/new?title='+encodeURIComponent('Review request: '+r.name)+'&body='+encodeURIComponent('Site: '+r.name+'\nResult shown: '+r.title+'\nWhat should change:\n');
-  $('site').innerHTML=`<div class="sign verdict ${r.level}"><div class="sig" role="img" aria-label="${{high:'Red light',mid:'Yellow light',good:'Green light'}[r.level]||'No light: not enough information'}">${['r','y','g'].map(c=>`<i class="${c===lit?c:''}"></i>`).join('')}</div><div><p class="adr">${pre?`<span>${esc(pre)}</span>`:''}${swap(r)}</p><h1>${r.title}</h1><p>${esc(r.text)}</p></div></div><p class="mute" style="margin-top:14px">Make sure this matches your address bar.</p>
-<h2>Check log</h2><p class="sm mute" style="margin-bottom:10px">${when}</p><ul class="log">${r.log.map(([c,n,t])=>`<li><svg viewBox="0 0 20 20" aria-hidden="true">${ICON[c]}</svg><strong>${esc(n)}</strong><em>${W[c]}</em><span>${esc(t)}</span></li>`).join('')}</ul><p class="sm mute" style="border-top:1.5px solid var(--line);padding-top:12px">Not checked: page content, domain age, scam reports. Being small, new or unlisted never adds risk.</p>
+  $('site').innerHTML=`<div class="card ${r.level}"><div class="lamps" role="img" aria-label="${{high:'Red',mid:'Yellow',good:'Green'}[r.level]||'No light: not enough information'}">${['r','y','g'].map(c=>`<i class="${c===lit?c:''}"></i>`).join('')}</div><h1>${r.title}</h1><p class="addr">${esc(pre)}<b>${esc(r.root)}</b></p><p>${esc(r.text)}</p></div><p class="mute" style="margin-top:14px">Make sure this matches your address bar.</p>
+<h2>Check log</h2><p class="sm mute" style="margin-bottom:10px">${when}</p><ul class="log">${r.log.map(([c,n,t])=>`<li class="${c}"><i></i><strong>${esc(n)}</strong><em>${W[c]}</em><span>${esc(t)}</span></li>`).join('')}</ul><p class="sm mute" style="border-top:1.5px solid var(--line);padding-top:12px">Not checked: page content, domain age, scam reports. Being small, new or unlisted never adds risk.</p>
 <div class="row"><button class="btn" id="lcopy" type="button">Copy log</button><a class="btn" href="${esc(review)}" target="_blank" rel="noopener">Is this your site? Request a review</a></div>
 <h2>Look deeper</h2><div class="links">${l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age')}</div>`+again;
   $('lcopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`Scamcheck log, ${when}\n${r.name}: ${r.title}\n${r.log.map(([c,n,t])=>`[${W[c]}] ${n}: ${t}`).join('\n')}\nNot checked: page content, domain age, scam reports`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}};
@@ -438,7 +440,7 @@ addEventListener('drop',e=>{$('dropall').hidden=true;if(!isLink(e))return;e.prev
 function draw(){
   const s=post.value,r=analyze(s),[n,a]=LV[r.level],o=$('res');
   o.className='res '+r.level;
-  o.innerHTML=`<div class="vd"><div class="gauge"><b>${r.score}</b></div><div><h1>${n}</h1><p>${a}</p></div></div><div class="why">${r.hits.map((h,i)=>`<details${i?'':' open'}${i>2?' hidden':''}><summary><span>${esc(h.t)}</span><span>${h.w>=.6?'High':h.w>=.3?'Medium':'Low'}</span></summary><div><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</div></details>`).join('')}</div>${r.hits.length>3?`<button class="btn" id="more" type="button" style="width:100%;margin-top:8px">${r.hits.length-3} more</button>`:''}<div class="row"><button class="btn" id="save" type="button" style="flex:1">Save</button><button class="btn" id="share" type="button" style="flex:1">Share</button></div>`;
+  o.innerHTML=`<div class="gauge"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M14 112a96 96 0 0 1 192 0" stroke="var(--line)"/>${r.score?`<path class="v" pathLength="100" d="M14 112a96 96 0 0 1 192 0" stroke="var(--c)" stroke-dasharray="${r.score} 200"/>`:''}</svg><b>${r.score}</b></div><div class="verdict"><h1>${n}</h1><p>${a}</p></div><div class="why">${r.hits.map((h,i)=>`<details${i?'':' open'}${i>2?' hidden':''}><summary><span>${esc(h.t)}</span><span>${h.w>=.6?'High':h.w>=.3?'Medium':'Low'}</span></summary><div><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</div></details>`).join('')}</div>${r.hits.length>3?`<button class="btn" id="more" type="button" style="width:100%;margin-top:8px">${r.hits.length-3} more</button>`:''}<div class="row"><button class="btn" id="save" type="button" style="flex:1">Save</button><button class="btn" id="share" type="button" style="flex:1">Share</button></div>`;
   if($('more'))$('more').onclick=e=>{e.currentTarget.remove();o.querySelectorAll('.why [hidden]').forEach(d=>d.hidden=false)};
   $('save').onclick=e=>{hist=[{s,n:r.score,l:r.level,d:Date.now()},...hist.filter(h=>h.s!==s)].slice(0,20);e.currentTarget.textContent=store.set('sc-hist',hist)?'Saved':'Saved for now'};
   $('share').onclick=async e=>{const b=e.currentTarget,t=`Scamcheck: ${n} (${r.score}/100)\n${r.hits.map(h=>'- '+h.t).join('\n')}\n${a}`;
@@ -491,10 +493,6 @@ $('cks').innerHTML=C.map((c,i)=>`<label class="ck" for="ck${i}"><input type="che
 const count=()=>{ck=C.map((_,i)=>$('ck'+i).checked);store.set('sc-check',ck);const n=ck.filter(Boolean).length;$('cbar').style.width=n/C.length*100+'%';$('cnt').textContent=n===C.length?'All done. Stay alert.':`${n} of ${C.length} done`};
 $('cks').onchange=count;$('creset').onclick=()=>{C.forEach((_,i)=>$('ck'+i).checked=false);count()};
 
-// home: tap a light to see the kind of address behind it; tap it again to switch it off
-const DEMO={r:['high','y<u>0</u>urbank-login.com','A zero is posing as the letter o.'],y:['mid','bit.ly/free-gift','A short link hides where it goes.'],g:['good','rd.go.th','Only Thai institutions can use this ending.'],o:['low','baan-suan-kafe.shop','A small shop with no warning signs. So no light.']};
-const demo=k=>{const [l,u,t]=DEMO[k];$('board').className='sign board '+l;$('board').innerHTML=`<p class="adr">${u}</p><p style="font-size:18px;font-weight:500">${t}</p>`;$('sig').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k))};
-$('sig').onclick=e=>{const b=e.target.closest('button');if(b)demo(b.getAttribute('aria-pressed')==='true'?'o':b.dataset.l)};demo('r');
 setMode('post');quiz();count();show();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({post:post.value,mode,qi,ans}));
 hot?.ready?.(d=>{if(!d)return;if(M[d.mode])setMode(d.mode);if(typeof d.post==='string')post.value=d.post;if(Array.isArray(d.ans)){ans=d.ans;qi=d.qi|0;quiz()}show()});
