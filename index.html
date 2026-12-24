@@ -133,6 +133,8 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 <div class="row"><button class="btn go" id="pmake" type="button">Next</button></div><div id="plist"></div></div></section>
 <section class="view" id="v-request"><div class="pg" id="req"></div></section>
 <section class="view" id="v-ask"><div class="pg" id="askv"></div></section>
+<style>.off{list-style:none;margin:0;padding:0}.off li{border-top:1.5px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.off strong{display:block}</style>
+<section class="view" id="v-official"><div class="pg"><h1>Official list</h1><p id="offn"></p><h2>Confirmed</h2><ul class="off" id="offy"></ul><h2>Waiting for a source</h2><p class="mute">These never show green.</p><p id="offp" style="overflow-wrap:anywhere;margin-top:10px"></p><div class="row"><a class="btn" href="https://github.com/itsara-dev/scamcheck/issues/new?title=Official%20list" target="_blank" rel="noopener">Report a mistake</a></div></div></section>
 <div id="dropall" hidden>Drop to check</div>
 <section class="view" id="v-quiz"><div class="pg"><h1>Can you spot the scam?</h1><div class="qc" id="qc"></div></div></section>
 
@@ -148,7 +150,7 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 .num{color:var(--bad)!important;display:block;font-size:clamp(110px,26vw,220px);line-height:1;font-weight:700;letter-spacing:-.04em;text-decoration:none}
 #v-help ol{padding-left:26px;display:grid;gap:12px;font-size:19px;margin:30px 0}#v-help details{border-top:1.5px solid var(--line)}#v-help summary{padding:15px 0;font-weight:600}#v-help details p{padding-bottom:16px}
 </style>
-<section class="view" id="v-help"><div class="pg"><h1>Already paid? Call now.</h1><a class="num" href="tel:1441">1441</a><p>Thailand anti-scam hotline, 24 hours</p><ol><li>Ask 1441 and your bank to freeze the transfer</li><li>File a report at <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>Keep chats, slips and links as evidence</li></ol><details open><summary>Does a low score mean it’s safe?</summary><p>No. It means we found no known warning signs. This beta doesn’t check a scammer database yet, and a high score isn’t proof of a scam.</p></details><details><summary>How are websites judged?</summary><p>By the address only. Green means it’s on our official list or has a restricted ending. Yellow and red need a specific sign, shown in the log. Small, new or unlisted sites are never marked down for that.</p></details>
+<section class="view" id="v-help"><div class="pg"><h1>Already paid? Call now.</h1><a class="num" href="tel:1441">1441</a><p>Thailand anti-scam hotline, 24 hours</p><ol><li>Ask 1441 and your bank to freeze the transfer</li><li>File a report at <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener">thaipoliceonline.go.th</a></li><li>Keep chats, slips and links as evidence</li></ol><details open><summary>Does a low score mean it’s safe?</summary><p>No. It means we found no known warning signs. This beta doesn’t check a scammer database yet, and a high score isn’t proof of a scam.</p></details><details><summary>How are websites judged?</summary><p>By the address only. Green means a source confirms it, or it has a restricted ending. <a href="#official">See the list and sources</a>. Yellow and red need a specific sign, shown in the log. Small, new or unlisted sites are never marked down for that.</p></details>
 <details><summary>Is my text private?</summary><p>Yes. Text and screenshots are checked on your device and never uploaded. Outside lookup links send only that domain or number, when you tap them.</p></details><details><summary>Can it look up phone numbers?</summary><p>Only the number’s format, such as overseas calls. It can’t see scam reports yet.</p></details><p class="sm" style="margin-top:18px">Scamcheck beta. Not affiliated with any bank or government agency.</p></div></section>
 </main>
 <style>
@@ -182,7 +184,7 @@ const RULES=[
 ];
 // name, often-copied keywords, real domains
 const BRANDS=[
-['Kasikornbank',['kasikorn','kbank','kplus'],['kasikornbank.com','kbtg.tech']],
+['Kasikornbank',['kasikorn','kbank','kplus'],['kasikornbank.com','kbank.co','kbtg.tech']],
 ['SCB',['scb','scbeasy'],['scb.co.th','scbeasy.com','scbx.com','scbam.com']],
 ['Bangkok Bank',['bangkokbank','bualuang'],['bangkokbank.com','bualuang.co.th']],
 ['Krungthai',['krungthai','ktb'],['krungthai.com','ktb.co.th','krungthai-axa.co.th']],
@@ -192,14 +194,17 @@ const BRANDS=[
 ['BAAC',['baac'],['baac.or.th']],
 ['GH Bank',['ghbank'],['ghbank.co.th']],
 ['UOB Thailand',['uob'],['uob.co.th']],
+['SME Bank',['smebank'],['smebank.co.th']],
+['Islamic Bank of Thailand',[],['ibank.co.th']],
+['Thai Credit Guarantee Corporation',[],['tcg.or.th']],
 ['CIMB Thai',['cimbthai'],['cimbthai.com']],
 ['TrueMoney',['truemoney'],['truemoney.com']],
 ['PayPal',['paypal'],['paypal.com']],
 ['Thailand Post',['thailandpost','thaipost'],['thailandpost.co.th']],
 ['Thai Post (news)',[],['thaipost.net']],
-['Flash Express',['flashexpress'],['flashexpress.com','flashexpress.co.th']],
+['Flash Express',['flashexpress','flash'],['flashexpress.com','flashexpress.co.th']],
 ['J&T Express',['jtexpress'],['jtexpress.co.th']],
-['PEA',[],['pea.co.th']],['MEA',[],['mea.or.th']],
+['PEA',['pea'],['pea.co.th']],['MEA',['mea'],['mea.or.th']],
 ['AIS',[],['ais.th','ais.co.th']],['True',[],['true.th']],
 ['Marshall',['marshall'],['marshall.com']],
 ['Shopee',['shopee'],['shopee.co.th','shopee.com']],
@@ -225,6 +230,22 @@ const BRANDS=[
 ['Netflix',['netflix'],['netflix.com']],
 ['Grab',[],['grab.com']],['Agoda',['agoda'],['agoda.com']],['Booking.com',[],['booking.com']]
 ];
+// Where each official domain was confirmed. Only domains listed here can turn green.
+const SEC=['SEC Thailand licence register','https://market.sec.or.th/LicenseCheck/views/Intermediaries?lang=th&licno=&grptype=122242lcstype%3D'],
+SET=['Stock Exchange of Thailand, 2025 agent list','https://media.set.or.th/set/Documents/2025/Jul/WEB_%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD-Settlement-Agent_Add_BOCT_20250801_TH.pdf'],
+GFA=['Government Financial Institutions Association, 2021 notice','https://media.thaigov.go.th/uploads/document/142/2021/04/pdf/Doc_20210415234441000000.pdf'];
+const CHECKED='24 Dec 2026',SOURCES={
+'kasikornbank.com':SEC,'scb.co.th':SEC,'bangkokbank.com':SEC,'krungthai.com':SEC,'krungsri.com':SEC,'ttbbank.com':SEC,
+'cimbthai.com':SET,'ktb.co.th':SET,
+'gsb.or.th':GFA,'baac.or.th':GFA,'ghbank.co.th':GFA,'smebank.co.th':GFA,'ibank.co.th':GFA,'tcg.or.th':GFA,
+'kbank.co':['Kasikornbank’s own notice','https://www.kasikornbank.com/th/personal/digital-banking/kbankcyberrisk/pages/kbank-co.aspx'],
+'pea.co.th':['Government Public Relations Department','https://www.prd.go.th/th/content/category/detail/id/35/iid/500595'],
+'mea.or.th':['Royal Thai Police briefing, via Khaosod','https://www.khaosod.co.th/crime/news_7773467'],
+'jtexpress.co.th':['Company notice on the Public Relations Department site','https://www.prd.go.th/th/content/category/detail/id/2124/iid/452607'],
+'thailandpost.co.th':['Thailand Post statement, via Prachachat','https://www.prachachat.net/ict/news-480180'],
+'flashexpress.co.th':['Flash Express notice, via LINE Today','https://today.line.me/th/v3/article/kErrMOk'],
+'jobsdb.com':['Jobsdb statement, via The Nation','https://www.nationthailand.com/thailand/general/40046303'],
+'ais.co.th':['Stock Exchange of Thailand factsheet','https://www.set.or.th/en/market/product/stock/quote/ADVANC/factsheet']};
 // real sites and hosts where any member can publish a page or profile
 const OPEN=['sites.google.com','docs.google.com','forms.gle','drive.google.com','facebook.com','instagram.com','tiktok.com','youtube.com','x.com','twitter.com','line.me','lin.ee','t.me','wa.me','telegram.org','github.io','netlify.app','vercel.app','web.app','firebaseapp.com','pages.dev','blogspot.com','wixsite.com','weebly.com','wordpress.com','claude.ai'];
 const SHORT=['bit.ly','goo.gl','tinyurl.com','t.co','cutt.ly','rebrand.ly','is.gd','shorturl.at','shorturl.asia','rb.gy','s.id','t.ly','ow.ly'];
@@ -270,9 +291,11 @@ function checkUrl(raw){
       for(const k of b[1]){
         const long=k.length>=6,has=long?h.includes(k):parts.includes(k),dis=!has&&(long?swap(h).includes(k):parts.some(p=>swap(p)===k)),typo=!has&&!dis&&long&&parts.some(p=>near(p,k));
         if(!real&&!has&&!dis&&!typo)continue;
+        const front=!long&&has&&!root(h).split(/[.-]/).includes(k)&&h!==root(h);
         const c=real?[.75,`Puts ${b[2][0]} in front of another site’s name`]
           :dis?[long||bait?.75:.35,`Swaps letters for numbers to read like ${b[0]}`]
           :has&&bait?[.7,`Uses the ${b[0]} name with a word like “login” or “parcel”, but isn’t ${b[2][0]}`]
+          :front?[.35,`Puts the ${b[0]} name in front of another site’s name`]
           :typo?[bait?.65:k.length>=8?.35:0,`One letter away from ${b[0]}. Could be a coincidence`]
           :long?[.35,`Contains the ${b[0]} name, but isn’t ${b[2][0]}`]
           :[0,`Shares a word with ${b[0]}. Common word, not counted`];
@@ -292,7 +315,7 @@ function checkUrl(raw){
   if(ODD.includes(h.split('.').pop()))note('style',`Less common ending (.${h.split('.').pop()})`);
   if((h.replace(/xn--/g,'').match(/-/g)||[]).length>=2)note('style','Several hyphens in the name');
   const name=uni.join('.');
-  return{kind:'url',raw,host:h,name,https:/^https?:/i.test(raw)?u.protocol==='https:':null,flags:f,own:own?.[0],gov,open,ok:open?'Anyone can publish here':own?`On our official list: ${own[0]}`:gov?'Thai institution domain':''};
+  return{kind:'url',raw,host:h,name,https:/^https?:/i.test(raw)?u.protocol==='https:':null,flags:f,own:own?.[0],src:own&&SOURCES[own[2].find(d=>ends(h,d))],gov,open,ok:open?'Anyone can publish here':own?`Domain we have for ${own[0]}`:gov?'Thai institution domain':''};
 }
 // the part of the address its owner controls, e.g. shop.example.co.th -> example.co.th
 const root=h=>{const p=h.split('.');return /^[\d.]+$/.test(h)?h:p.slice(/^(co|com|go|ac|or|in|net|mi|org|gov|edu)$/.test(p.at(-2))&&p.at(-1).length===2?-3:-2).join('.')};
@@ -300,18 +323,19 @@ const risk=f=>1-f.reduce((p,x)=>p*(1-x.w),1);
 function checkSite(raw){
   const it=/^\S+\.\S+$/.test(raw)?checkUrl(raw):null;if(!it||!it.host.includes('.'))return null;
   const hot=it.flags.filter(f=>!f.note).sort((a,b)=>b.w-a.w),r=risk(hot),rt=root(it.host).split('.').map(puny).join('.');
-  const level=r>=.6?'high':r>=.3?'mid':it.open?'mid':it.own||it.gov?'good':'low';
+  const level=r>=.6?'high':r>=.3?'mid':it.open?'mid':it.src||it.gov?'good':'low';
   const [title,text]=level==='high'?['High risk signs','The address has strong warning signs. That’s not proof of a scam.']
     :r>=.3?['Check first','Something in the address is worth a second look.']
     :it.open?['Check who posted',(it.own?`This is ${it.own}, where any member`:'A hosting service where anyone')+' can publish pages.']
-    :it.own?['Official domain',`Matches ${it.own} on our list.`]
+    :it.src?['Official domain',`Confirmed as ${it.own}.`]
+    :it.own?['Known domain',`This is the address we have for ${it.own}. We haven’t confirmed it with a source yet.`]
     :it.gov?['Official domain','Ending reserved for Thai government, military or schools.']
     :['No warning signs','Not verified yet. That’s normal for small and new sites.'];
   // log rows: [status, check, finding]
   const row=(k,name,pass)=>{const f=it.flags.filter(x=>x.k===k),c=f.filter(x=>!x.note);
     return c.length?[risk(c)>=.6?'red':'yellow',name,c.map(x=>x.t).join('. ')]:f.length?['info',name,f.map(x=>x.t).join('. ')]:['green',name,pass]};
   const log=[['info','Site owner’s domain',rt],
-    it.own?['green','Official list',`${it.own}. List compiled by hand`]:['info','Official list','Not listed. Most sites aren’t'],
+    it.src?['green','Official list',`${it.own}. Source: ${it.src[0]}. Checked ${CHECKED}`]:it.own?['info','Official list',`${it.own}. Source not added yet`]:['info','Official list','Not listed. Most sites aren’t'],
     ...(it.gov?[['green','Reserved ending','Only Thai institutions can register it']]:[]),
     row('brand','Brand lookalike','No known brand imitated'),
     row('mask','Hidden address','Nothing disguised'),
@@ -426,7 +450,7 @@ $('modes').innerHTML=Object.entries(M).filter(([k])=>k!=='shot'||canShot).map(([
 function setMode(k){mode=M[k]?k:'post';const m=M[mode];$('ask').textContent=m[1];post.placeholder=m[2];post.rows=m[3];$('drop').hidden=mode!=='shot';$('sample').hidden=!m[4];say(NOTE)}
 $('modes').onclick=e=>{if(e.target.closest('[data-go]'))return go('proof');const b=e.target.closest('[data-m]');if(b){post.value='';setMode(b.dataset.m);if(b.dataset.m==='shop'||b.dataset.m==='post'){list=b.dataset.m==='shop'?'shop':'job';drawList()}go('check')}};
 
-const V=['home','start','check','result','quiz','checklist','saved','help','site','add','button','proof','request','ask'];
+const V=['home','start','check','result','quiz','checklist','saved','help','site','add','button','proof','request','ask','official'];
 const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
 function show(){
   let v=location.hash.slice(1);
@@ -454,7 +478,7 @@ function drawSite(raw){
   const sec=r.https===null?['Not known yet','Paste the full link, starting with http, to see this.']:r.https?['Encrypted connection','What you type is protected on the way. Scam sites often have this too.']:['Needs care','No encryption, so don’t type passwords or card details here. This doesn’t mean it’s a scam.'];
   $('site').innerHTML=`<h2 style="margin-top:0">Scam signs</h2><div class="card ${r.level}"><div class="lamps" role="img" aria-label="${{high:'Red',mid:'Yellow',good:'Green'}[r.level]||'No light: not enough information'}">${['r','y','g'].map(c=>`<i class="${c===lit?c:''}"></i>`).join('')}</div><h1>${r.title}</h1><p class="addr">${esc(pre)}<b>${esc(r.root)}</b></p><p>${esc(r.text)}</p></div><p class="mute" style="margin-top:14px">Make sure this matches your address bar.</p>
 <h2>Site security</h2><div class="secu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="${r.https?'M8 11V7.5a4 4 0 0 1 8 0V11':'M8 11V7.5a4 4 0 0 1 7.7-1.5'}"/></svg><div><strong>${sec[0]}</strong><p>${sec[1]}</p><div class="links">${l('https://www.ssllabs.com/ssltest/analyze.html?hideResults=on&d='+q,'Test with SSL Labs')+l('https://developer.mozilla.org/en-US/observatory/analyze?host='+q,'Mozilla Observatory')}</div></div></div><p class="sm mute" style="margin-top:10px">Kept separate from scam signs and never added to them.</p>
-<h2>Check log</h2><p class="sm mute" style="margin-bottom:10px">${when}</p><ul class="log">${r.log.map(([c,n,t])=>`<li class="${c}"><i></i><strong>${esc(n)}</strong><em>${W[c]}</em><span>${esc(t)}</span></li>`).join('')}</ul><p class="sm mute" style="border-top:1.5px solid var(--line);padding-top:12px">Not checked: page content, domain age, scam reports. Being small, new or unlisted never adds risk.</p>
+<h2>Check log</h2><p class="sm mute" style="margin-bottom:10px">${when}</p><ul class="log">${r.log.map(([c,n,t])=>`<li class="${c}"><i></i><strong>${esc(n)}</strong><em>${W[c]}</em><span>${esc(t)}</span></li>`).join('')}</ul>${r.src?`<div class="links" style="border-top:1.5px solid var(--line)">${l(esc(r.src[1]),'See the source')}<a href="#official">All sources</a></div>`:''}<p class="sm mute" style="border-top:1.5px solid var(--line);padding-top:12px">Not checked: page content, domain age, scam reports. Being small, new or unlisted never adds risk.</p>
 <div class="row"><button class="btn" id="lcopy" type="button">Copy log</button><a class="btn" href="${esc(review)}" target="_blank" rel="noopener">Is this your site? Request a review</a></div>
 <h2>Look deeper</h2><div class="links">${l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age')}</div>`+again;
   $('sproof').hidden=r.gov;$('sproof').onclick=()=>{$('ppage').value=raw.trim();go('proof')};
@@ -531,6 +555,10 @@ function drawAsk(h){
   $('acopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(c)}catch{ok=false}$('acopy').textContent=ok?'คัดลอกแล้ว':'คัดลอกไม่ได้'};
   return'ask';
 }
+{const all=BRANDS.flatMap(b=>b[2].map(d=>[b[0],d])),yes=all.filter(x=>SOURCES[x[1]]);
+$('offn').textContent=`${yes.length} of ${all.length} domains confirmed with a source. Last checked ${CHECKED}. Addresses ending in .go.th, .ac.th and .mi.th are reserved for Thai institutions.`;
+$('offy').innerHTML=yes.map(([n,d])=>`<li><strong>${esc(d)}</strong>${esc(n)}. <a href="${esc(SOURCES[d][1])}" target="_blank" rel="noopener">${esc(SOURCES[d][0])}</a></li>`).join('');
+$('offp').textContent=all.filter(x=>!SOURCES[x[1]]).map(x=>x[1]).join(', ')}
 let own=false;
 addEventListener('dragstart',()=>own=true);addEventListener('dragend',()=>own=false);
 const isLink=e=>!own&&[...e.dataTransfer.types].some(t=>/uri-list|text\/plain/.test(t));
