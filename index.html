@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scamcheck</title>
-<meta name="claude:search" content="Multi-screen scam risk checker for job posts, online shops, links and phone numbers in Thai or English, with a calm, minimal look in soft grey and muted blue. Start from a home screen, choose what to check, paste it, and get a result screen with a risk gauge and short reasons. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
+<meta name="claude:search" content="Multi-screen scam risk checker for job posts, online shops, links and phone numbers in Thai or English, with a calm, minimal look in soft grey and muted blue. Start from a home screen, choose what to check, paste it, and get a result screen with a risk gauge and short reasons. Buyers can ask a shop to prove it owns its page with a one-time code. Also has a spot-the-scam quiz, checklist, saved checks and help. Also known as a job scam detector or fraud checker.">
 <meta name="description" content="Check job posts, links and phone numbers for scam signs. Free and private.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4b7c'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Scamcheck">
@@ -55,7 +55,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:gr
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{border:0;border-radius:22px;background:var(--soft);padding:20px;min-height:clamp(150px,24vw,190px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:20px;font-weight:600;line-height:1.25}.pick svg{color:var(--link)}.pick button:last-child:nth-child(odd){grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}.pick button:hover{filter:brightness(.96)}
 .pick svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#add" style="flex:1 1 100%;background:var(--lime)">Check from any app</a><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
+<section class="view" id="v-start"><div class="pg"><h1>What did you get?</h1><div class="pick" id="modes"></div><div class="row" style="margin-top:20px"><a class="btn" href="#add" style="flex:1 1 100%;background:var(--lime)">Check from any app</a><a class="btn" href="#proof" style="flex:1 1 100%">Ask a shop for proof</a><a class="btn" href="#saved" style="flex:1">Saved checks</a><a class="btn" href="#checklist" style="flex:1">Checklist</a></div></div></section>
 
 <style>
 .back{display:inline-block;padding:10px 0;margin:-10px 0 8px;text-decoration:none;font-weight:600}
@@ -80,7 +80,7 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 </style>
 <section class="view" id="v-result"><div class="pg"><a class="back" href="#check">Edit</a><div id="res" class="res"></div>
 <div id="mbox"><h2>Red flags</h2><div id="marked"></div></div><div id="ibox"><h2>Links and numbers</h2><div id="items"></div></div>
-<div class="row" style="margin-top:34px"><a class="btn go" href="#start">New check</a><a class="btn" href="#checklist">Checklist</a></div></div></section>
+<div class="row" style="margin-top:34px"><a class="btn go" href="#start">New check</a><a class="btn" id="toproof" href="#proof">Ask the shop for proof</a><a class="btn" href="#checklist">Checklist</a></div></div></section>
 
 <style>
 .quiz main{background:var(--soft)}
@@ -120,6 +120,19 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:1px 4px;overfl
 <h2>2. Put it on the round button</h2><ol class="steps"><li>Settings, Accessibility, Touch, AssistiveTouch</li><li>Turn on <strong>AssistiveTouch</strong></li><li>Under Custom Actions, tap <strong>Double-Tap</strong></li><li>Choose <strong>Scamcheck</strong></li></ol>
 <h2>3. Use it</h2><ol class="steps"><li>In Safari, double-tap the round button</li><li>In LINE or Facebook, copy the text or link first</li></ol>
 <p class="mute" style="margin-top:22px">Your iPhone may ask for permission the first time. Tap Allow.</p></div></section>
+<style>
+.fld{display:block;font-weight:600;margin:18px 0 6px}.pg input[type=text]{width:100%;min-height:54px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;font-size:18px}.pg input[type=text]:focus{outline:0;border-color:var(--link)}
+.bigcode{font-size:clamp(38px,11vw,64px);font-weight:700;letter-spacing:.02em;line-height:1.2;text-align:center;background:var(--soft);border-radius:20px;padding:20px 10px;margin:14px 0}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:20px 20px 20px 6px;padding:16px 18px;margin:10px 0}
+#plist .btn{width:100%;justify-content:space-between;margin-top:8px;text-align:left}
+</style>
+<section class="view" id="v-proof"><div class="pg"><h1>Ask the shop for proof</h1><p>A real owner can post a code on their page. Someone only copying the shop usually can’t.</p>
+<label class="fld" for="ppage">Shop’s page link</label><input type="text" id="ppage" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="facebook.com/shop-name">
+<label class="fld" for="pitem">What you’re buying</label><input type="text" id="pitem" maxlength="60" placeholder="Speaker, 1,990 baht">
+<p id="pnote" class="mute" aria-live="polite" style="margin-top:12px"></p>
+<div class="row"><button class="btn go" id="pmake" type="button">Create code</button></div><div id="plist"></div></div></section>
+<section class="view" id="v-request"><div class="pg" id="req"></div></section>
+<section class="view" id="v-ask"><div class="pg" id="askv"></div></section>
 <div id="dropall" hidden>Drop to check</div>
 <section class="view" id="v-quiz"><div class="pg"><h1>Can you spot the scam?</h1><div class="qc" id="qc"></div></div></section>
 
@@ -372,7 +385,7 @@ function analyze(src){
   if(job&&text.length>50&&!/บริษัท|บจก|บมจ|หจก|ร้าน|โรงแรม|โรงเรียน|โรงพยาบาล|คลินิก|มหาวิทยาลัย|กรม|สำนักงาน|co\.?,?\s*ltd|\b(company|inc|restaurant|hotel|caf[eé]|shop|school|hospital|clinic|university)\b/i.test(text))put(.2,'No employer name','Ask for the registered company name.',[]);
   hits.sort((a,b)=>b.w-a.w);
   const score=Math.min(99,Math.round(100*(1-hits.reduce((p,h)=>p*(1-h.w),1))));
-  return{score,level:score>=60?'high':score>=30?'mid':'low',hits,spans,items};
+  return{score,shop,level:score>=60?'high':score>=30?'mid':'low',hits,spans,items};
 }
 
 
@@ -413,25 +426,27 @@ $('modes').innerHTML=Object.entries(M).filter(([k])=>k!=='shot'||canShot).map(([
 function setMode(k){mode=M[k]?k:'post';const m=M[mode];$('ask').textContent=m[1];post.placeholder=m[2];post.rows=m[3];$('drop').hidden=mode!=='shot';$('sample').hidden=!m[4];say(NOTE)}
 $('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){post.value='';setMode(b.dataset.m);if(b.dataset.m==='shop'||b.dataset.m==='post'){list=b.dataset.m==='shop'?'shop':'job';drawList()}go('check')}};
 
-const V=['home','start','check','result','quiz','checklist','saved','help','site','add','button'];
+const V=['home','start','check','result','quiz','checklist','saved','help','site','add','button','proof','request','ask'];
 const go=v=>{if(location.hash==='#'+v)show();else location.hash=v};
 function show(){
   let v=location.hash.slice(1);
-  if(v.startsWith('site=')){let u=v.slice(5);try{u=decodeURIComponent(u)}catch{}if(u.trim()&&!/^\S+\.\S+$/.test(u.trim())){setMode('post');post.value=u.trim();history.replaceState(null,'','#result');v='result'}else v=drawSite(u)}else if(v==='site')v='start';
+  if(v.startsWith('site=')){let u=v.slice(5);try{u=decodeURIComponent(u)}catch{}if(u.trim()&&!/^\S+\.\S+$/.test(u.trim())){setMode('post');post.value=u.trim();history.replaceState(null,'','#result');v='result'}else v=drawSite(u)}else if(v==='site'||v==='ask')v='start';
+  else if(v.startsWith('ask='))v=drawAsk(v.slice(4));
+  else if(v.startsWith('request-'))v=drawReq(v.slice(8));else if(v==='request')v='proof';
   if(!V.includes(v))v='home';
   if(v==='result'&&!post.value.trim())v='start';
   document.body.className=v;
   V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
-  const cur=/start|check$|result|site/.test(v)?['start','check']:[v];
+  const cur=/start|check$|result|site|proof|request/.test(v)?['start','check']:[v];
   document.querySelectorAll('.top a:not(.logo),.dock a').forEach(a=>cur.includes(a.hash.slice(1))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='result')draw();if(v==='saved')drawHist();
+  if(v==='result')draw();if(v==='saved')drawHist();if(v==='proof')drawProofs();
   scrollTo({top:0,behavior:'instant'});
 }
 addEventListener('hashchange',show);
 const goSite=u=>go('site='+encodeURIComponent(u));
 const ICON={good:'<path d="M14 25l7 7 14-16"/>',high:'<path d="M16 16l16 16M32 16L16 32"/>',mid:'<path d="M24 13v14M24 34v.2"/>',low:'<path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.800.9-2.5 1.9-2.5 4M24 34v.2"/>'};
 function drawSite(raw){
-  const r=checkSite(raw.trim()),again='<div class="row"><a class="btn go" href="#start">New check</a><a class="btn" href="#add">Check any tab</a></div>';
+  const r=checkSite(raw.trim()),again='<div class="row"><a class="btn go" href="#start">New check</a><button class="btn" type="button" id="sproof">Ask the shop for proof</button><a class="btn" href="#add">Check any tab</a></div>';
   if(!r){$('site').innerHTML='<div class="card"><h1>Not a web address</h1><p>Try something like example.com</p></div>'+again;return'site'}
   const q=encodeURIComponent(r.host),l=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`,pre=r.name.slice(0,r.name.length-r.root.length),when=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
   const W={green:'Pass',yellow:'Caution',red:'Risk',info:'Not counted'},lit={high:'r',mid:'y',good:'g'}[r.level];
@@ -442,6 +457,7 @@ function drawSite(raw){
 <h2>Check log</h2><p class="sm mute" style="margin-bottom:10px">${when}</p><ul class="log">${r.log.map(([c,n,t])=>`<li class="${c}"><i></i><strong>${esc(n)}</strong><em>${W[c]}</em><span>${esc(t)}</span></li>`).join('')}</ul><p class="sm mute" style="border-top:1.5px solid var(--line);padding-top:12px">Not checked: page content, domain age, scam reports. Being small, new or unlisted never adds risk.</p>
 <div class="row"><button class="btn" id="lcopy" type="button">Copy log</button><a class="btn" href="${esc(review)}" target="_blank" rel="noopener">Is this your site? Request a review</a></div>
 <h2>Look deeper</h2><div class="links">${l('https://www.virustotal.com/gui/domain/'+q,'VirusTotal')+l('https://transparencyreport.google.com/safe-browsing/search?url='+q,'Safe Browsing')+l('https://who.is/whois/'+q,'Domain age')}</div>`+again;
+  $('sproof').hidden=r.gov;$('sproof').onclick=()=>{$('ppage').value=raw.trim();go('proof')};
   $('lcopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`Scamcheck log, ${when}\n${r.name}: ${r.title}\n${r.log.map(([c,n,t])=>`[${W[c]}] ${n}: ${t}`).join('\n')}\nSite security (separate): ${sec[0]}\nNot checked: page content, domain age, scam reports`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}};
   return'site';
 }
@@ -455,6 +471,54 @@ $('scopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText
 $('fab').onclick=async()=>{let t='';try{t=(await navigator.clipboard.readText()).trim()}catch{}
   if(t)goSite(t);else{setMode('post');post.value='';go('check');setTimeout(()=>{say('Paste here, then tap Check now.');post.focus()},60)}};
 $('mcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(CODE)}catch{ok=false}$('mcopy').textContent=ok?'Copied':'Couldn’t copy'};
+// ---- proof request: a one-time code only the page's owner can post. Everything stays in links and this browser.
+const DAY=864e5,CODE_RE=/^SC-[A-HJ-NP-Z2-9]{6}$/;
+let proofs=store.get('sc-proof',[]);if(!Array.isArray(proofs))proofs=[];
+const saveProofs=()=>store.set('sc-proof',proofs);
+const newCode=()=>'SC-'+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+function pageUrl(t){t=t.trim();if(!/^\S+\.\S+$/.test(t))return null;const c=checkSite(t);if(!c)return null;try{const u=new URL(/^https?:/i.test(t)?t:'https://'+t);if(u.username)return null;return{href:u.href,show:u.href.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),bare:c.open&&u.pathname.length<2&&!u.search,check:c}}catch{return null}}
+$('pmake').onclick=()=>{
+  const p=pageUrl($('ppage').value);
+  if(!p)return $('pnote').textContent='Paste a link like facebook.com/shop-name';
+  if(p.bare&&!/\.(github\.io|netlify\.app|vercel\.app|web\.app|pages\.dev|blogspot\.com|wixsite\.com|weebly\.com|wordpress\.com)$/.test(p.check.host))return $('pnote').textContent='Add the shop’s own page, not just '+p.check.name;
+  const x={c:newCode(),u:p.href,i:$('pitem').value.trim(),d:Date.now(),s:''};
+  proofs=[x,...proofs].slice(0,10);saveProofs();$('ppage').value=$('pitem').value='';$('pnote').textContent='';go('request-'+x.c);
+};
+const ST={'':'Waiting',yes:'Owner confirmed',no:'Not confirmed',shot:'Screenshot only'};
+function drawProofs(){$('plist').innerHTML=proofs.length?'<h2>Your requests</h2>'+proofs.map(x=>`<a class="btn" href="#request-${esc(x.c)}"><span style="overflow-wrap:anywhere">${esc(pageUrl(x.u)?.show||x.u)}</span><span class="mute sm" style="flex:none">${ST[x.s]||'Waiting'}</span></a>`).join(''):''}
+let lang='th';
+function drawReq(code){
+  const x=proofs.find(p=>p.c===code),p=x&&pageUrl(x.u);if(!p)return'proof';
+  const old=Date.now()-x.d>DAY,link=HOME+'#ask='+x.c+'~'+encodeURIComponent(x.u)+'~'+encodeURIComponent(x.i),o=$('req');
+  const text=lang==='th'?`สวัสดีครับ/ค่ะ ก่อนสั่งซื้อ${x.i?' ('+x.i+')':''} ขอเช็กว่าคุยกับเจ้าของเพจจริง รบกวนโพสต์หรือลงสตอรี่โค้ด ${x.c} บนเพจ ${p.show} ชั่วคราว แล้วบอกกลับมานะครับ/คะ\nวิธีทำ: ${link}`:`Hi! Before I order${x.i?' ('+x.i+')':''}, I’d like to check I’m talking to the page’s owner. Could you post the code ${x.c} on ${p.show} for a short while and let me know?\nHow: ${link}`;
+  const back='<a class="back" href="#proof">Back</a>';
+  if(x.s){
+    const warn=x.s==='yes'&&(p.check.level==='high'||(p.check.level==='mid'&&!p.check.open));
+    const [lv,lit,t,d]=x.s==='yes'?(warn?['mid','y','Owner confirmed, address needs a look','They control this page, but its address has warning signs. It may be a copy.']:['good','g','Page owner confirmed','The person you’re chatting with controls this page. It’s not a promise about the goods.']):x.s==='shot'?['mid','y','A screenshot isn’t proof','Pictures are easy to edit. Ask them to post the code, then look at the page yourself.']:['low','','Not confirmed yet','Some shops are busy or careful. This doesn’t add any risk to them.'];
+    o.innerHTML=back+`<div class="card ${lv}"><div class="lamps" role="img" aria-label="${lit==='g'?'Green':lit==='y'?'Yellow':'No light'}">${['r','y','g'].map(c=>`<i class="${c===lit?c:''}"></i>`).join('')}</div><h1>${t}</h1><p class="addr"><b>${esc(p.show)}</b></p><p>${d}</p></div>
+<h2>Before you pay</h2><ul><li>Is this the page you meant, not a copy with a similar name?</li><li>Check its age, reviews and older posts.</li><li>Pay where you can get a refund.</li></ul>
+<div class="row"><button class="btn go" type="button" data-s="">Check again</button><a class="btn" href="#checklist">Checklist</a></div>`;
+  }else if(old){o.innerHTML=back+`<h1>This code has expired</h1><p>Codes last 24 hours, so an old post can’t be reused.</p><div class="row"><button class="btn go" type="button" id="renew">Get a new code</button></div>`;
+    $('renew').onclick=()=>{$('ppage').value=x.u;$('pitem').value=x.i;proofs=proofs.filter(q=>q!==x);$('pmake').click()}}
+  else{o.innerHTML=back+`<h1>1. Send this to the shop</h1><p>Use the message button on their page, not a number someone gave you.</p><div class="msg" id="pmsg">${esc(text)}</div><div class="row"><button class="btn go" type="button" id="pcopy">Copy message</button><button class="btn" type="button" id="plang">${lang==='th'?'English':'ภาษาไทย'}</button></div>
+<h1 style="margin-top:44px">2. Look for the code</h1><div class="bigcode">${esc(x.c)}</div><p>Open the page yourself. Valid for 24 hours.</p><div class="row"><a class="btn go" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">Open the page</a></div>
+<h2>Is the code there?</h2><div class="row" style="margin-top:0"><button class="btn" type="button" data-s="yes" style="flex:1">Yes, on the page</button><button class="btn" type="button" data-s="no" style="flex:1">No</button><button class="btn" type="button" data-s="shot" style="flex:1 1 100%">They only sent a screenshot</button></div>`;
+    $('pcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text)}catch{ok=false}$('pcopy').textContent=ok?'Copied':'Couldn’t copy'};
+    $('plang').onclick=()=>{lang=lang==='th'?'en':'th';drawReq(code)}}
+  o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{x.s=b.dataset.s;saveProofs();drawReq(code);scrollTo(0,0)});
+  return'request';
+}
+// what the shop sees; Thai first, because most shops read Thai
+function drawAsk(h){
+  const [c,u='',i='']=h.split('~').map(t=>{try{return decodeURIComponent(t)}catch{return''}}),p=pageUrl(u);
+  if(!CODE_RE.test(c)||!p){$('askv').innerHTML='<h1>This link is incomplete</h1><p>Ask the buyer to send it again.</p>';return'ask'}
+  $('askv').innerHTML=`<h1>ลูกค้าขอเช็กว่าเป็นเพจจริง</h1><p>A buyer wants to check they’re talking to the real owner of <strong style="overflow-wrap:anywhere">${esc(p.show)}</strong>${i?' about: <strong>'+esc(i.slice(0,60))+'</strong>':''}.</p>
+<div class="bigcode">${esc(c)}</div><div class="row"><button class="btn go" type="button" id="acopy">คัดลอกโค้ด</button></div>
+<h2>ทำแค่ 3 ขั้น</h2><ol class="steps"><li>โพสต์หรือลงสตอรี่โค้ดนี้บนเพจของคุณ</li><li>บอกลูกค้าในแชตว่าลงแล้ว</li><li>ลบได้เมื่อลูกค้าเห็นแล้ว</li></ol>
+<h2>ก่อนโพสต์</h2><ul><li><strong>โพสต์เฉพาะเมื่อคุณกำลังคุยกับลูกค้าคนนี้อยู่จริง</strong> ถ้าไม่ได้คุย อาจมีคนแอบอ้างชื่อเพจคุณ</li><li>ไม่ต้องให้รหัสผ่าน OTP หรือบัตรประชาชน</li><li>ไม่สะดวกก็ไม่เป็นไร ไม่มีผลต่อคะแนนร้าน</li></ul>`;
+  $('acopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(c)}catch{ok=false}$('acopy').textContent=ok?'คัดลอกแล้ว':'คัดลอกไม่ได้'};
+  return'ask';
+}
 let own=false;
 addEventListener('dragstart',()=>own=true);addEventListener('dragend',()=>own=false);
 const isLink=e=>!own&&[...e.dataTransfer.types].some(t=>/uri-list|text\/plain/.test(t));
@@ -466,6 +530,7 @@ addEventListener('drop',e=>{$('dropall').hidden=true;if(!isLink(e))return;e.prev
 
 function draw(){
   const s=post.value,r=analyze(s),[n,a]=LV[r.level],o=$('res');
+  $('toproof').hidden=!r.shop&&mode!=='shop';
   o.className='res '+r.level;
   o.innerHTML=`<div class="gauge"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M14 112a96 96 0 0 1 192 0" stroke="var(--line)"/>${r.score?`<path class="v" pathLength="100" d="M14 112a96 96 0 0 1 192 0" stroke="var(--c)" stroke-dasharray="${r.score} 200"/>`:''}</svg><b>${r.score}</b></div><div class="verdict"><h1>${n}</h1><p>${a}</p></div><div class="why">${r.hits.map((h,i)=>`<details${i?'':' open'}${i>2?' hidden':''}><summary><span>${esc(h.t)}</span><span>${h.w>=.6?'High':h.w>=.3?'Medium':'Low'}</span></summary><div><p>${esc(h.y)}</p>${h.q.map(q=>`<mark>${esc(q)}</mark>`).join(' ')}</div></details>`).join('')}</div>${r.hits.length>3?`<button class="btn" id="more" type="button" style="width:100%;margin-top:8px">${r.hits.length-3} more</button>`:''}<div class="row"><button class="btn" id="save" type="button" style="flex:1">Save</button><button class="btn" id="share" type="button" style="flex:1">Share</button></div>`;
   if($('more'))$('more').onclick=e=>{e.currentTarget.remove();o.querySelectorAll('.why [hidden]').forEach(d=>d.hidden=false)};
